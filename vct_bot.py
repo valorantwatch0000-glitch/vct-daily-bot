@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+"""VCT daily poster.
+
+Reads match results / schedule from a VLR.gg event "matches" page and creates
+Typefully drafts (scheduled posts) for X.
+
+Safe by default: nothing is created unless LIVE=1. Without it the script only
+prints what it parsed and what it WOULD post (dry run).
+
+Environment variables
+  TYPEFULLY_API_KEY  Typefully v2 API key (needed only when LIVE=1 or to de-duplicate)
+  SOCIAL_SET_ID      Typefully social set id (number)
+  EVENT_URL          VLR.gg event matches page
+  LIVE               "1" to really create drafts. Anything else = dry run.
+  SCHEDULE_AT        Local (JST) time for the "today's schedule" post, default 01:30
+  RESULTS_AT         Local (JST) time for the results post, default 01:00
+  NOW_JST            Override "now" for testing, e.g. "2026-10-22 00:10"
+  DAY                Override the results day (YYYY-MM-DD) for testing
+  HTML_FILE          Parse a saved HTML file instead of downloading (testing)
+  IMAGES             "0" to disable table images (text only). Default: images on.
+  IMG_DIR            Where images are written (default ./out)
+  CHROMIUM_PATH      Optional path to a Chromium binary for Playwright
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass
+from zoneinfo import ZoneInfo
+
+JST = ZoneInfo("Asia/Tokyo")
+UTC = dt.timezone.utc
+UA = "Mozilla/5.0 (compatible; vct-daily-bot/0.1; personal use)"
+WEEKDAY = "月火水木金土日"
+HASHTAGS = "#VALORANT #VCT"
+X_LIMIT = 280  # weighted length for a non-premium X account
+
+
+class ParseError(Exception):
+    pass
+
+
+@dataclass
+class Match:
+    start: dt.datetime  # aware, UTC
+    a: str
+    b: str
+    sa: int | None
+    sb: int | None
+    live: bool
+    stage: str
+
+    @property
+    def done(self) -> bool:
+        return self.sa is not None and self.sb is not None and not self.live
+
+    @property
+    def jst_date(self) -> dt.date:
+        return self.start.astimezone(JST).date()
+
+    @property
+    def jst_time(self) -> str:
+        return self.start.astimezone(JST).strftime("%H:%M")
+
+
+def is_tbd(name: str) -> bool:
+    return name.strip().upper() in ("", "TBD")
+
+
+# ----------------------------------------------------------------- parsing
+def _clean(s: str) -> str:
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def _score(s: str):
+    s = _clean(s)
+    return int(s) if s.isdigit() else None
+
+
+def parse_matches(html: str) -> list[Match]:
+    """Parse VLR.gg event matches page.
+
+    NOTE: written from knowledge of VLR's markup (a.match-item, .match-item-vs-team,
+    data-utc-ts) and NOT yet verified against the live page. Run a dry run first.
+    """
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(html, "html.parser")
+    out: list[Match] = []
+    for item in soup.select("a.match-item"):
+        teams = item.select(".match-item-vs-team")
+        if len(teams) < 2:
+            continue
+        names, scores = [], []
+        for t in teams[:2]:
+            n = t.select_one(".match-item-vs-team-name")
+            names.append(_clean(n.get_text(" ")) if n else "")
+            sc = t.select_one(".match-item-vs-team-score")
+            scores.append(_score(sc.get_text()) if sc else None)
+        ts_el = item.select_one("[data-utc-ts]")
+        if not ts_el:
+            raise ParseError(f"no start time found for {names[0]} vs {names[1]}")
+        try:
+            start = dt.datetime.strptime(ts_el["data-utc-ts"].strip(), "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+        except ValueError as e:
+            raise ParseError(f"unexpected time format: {ts_el['data-utc-ts']!r}") from e
+        eta = item.select_one(".match-item-eta")
+        live = bool(eta and "live" in eta.get_text().lower())
+        stage_el = item.select_one(".match-item-event")
+        out.append(Match(start, names[0], names[1], scores[0], scores[1], live, _clean(stage_el.get_text(" ")) if stage_el else ""))
+    if not out:
+        raise ParseError("no matches found (page layout changed, or the request was blocked)")
+    return out
+
+
+def fetch_html(url: str) -> str:
+    import requests
+
+    r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "en"}, timeout=30)
+    if r.status_code != 200:
+        raise ParseError(f"VLR.gg returned HTTP {r.status_code}")
+    return r.text
+
+
+# ----------------------------------------------------------------- texts
+def wlen(s: str) -> int:
+    """Approximate X weighted length: CJK / full-width characters count double."""
+    n = 0
+    for ch in s:
+        o = ord(ch)
+        n += 1 if (o <= 0x10FF or 0x2000 <= o <= 0x200D or 0x2010 <= o <= 0x201F or 0x2032 <= o <= 0x2037) else 2
+    return n
+
+
+def split_posts(head: str, lines: list[str], foot: str) -> list[str]:
+    """Build one post, or split into a thread when over the X limit."""
+    full = "\n".join([head, "", *lines, "", foot]).strip()
+    if wlen(full) <= X_LIMIT:
+        return [full]
+    posts, cur = [], [head, ""]
+    for ln in lines:
+        trial = "\n".join(cur + [ln])
+        if wlen(trial) > X_LIMIT - wlen("\n" + foot) and len(cur) > 2:
+            posts.append("\n".join(cur).strip())
+            cur = [ln]
+        else:
+            cur.append(ln)
+    cur += ["", foot]
+    posts.append("\n".join(cur).strip())
+    return posts
+
+
+def md(d: dt.date) -> str:
+    return f"{d.month}/{d.day}({WEEKDAY[d.weekday()]})"
+
+
+def event_name(ms: list[Match]) -> str:
+    return os.environ.get("EVENT_NAME", "VCT China 2026: Threshold")
+
+
+def results_posts(day: dt.date, done: list[Match], partial: bool) -> list[str]:
+    lines = [f"{m.a} {m.sa}-{m.sb} {m.b}" for m in done]
+    foot = ("※一部の試合は結果待ちです\n" if partial else "") + HASHTAGS
+    return split_posts(f"【{md(day)} 結果】{event_name(done)}", lines, foot)
+
+
+def schedule_posts(day: dt.date, ms: list[Match]) -> list[str]:
+    ms = sorted(ms, key=lambda m: m.start)
+    lines = [f"{m.jst_time} {m.a if not is_tbd(m.a) else '未定'} vs {m.b if not is_tbd(m.b) else '未定'}" for m in ms]
+    stage = ms[0].stage.split("\n")[0] if ms and ms[0].stage else ""
+    head = f"【本日 {md(day)}の対戦予定】{event_name(ms)}(日本時間)"
+    return split_posts(head, lines, "※時刻は変更になる場合があります\n" + HASHTAGS)
+
+
+def _img_rows(ms: list[Match]) -> list[dict]:
+    return [{"time": m.jst_time, "a": m.a if not is_tbd(m.a) else "TBD", "b": m.b if not is_tbd(m.b) else "TBD",
+             "sa": m.sa if m.done else None, "sb": m.sb if m.done else None} for m in sorted(ms, key=lambda m: m.start)]
+
+
+def results_image(day: dt.date, done: list[Match], partial: bool) -> dict:
+    return {"kicker": event_name(done).upper(), "title": f"{md(day)} 結果",
+            "sub": "時刻は日本時間(JST)・全試合BO3",
+            "foot": "出典:VLR.gg" + ("・一部の試合は結果待ちです" if partial else ""),
+            "rows": _img_rows(done)}
+
+
+def schedule_image(day: dt.date, ms: list[Match]) -> dict:
+    return {"kicker": event_name(ms).upper(), "title": f"{md(day)} 本日の対戦",
+            "sub": "時刻は日本時間(JST)・全試合BO3", "pending_label": "VS",
+            "foot": "出典:VLR.gg ・ 時刻は変更になる場合があります", "rows": _img_rows(ms)}
+
+
+# ----------------------------------------------------------------- planning
+@dataclass
+class Action:
+    key: str
+    title: str
+    posts: list[str]
+    publish_at: dt.datetime
+    image: dict | None = None  # table spec for vct_render; attached to the first post
+
+
+def at_time(d: dt.date, hhmm: str) -> dt.datetime:
+    h, m = (int(x) for x in hhmm.split(":"))
+    return dt.datetime(d.year, d.month, d.day, h, m, tzinfo=JST)
+
+
+def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:00", schedule_at="01:30") -> list[Action]:
+    """Decide what to post. `now` and the returned times are JST-aware.
+
+    - results of `day`: when all of its matches are finished -> post (at RESULTS_AT next day).
+      On the "final" run (JST hour >= 1) post whatever is finished.
+    - schedule of `day + 1`: post at SCHEDULE_AT (next day).
+    """
+    actions: list[Action] = []
+    final = now.hour >= 1
+    nxt = day + dt.timedelta(days=1)
+    soon = now + dt.timedelta(minutes=5)
+
+    todays = [m for m in ms if m.jst_date == day and not is_tbd(m.a) and not is_tbd(m.b)]
+    done = [m for m in todays if m.done]
+    if todays and done:
+        all_done = len(done) == len(todays)
+        if all_done or final:
+            when = max(at_time(nxt, results_at), soon) if all_done else soon
+            actions.append(Action(f"[bot:results:{day}]", f"{md(day)} 結果 [bot:results:{day}]",
+                                  results_posts(day, sorted(done, key=lambda m: m.start), not all_done), when,
+                                  results_image(day, sorted(done, key=lambda m: m.start), not all_done)))
+
+    tomorrow = [m for m in ms if m.jst_date == nxt]
+    if tomorrow:
+        when = max(at_time(nxt, schedule_at), soon)
+        actions.append(Action(f"[bot:schedule:{nxt}]", f"{md(nxt)} 対戦予定 [bot:schedule:{nxt}]",
+                              schedule_posts(nxt, tomorrow), when, schedule_image(nxt, tomorrow)))
+    return actions
+
+
+# ----------------------------------------------------------------- Typefully
+class Typefully:
+    BASE = "https://api.typefully.com/v2"
+
+    def __init__(self, key: str, social_set: str):
+        import requests
+
+        self.s = requests.Session()
+        self.s.headers["Authorization"] = f"Bearer {key}"
+        self.sid = social_set
+
+    def titles(self) -> list[str]:
+        r = self.s.get(f"{self.BASE}/social-sets/{self.sid}/drafts", params={"limit": 50}, timeout=30)
+        r.raise_for_status()
+        return [d.get("draft_title") or "" for d in r.json().get("results", [])]
+
+    def upload_image(self, path: str, alt: str = "") -> str:
+        """Upload a PNG via Typefully's presigned URL and wait until it is ready. Returns media_id."""
+        import time
+
+        import requests
+
+        name = os.path.basename(path)
+        body = {"file_name": name}
+        if alt:
+            body["alt_text"] = alt[:1000]
+        r = self.s.post(f"{self.BASE}/social-sets/{self.sid}/media/upload", json=body, timeout=30)
+        r.raise_for_status()
+        info = r.json()
+        media_id, url = info["media_id"], info["upload_url"]
+        # Raw bytes only; no extra headers (they would break the S3 signature).
+        with open(path, "rb") as f:
+            up = requests.put(url, data=f.read(), timeout=120)
+        if up.status_code not in (200, 204):
+            raise RuntimeError(f"image upload failed: HTTP {up.status_code} {up.text[:200]}")
+        for _ in range(30):
+            g = self.s.get(f"{self.BASE}/social-sets/{self.sid}/media/{media_id}", timeout=30)
+            g.raise_for_status()
+            st = g.json().get("status")
+            if st == "ready":
+                return media_id
+            if st == "failed":
+                raise RuntimeError(f"media failed: {g.json().get('error_reason')}")
+            time.sleep(2)
+        raise RuntimeError("media did not become ready in time")
+
+    def create(self, a: Action, media_id: str | None = None):
+        posts = [{"text": t} for t in a.posts]
+        if media_id:
+            posts[0]["media_ids"] = [media_id]
+        body = {
+            "draft_title": a.title,
+            "platforms": {"x": {"enabled": True, "posts": posts}},
+            "publish_at": a.publish_at.isoformat(),
+        }
+        r = self.s.post(f"{self.BASE}/social-sets/{self.sid}/drafts", json=body, timeout=30)
+        r.raise_for_status()
+        return r.json()
+
+
+# ----------------------------------------------------------------- main
+def main() -> int:
+    env = os.environ
+    if "--selftest" in sys.argv:
+        return selftest()
+    now = (dt.datetime.strptime(env["NOW_JST"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+           if env.get("NOW_JST") else dt.datetime.now(JST))
+    day = dt.date.fromisoformat(env["DAY"]) if env.get("DAY") else now.date() - dt.timedelta(days=1)
+    live = env.get("LIVE") == "1"
+
+    if env.get("HTML_FILE"):
+        html = open(env["HTML_FILE"], encoding="utf-8").read()
+    else:
+        html = fetch_html(env["EVENT_URL"])
+    ms = parse_matches(html)
+
+    print(f"now={now:%Y-%m-%d %H:%M} JST  results_day={day}  live={live}")
+    print(f"parsed {len(ms)} matches:")
+    for m in sorted(ms, key=lambda m: m.start):
+        st = "LIVE" if m.live else ("done" if m.done else "upcoming")
+        sc = f"{m.sa}-{m.sb}" if m.sa is not None else "-"
+        print(f"  {m.jst_date} {m.jst_time} JST  {m.a} vs {m.b}  [{st}] {sc}  {m.stage}")
+
+    plan = build_plan(ms, now, day, env.get("RESULTS_AT", "01:00"), env.get("SCHEDULE_AT", "01:30"))
+    if not plan:
+        print("nothing to post.")
+        return 0
+
+    api = None
+    existing: list[str] = []
+    if env.get("TYPEFULLY_API_KEY") and env.get("SOCIAL_SET_ID"):
+        api = Typefully(env["TYPEFULLY_API_KEY"], env["SOCIAL_SET_ID"])
+        existing = api.titles()
+
+    for a in plan:
+        dup = any(a.key in t for t in existing)
+        print(f"\n--- {a.title}  publish_at={a.publish_at:%Y-%m-%d %H:%M} JST  {'(already exists, skip)' if dup else ''}")
+        for i, t in enumerate(a.posts, 1):
+            print(f"[post {i}/{len(a.posts)}  weighted_len={wlen(t)}]\n{t}\n")
+        if dup:
+            continue
+        img_path = None
+        if a.image and env.get("IMAGES", "1") != "0":
+            try:
+                from vct_render import render_png
+
+                safe = re.sub(r"[^0-9A-Za-z]+", "_", a.key).strip("_")
+                img_path = render_png(a.image, os.path.join(env.get("IMG_DIR", "out"), f"{safe}.png"))
+                print("image:", img_path)
+            except Exception as e:  # never block the text post because of the image
+                print(f"WARNING: could not render image ({e!r}); posting text only", file=sys.stderr)
+        if live:
+            if not api:
+                raise SystemExit("LIVE=1 needs TYPEFULLY_API_KEY and SOCIAL_SET_ID")
+            media_id = None
+            if img_path:
+                try:
+                    media_id = api.upload_image(img_path, alt=a.posts[0].split("\n")[0])
+                except Exception as e:
+                    print(f"WARNING: image upload failed ({e!r}); posting text only", file=sys.stderr)
+            res = api.create(a, media_id)
+            print("created draft id:", res.get("id"), "status:", res.get("status"), "image:", bool(media_id))
+        else:
+            print("(dry run: not created)")
+    return 0
+
+
+# ----------------------------------------------------------------- self test
+def selftest() -> int:
+    def M(day, hhmm, a, b, sa=None, sb=None, live=False):
+        h, m = (int(x) for x in hhmm.split(":"))
+        start = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=JST).astimezone(UTC)
+        return Match(start, a, b, sa, sb, live, "Round of 12")
+
+    d = dt.date(2026, 10, 21)
+    n = d + dt.timedelta(days=1)
+    ms = [M(d, "13:00", "Wolves Esports", "A Team", 2, 0), M(d, "15:20", "Any Questions Gaming", "World Sports Invictus Gaming", 2, 0),
+          M(d, "18:00", "Unsettled Resentment", "Octagonal Disposition Gaming", 2, 1), M(d, "20:00", "Dragon Ranger Gaming", "Rare Atom"),
+          M(n, "18:00", "KeepBest Gaming", "Wolves Esports"), M(n, "20:00", "Nova Esports", "Any Questions Gaming"),
+          M(n + dt.timedelta(days=1), "18:00", "Titan Esports Club", "TBD")]
+    # 00:10, one match unfinished -> no results post, only the schedule post
+    p = build_plan(ms, dt.datetime(2026, 10, 22, 0, 10, tzinfo=JST), d)
+    assert [a.key for a in p] == [f"[bot:schedule:{n}]"], p
+    # 01:05 (final run), one unfinished -> partial results + schedule
+    p = build_plan(ms, dt.datetime(2026, 10, 22, 1, 5, tzinfo=JST), d)
+    assert [a.key for a in p] == [f"[bot:results:{d}]", f"[bot:schedule:{n}]"], p
+    assert "結果待ち" in p[0].posts[-1]
+    assert "Dragon Ranger" not in "".join(p[0].posts)
+    # 00:10, all finished -> results at 01:00 + schedule at 01:30
+    ms[3] = M(d, "20:00", "Dragon Ranger Gaming", "Rare Atom", 0, 2)
+    p = build_plan(ms, dt.datetime(2026, 10, 22, 0, 10, tzinfo=JST), d)
+    assert [a.key for a in p] == [f"[bot:results:{d}]", f"[bot:schedule:{n}]"], p
+    assert p[0].publish_at == dt.datetime(2026, 10, 22, 1, 0, tzinfo=JST)
+    assert p[1].publish_at == dt.datetime(2026, 10, 22, 1, 30, tzinfo=JST)
+    assert "結果待ち" not in "".join(p[0].posts)
+    # live match is not "done"
+    assert not M(d, "20:00", "a", "b", 1, 0, live=True).done
+    # TBD handled in schedule text
+    t = schedule_posts(n + dt.timedelta(days=1), [ms[-1]])
+    assert "未定" in "".join(t)
+    # long text splits into a thread under the limit
+    many = [M(d, "10:00", f"Team Number {i}", f"Opponent Number {i}", 2, 0) for i in range(12)]
+    tp = results_posts(d, many, False)
+    assert len(tp) > 1 and all(wlen(x) <= X_LIMIT for x in tp), [wlen(x) for x in tp]
+    # every planned post carries an image spec; HTML builds without a browser
+    from vct_render import build_html
+
+    assert all(a.image and a.image["rows"] for a in p)
+    page = build_html(p[0].image)
+    assert "Wolves Esports" in page and "2 - 0" in page and "data:image/png" in page, "logo/score missing"
+    assert "結果" in build_html(p[0].image)
+    print("selftest OK")
+    for a in p:
+        print("\n", a.title, a.publish_at.strftime("%m/%d %H:%M"))
+        print("\n".join(a.posts))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except ParseError as e:
+        print("PARSE ERROR:", e, file=sys.stderr)
+        sys.exit(2)
