@@ -10,7 +10,9 @@ prints what it parsed and what it WOULD post (dry run).
 Environment variables
   TYPEFULLY_API_KEY  Typefully v2 API key (needed only when LIVE=1 or to de-duplicate)
   SOCIAL_SET_ID      Typefully social set id (number)
-  EVENT_URL          VLR.gg event matches page
+  DAY_START          Hour (JST, 0-23) the "match day" starts. Default 0. Results/schedule are posted just after it.
+  EVENTS             Events to cover, one per line: "3166 | VCT China 2026: Threshold" (id, optional name)
+  EVENT_URL          (old way) a single VLR.gg event matches page
   LIVE               "1" to really create drafts. Anything else = dry run.
   SCHEDULE_AT        Local (JST) time for the "today's schedule" post, default 01:30
   RESULTS_AT         Local (JST) time for the results post, default 01:00
@@ -51,6 +53,7 @@ class Match:
     sb: int | None
     live: bool
     stage: str
+    event: str = ""
 
     @property
     def done(self) -> bool:
@@ -79,7 +82,7 @@ def _score(s: str):
     return int(s) if s.isdigit() else None
 
 
-def _start_time(item) -> dt.datetime | None:
+def _start_time(item, tz) -> dt.datetime | None:
     """Start time (aware UTC). Prefers data-utc-ts; otherwise date header + time text in VLR_TZ."""
     el = item.select_one("[data-utc-ts]")
     if el:
@@ -103,7 +106,6 @@ def _start_time(item) -> dt.datetime | None:
         month = dt.datetime.strptime(d.group(1)[:3], "%b").month
     except ValueError:
         return None
-    tz = ZoneInfo((os.environ.get("VLR_TZ") or "America/New_York"))
     today = dt.datetime.now(tz).date()
     best = None
     for y in (today.year - 1, today.year, today.year + 1):  # pick the year closest to today
@@ -118,7 +120,7 @@ def _start_time(item) -> dt.datetime | None:
     return dt.datetime.combine(best, tm.time(), tzinfo=tz).astimezone(UTC)
 
 
-def parse_matches(html: str) -> list[Match]:
+def parse_matches(html: str, tz: ZoneInfo | None = None) -> list[Match]:
     """Parse VLR.gg event matches page.
 
     NOTE: written from knowledge of VLR's markup (a.match-item, .match-item-vs-team,
@@ -126,6 +128,7 @@ def parse_matches(html: str) -> list[Match]:
     """
     from bs4 import BeautifulSoup
 
+    tz = tz or ZoneInfo(os.environ.get("VLR_TZ") or "America/New_York")
     soup = BeautifulSoup(html, "html.parser")
     out: list[Match] = []
     for item in soup.select("a.match-item"):
@@ -138,10 +141,15 @@ def parse_matches(html: str) -> list[Match]:
             names.append(_clean(n.get_text(" ")) if n else "")
             sc = t.select_one(".match-item-vs-team-score")
             scores.append(_score(sc.get_text()) if sc else None)
-        start = _start_time(item)
+        start = _start_time(item, tz)
         if start is None:
-            snippet = _clean(str(item))[:1500]
-            raise ParseError(f"no start time found for {names[0]} vs {names[1]}\n--- HTML of this item (send this to Claude) ---\n{snippet}")
+            snippet = _clean(str(item))[:1200]
+            href = item.get("href") or ""
+            i = html.find(href) if href else -1
+            before = _clean(html[max(0, i - 900):i]) if i > 0 else ""
+            raise ParseError(f"no start time found for {names[0]} vs {names[1]}\n"
+                             f"--- HTML just BEFORE this item (send this to Claude) ---\n{before}\n"
+                             f"--- HTML of this item ---\n{snippet}\n--- end ---")
         eta = item.select_one(".match-item-eta")
         live = bool(eta and "live" in eta.get_text().lower())
         stage_el = item.select_one(".match-item-event")
@@ -149,6 +157,38 @@ def parse_matches(html: str) -> list[Match]:
     if not out:
         raise ParseError("no matches found (page layout changed, or the request was blocked)")
     return out
+
+
+TZ_ABBR = {"EDT": "America/New_York", "EST": "America/New_York", "CDT": "America/Chicago", "CST": "America/Chicago",
+           "MDT": "America/Denver", "MST": "America/Denver", "PDT": "America/Los_Angeles", "PST": "America/Los_Angeles",
+           "UTC": "UTC", "GMT": "Europe/London", "BST": "Europe/London", "CET": "Europe/Berlin", "CEST": "Europe/Berlin",
+           "JST": "Asia/Tokyo", "KST": "Asia/Seoul"}
+
+
+def tz_from_text(text: str) -> ZoneInfo | None:
+    """Find a time like '12:00 AM EDT' and return the matching zone."""
+    m = re.search(r"\d{1,2}:\d{2}\s*[AaPp][Mm]\s+([A-Z]{2,5})\b", text)
+    if m and m.group(1) in TZ_ABBR:
+        return ZoneInfo(TZ_ABBR[m.group(1)])
+    return None
+
+
+def detect_tz(event_html: str) -> ZoneInfo | None:
+    """VLR.gg shows times in the visitor's time zone (varies by server location). The match page
+    prints the zone next to the time (e.g. '12:00 AM EDT'), so read it from the first match."""
+    from bs4 import BeautifulSoup
+
+    a = BeautifulSoup(event_html, "html.parser").select_one("a.match-item")
+    if not a or not a.get("href"):
+        return None
+    import requests
+
+    r = requests.get("https://www.vlr.gg" + a["href"], headers={"User-Agent": UA, "Accept-Language": "en"}, timeout=30)
+    if r.status_code != 200:
+        return None
+    from bs4 import BeautifulSoup as BS
+
+    return tz_from_text(BS(r.text, "html.parser").get_text(" "))
 
 
 def fetch_html(url: str) -> str:
@@ -192,38 +232,65 @@ def md(d: dt.date) -> str:
     return f"{d.month}/{d.day}({WEEKDAY[d.weekday()]})"
 
 
+def groups(ms: list[Match]) -> list[tuple[str, list[Match]]]:
+    """Matches grouped by event (order of first appearance), each sorted by start time."""
+    order: list[str] = []
+    for m in sorted(ms, key=lambda m: m.start):
+        if m.event not in order:
+            order.append(m.event)
+    return [(e, sorted([m for m in ms if m.event == e], key=lambda m: m.start)) for e in order]
+
+
 def event_name(ms: list[Match]) -> str:
-    return os.environ.get("EVENT_NAME", "VCT China 2026: Threshold")
+    """Event name when all matches belong to one event, else ''."""
+    names = {m.event for m in ms}
+    return names.pop() if len(names) == 1 else ""
+
+
+def _lines(ms: list[Match], fmt) -> list[str]:
+    gs = groups(ms)
+    if len(gs) == 1:
+        return [fmt(m) for m in gs[0][1]]
+    out: list[str] = []
+    for name, g in gs:
+        out.append(f"■ {name}")
+        out += [fmt(m) for m in g]
+    return out
 
 
 def results_posts(day: dt.date, done: list[Match], partial: bool) -> list[str]:
-    lines = [f"{m.a} {m.sa}-{m.sb} {m.b}" for m in done]
+    lines = _lines(done, lambda m: f"{m.a} {m.sa}-{m.sb} {m.b}")
     foot = ("※一部の試合は結果待ちです\n" if partial else "") + HASHTAGS
     return split_posts(f"【{md(day)} 結果】{event_name(done)}", lines, foot)
 
 
 def schedule_posts(day: dt.date, ms: list[Match]) -> list[str]:
-    ms = sorted(ms, key=lambda m: m.start)
-    lines = [f"{m.jst_time} {m.a if not is_tbd(m.a) else '未定'} vs {m.b if not is_tbd(m.b) else '未定'}" for m in ms]
-    stage = ms[0].stage.split("\n")[0] if ms and ms[0].stage else ""
-    head = f"【本日 {md(day)}の対戦予定】{event_name(ms)}(日本時間)"
+    lines = _lines(ms, lambda m: f"{m.jst_time} {m.a if not is_tbd(m.a) else '未定'} vs {m.b if not is_tbd(m.b) else '未定'}")
+    en = event_name(ms)
+    head = f"【本日 {md(day)}の対戦予定】{en}(日本時間)" if en else f"【本日 {md(day)}の対戦予定】(日本時間)"
     return split_posts(head, lines, "※時刻は変更になる場合があります\n" + HASHTAGS)
 
 
 def _img_rows(ms: list[Match]) -> list[dict]:
-    return [{"time": m.jst_time, "a": m.a if not is_tbd(m.a) else "TBD", "b": m.b if not is_tbd(m.b) else "TBD",
-             "sa": m.sa if m.done else None, "sb": m.sb if m.done else None} for m in sorted(ms, key=lambda m: m.start)]
+    gs = groups(ms)
+    rows: list[dict] = []
+    for name, g in gs:
+        if len(gs) > 1:
+            rows.append({"section": name})
+        rows += [{"time": m.jst_time, "a": m.a if not is_tbd(m.a) else "TBD", "b": m.b if not is_tbd(m.b) else "TBD",
+                  "sa": m.sa if m.done else None, "sb": m.sb if m.done else None} for m in g]
+    return rows
 
 
 def results_image(day: dt.date, done: list[Match], partial: bool) -> dict:
-    return {"kicker": event_name(done).upper(), "title": f"{md(day)} 結果",
+    return {"kicker": (event_name(done) or "VALORANT").upper(), "title": f"{md(day)} 結果",
             "sub": "時刻は日本時間(JST)・全試合BO3",
             "foot": "出典:VLR.gg" + ("・一部の試合は結果待ちです" if partial else ""),
             "rows": _img_rows(done)}
 
 
 def schedule_image(day: dt.date, ms: list[Match]) -> dict:
-    return {"kicker": event_name(ms).upper(), "title": f"{md(day)} 本日の対戦",
+    return {"kicker": (event_name(ms) or "VALORANT").upper(), "title": f"{md(day)} 本日の対戦",
             "sub": "時刻は日本時間(JST)・全試合BO3", "pending_label": "VS",
             "foot": "出典:VLR.gg ・ 時刻は変更になる場合があります", "rows": _img_rows(ms)}
 
@@ -243,7 +310,12 @@ def at_time(d: dt.date, hhmm: str) -> dt.datetime:
     return dt.datetime(d.year, d.month, d.day, h, m, tzinfo=JST)
 
 
-def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:00", schedule_at="01:30") -> list[Action]:
+def gday(m: Match, cut: int = 0) -> dt.date:
+    """Which "match day" a match belongs to when the day starts at `cut`:00 JST."""
+    return (m.start.astimezone(JST) - dt.timedelta(hours=cut)).date()
+
+
+def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:00", schedule_at="01:30", cut: int = 0) -> list[Action]:
     """Decide what to post. `now` and the returned times are JST-aware.
 
     - results of `day`: when all of its matches are finished -> post (at RESULTS_AT next day).
@@ -251,11 +323,11 @@ def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:0
     - schedule of `day + 1`: post at SCHEDULE_AT (next day).
     """
     actions: list[Action] = []
-    final = now.hour >= 1
+    final = (now - dt.timedelta(hours=cut)).hour >= 1
     nxt = day + dt.timedelta(days=1)
     soon = now + dt.timedelta(minutes=5)
 
-    todays = [m for m in ms if m.jst_date == day and not is_tbd(m.a) and not is_tbd(m.b)]
+    todays = [m for m in ms if gday(m, cut) == day and not is_tbd(m.a) and not is_tbd(m.b)]
     done = [m for m in todays if m.done]
     if todays and done:
         all_done = len(done) == len(todays)
@@ -265,7 +337,7 @@ def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:0
                                   results_posts(day, sorted(done, key=lambda m: m.start), not all_done), when,
                                   results_image(day, sorted(done, key=lambda m: m.start), not all_done)))
 
-    tomorrow = [m for m in ms if m.jst_date == nxt]
+    tomorrow = [m for m in ms if gday(m, cut) == nxt and not (is_tbd(m.a) and is_tbd(m.b))]
     if tomorrow:
         when = max(at_time(nxt, schedule_at), soon)
         actions.append(Action(f"[bot:schedule:{nxt}]", f"{md(nxt)} 対戦予定 [bot:schedule:{nxt}]",
@@ -333,6 +405,37 @@ class Typefully:
         return r.json()
 
 
+# ----------------------------------------------------------------- events
+def event_url(eid: str) -> str:
+    return f"https://www.vlr.gg/event/matches/{eid}/?series_id=all&group=all"
+
+
+def parse_events(env) -> list[tuple[str, str]]:
+    """EVENTS: one event per line (or ';'): '3166' or '3166 | name' or a VLR event URL.
+    Falls back to the old EVENT_URL / EVENT_NAME."""
+    raw = env.get("EVENTS", "").strip()
+    out: list[tuple[str, str]] = []
+    for part in re.split(r"[\n;]+", raw):
+        part = part.strip()
+        if not part:
+            continue
+        ref, _, name = part.partition("|")
+        m = re.search(r"(\d+)", ref)
+        if m:
+            out.append((m.group(1), name.strip()))
+    if not out:
+        m = re.search(r"/event(?:/matches)?/(\d+)", env.get("EVENT_URL", ""))
+        out = [(m.group(1) if m else "event", env.get("EVENT_NAME", ""))]
+    return out
+
+
+def page_title(html: str) -> str:
+    from bs4 import BeautifulSoup
+
+    h = BeautifulSoup(html, "html.parser").select_one("h1")
+    return _clean(h.get_text(" ")) if h else ""
+
+
 # ----------------------------------------------------------------- main
 def main() -> int:
     env = os.environ
@@ -340,26 +443,50 @@ def main() -> int:
         return selftest()
     now = (dt.datetime.strptime(env["NOW_JST"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
            if env.get("NOW_JST") else dt.datetime.now(JST))
-    day = dt.date.fromisoformat(env["DAY"]) if env.get("DAY") else now.date() - dt.timedelta(days=1)
     live = env.get("LIVE") == "1"
 
-    if env.get("HTML_FILE"):
-        html = open(env["HTML_FILE"], encoding="utf-8").read()
-    else:
-        html = fetch_html(env["EVENT_URL"])
-    ms = parse_matches(html)
-
-    print(f"now={now:%Y-%m-%d %H:%M} JST  results_day={day}  live={live}")
-    print(f"parsed {len(ms)} matches:")
-    for m in sorted(ms, key=lambda m: m.start):
-        st = "LIVE" if m.live else ("done" if m.done else "upcoming")
-        sc = f"{m.sa}-{m.sb}" if m.sa is not None else "-"
-        print(f"  {m.jst_date} {m.jst_time} JST  {m.a} vs {m.b}  [{st}] {sc}  {m.stage}")
-
-    plan = build_plan(ms, now, day, env.get("RESULTS_AT", "01:00"), env.get("SCHEDULE_AT", "01:30"))
+    events = parse_events(env)
+    print(f"events: {[(i, n) for i, n in events]}")
+    tz = ZoneInfo(env["VLR_TZ"]) if env.get("VLR_TZ") else None
+    cut = int(env.get("DAY_START", "0"))
+    day = dt.date.fromisoformat(env["DAY"]) if env.get("DAY") else (now - dt.timedelta(hours=cut)).date() - dt.timedelta(days=1)
+    all_ms: list[Match] = []
+    failed = False
+    for eid, ename in events:
+        try:
+            if env.get("HTML_FILE"):
+                html = open(env["HTML_FILE"], encoding="utf-8").read()
+            else:
+                html = fetch_html(event_url(eid))
+                if tz is None:
+                    try:
+                        tz = detect_tz(html)
+                    except Exception as e:
+                        print(f"WARNING: could not detect VLR time zone ({e!r})", file=sys.stderr)
+            print(f"\n===== event {eid} =====  VLR time zone: {tz or 'default (America/New_York)'}")
+            ms = parse_matches(html, tz)
+        except ParseError as e:
+            print(f"PARSE ERROR (event {eid}): {e}", file=sys.stderr)
+            failed = True
+            continue
+        name = ename or page_title(html) or f"VLR event {eid}"
+        for m in ms:
+            m.event = name
+        print(f"{name}: parsed {len(ms)} matches")
+        for m in sorted(ms, key=lambda m: m.start):
+            st = "LIVE" if m.live else ("done" if m.done else "upcoming")
+            sc = f"{m.sa}-{m.sb}" if m.sa is not None else "-"
+            print(f"  {m.jst_date} {m.jst_time} JST  {m.a} vs {m.b}  [{st}] {sc}  {m.stage}")
+        all_ms += ms
+    print(f"\nnow={now:%Y-%m-%d %H:%M} JST  day starts {cut:02d}:00 JST  results_day={day}  live={live}")
+    if not all_ms:
+        print("no matches.")
+        return 2 if failed else 0
+    plan = build_plan(all_ms, now, day, env.get("RESULTS_AT", f"{(cut + 1) % 24:02d}:00"),
+                      env.get("SCHEDULE_AT", f"{cut % 24:02d}:30"), cut)
     if not plan:
         print("nothing to post.")
-        return 0
+        return 2 if failed else 0
 
     api = None
     existing: list[str] = []
@@ -397,7 +524,7 @@ def main() -> int:
             print("created draft id:", res.get("id"), "status:", res.get("status"), "image:", bool(media_id))
         else:
             print("(dry run: not created)")
-    return 0
+    return 2 if failed else 0
 
 
 # ----------------------------------------------------------------- self test
@@ -453,6 +580,14 @@ def selftest() -> int:
     fm = parse_matches(fb)
     assert fm[0].jst_time == "13:00" and fm[0].jst_date.month == 10 and fm[0].done, fm
     del os.environ["VLR_TZ"]
+    assert parse_events({"EVENTS": "3166 | VCT China 2026: Threshold\n2500\nhttps://www.vlr.gg/event/matches/99/x/"}) == [("3166", "VCT China 2026: Threshold"), ("2500", ""), ("99", "")]
+    assert parse_events({"EVENT_URL": "https://www.vlr.gg/event/matches/3166/a/?x=1", "EVENT_NAME": "N"}) == [("3166", "N")]
+    assert str(tz_from_text("Wednesday, October 21 12:00 AM EDT")) == "America/New_York"
+    assert str(tz_from_text("x 9:00 PM PDT y")) == "America/Los_Angeles"
+    # same match seen from a Pacific-time server gives the same JST time
+    pf = fb.replace("1:00 PM", "9:00 PM").replace("Wed, October 21", "Tue, October 20")
+    assert parse_matches(pf, ZoneInfo("America/Los_Angeles"))[0].jst_time == "13:00"
+    assert parse_matches(pf, ZoneInfo("America/Los_Angeles"))[0].jst_date.day == 21
     print("selftest OK")
     for a in p:
         print("\n", a.title, a.publish_at.strftime("%m/%d %H:%M"))

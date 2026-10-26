@@ -9,7 +9,8 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOGO_DIR = os.path.join(HERE, "logos") if os.path.isdir(os.path.join(HERE, "logos")) else HERE
+LOGO_DIR = os.path.join(HERE, "logos")
+
 
 def _key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name.lower())
@@ -50,6 +51,7 @@ h1{margin:6px 0 0;font-size:56px;font-weight:900}
 .score{width:150px;text-align:center;font-size:44px;font-weight:900;color:#ff6b78}
 .score.pending{font-size:20px;color:#a3adb8}
 .ph{width:76px;height:76px;border-radius:38px;background:#26303b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex-shrink:0}
+.sec{font-size:22px;font-weight:700;letter-spacing:.06em;color:#ff6b78;margin-top:10px}
 .foot{font-size:16px;color:#a3adb8;margin-top:8px}
 """
 
@@ -59,6 +61,9 @@ def build_html(spec: dict) -> str:
     lmap = _load_map()
     rows = ""
     for m in spec["rows"]:
+        if "section" in m:
+            rows += f'<div class="sec">{html.escape(m["section"])}</div>'
+            continue
         sa, sb = m.get("sa"), m.get("sb")
         done = sa is not None and sb is not None
         wa, wb = done and sa > sb, done and sb > sa
