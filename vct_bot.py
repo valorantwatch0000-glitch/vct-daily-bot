@@ -97,7 +97,9 @@ def _start_time(item, tz) -> dt.datetime | None:
         return None
     ttxt = _clean(t_el.get_text(" "))
     m = re.search(r"(\d{1,2}:\d{2})\s*([AaPp][Mm])?", ttxt)
-    d = re.search(r"([A-Za-z]+)\s+(\d{1,2})", _clean(str(label_txt)).split(",")[-1])
+    # "Tue, October 20, 2026" / "Wed, October 21st": month, day, optional year
+    d = re.search(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?",
+                  _clean(str(label_txt)))
     if not m or not d:
         return None
     try:
@@ -108,7 +110,7 @@ def _start_time(item, tz) -> dt.datetime | None:
         return None
     today = dt.datetime.now(tz).date()
     best = None
-    for y in (today.year - 1, today.year, today.year + 1):  # pick the year closest to today
+    for y in ([int(d.group(3))] if d.group(3) else [today.year - 1, today.year, today.year + 1]):  # year from header, else closest to today
         try:
             cand = dt.date(y, month, int(d.group(2)))
         except ValueError:
@@ -582,6 +584,9 @@ def selftest() -> int:
     del os.environ["VLR_TZ"]
     assert parse_events({"EVENTS": "3166 | VCT China 2026: Threshold\n2500\nhttps://www.vlr.gg/event/matches/99/x/"}) == [("3166", "VCT China 2026: Threshold"), ("2500", ""), ("99", "")]
     assert parse_events({"EVENT_URL": "https://www.vlr.gg/event/matches/3166/a/?x=1", "EVENT_NAME": "N"}) == [("3166", "N")]
+    live_fb = """<div class="wf-label mod-large"> Tue, October 20, 2026 </div> <div class="wf-card"> <a class="wf-module-item match-item mod-color mod-first" href="/777944/x"> <div class="match-item-time"> 10:00 PM </div> <div class="match-item-vs"> <div class="match-item-vs-team mod-winner"> <div class="match-item-vs-team-name"> <div class="text-of"> <span class="flag mod-cn"></span> Wolves Esports </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 2 </div> </div> <div class="match-item-vs-team"> <div class="match-item-vs-team-name"> <div class="text-of"> A Team </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 0 </div> </div> </div> <div class="match-item-eta"> <div class="ml mod-completed"> <div class="ml-status">Completed</div> </div> </div> </a> </div>"""
+    lm = parse_matches(live_fb, ZoneInfo("America/Denver"))[0]
+    assert (lm.jst_date, lm.jst_time, lm.sa, lm.sb, lm.done) == (dt.date(2026, 10, 21), "13:00", 2, 0, True), lm
     assert str(tz_from_text("Wednesday, October 21 12:00 AM EDT")) == "America/New_York"
     assert str(tz_from_text("x 9:00 PM PDT y")) == "America/Los_Angeles"
     # same match seen from a Pacific-time server gives the same JST time
