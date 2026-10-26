@@ -17,6 +17,7 @@ Environment variables
   NOW_JST            Override "now" for testing, e.g. "2026-10-22 00:10"
   DAY                Override the results day (YYYY-MM-DD) for testing
   HTML_FILE          Parse a saved HTML file instead of downloading (testing)
+  VLR_TZ             Time zone VLR.gg shows times in when the page has no UTC stamps (default UTC)
   IMAGES             "0" to disable table images (text only). Default: images on.
   IMG_DIR            Where images are written (default ./out)
   CHROMIUM_PATH      Optional path to a Chromium binary for Playwright
@@ -78,6 +79,44 @@ def _score(s: str):
     return int(s) if s.isdigit() else None
 
 
+def _start_time(item) -> dt.datetime | None:
+    """Start time (aware UTC). Prefers data-utc-ts; otherwise date header + time text in VLR_TZ."""
+    el = item.select_one("[data-utc-ts]")
+    if el:
+        try:
+            return dt.datetime.strptime(el["data-utc-ts"].strip(), "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+        except ValueError:
+            pass
+    t_el = item.select_one(".match-item-time")
+    label = item.find_previous(class_="wf-label")
+    if not t_el or not label:
+        return None
+    ttxt = _clean(t_el.get_text(" "))
+    m = re.search(r"(\d{1,2}:\d{2})\s*([AaPp][Mm])?", ttxt)
+    d = re.search(r"([A-Za-z]+)\s+(\d{1,2})", _clean(label.get_text(" ")).split(",")[-1])
+    if not m or not d:
+        return None
+    try:
+        tm = dt.datetime.strptime(m.group(1) + (" " + m.group(2).upper() if m.group(2) else ""),
+                                  "%I:%M %p" if m.group(2) else "%H:%M")
+        month = dt.datetime.strptime(d.group(1)[:3], "%b").month
+    except ValueError:
+        return None
+    tz = ZoneInfo(os.environ.get("VLR_TZ", "UTC"))
+    today = dt.datetime.now(tz).date()
+    best = None
+    for y in (today.year - 1, today.year, today.year + 1):  # pick the year closest to today
+        try:
+            cand = dt.date(y, month, int(d.group(2)))
+        except ValueError:
+            continue
+        if best is None or abs((cand - today).days) < abs((best - today).days):
+            best = cand
+    if best is None:
+        return None
+    return dt.datetime.combine(best, tm.time(), tzinfo=tz).astimezone(UTC)
+
+
 def parse_matches(html: str) -> list[Match]:
     """Parse VLR.gg event matches page.
 
@@ -98,13 +137,10 @@ def parse_matches(html: str) -> list[Match]:
             names.append(_clean(n.get_text(" ")) if n else "")
             sc = t.select_one(".match-item-vs-team-score")
             scores.append(_score(sc.get_text()) if sc else None)
-        ts_el = item.select_one("[data-utc-ts]")
-        if not ts_el:
-            raise ParseError(f"no start time found for {names[0]} vs {names[1]}")
-        try:
-            start = dt.datetime.strptime(ts_el["data-utc-ts"].strip(), "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
-        except ValueError as e:
-            raise ParseError(f"unexpected time format: {ts_el['data-utc-ts']!r}") from e
+        start = _start_time(item)
+        if start is None:
+            snippet = _clean(str(item))[:1500]
+            raise ParseError(f"no start time found for {names[0]} vs {names[1]}\n--- HTML of this item (send this to Claude) ---\n{snippet}")
         eta = item.select_one(".match-item-eta")
         live = bool(eta and "live" in eta.get_text().lower())
         stage_el = item.select_one(".match-item-event")
@@ -407,6 +443,15 @@ def selftest() -> int:
     page = build_html(p[0].image)
     assert "Wolves Esports" in page and "2 - 0" in page and "data:image/png" in page, "logo/score missing"
     assert "結果" in build_html(p[0].image)
+    # fallback parser: date header + local time text
+    os.environ["VLR_TZ"] = "Asia/Tokyo"
+    fb = """<div class="wf-label mod-large">Wed, October 21</div>
+    <a class="match-item"><div class="match-item-time">1:00 PM</div>
+    <div class="match-item-vs-team"><div class="match-item-vs-team-name">Wolves Esports</div><div class="match-item-vs-team-score">2</div></div>
+    <div class="match-item-vs-team"><div class="match-item-vs-team-name">A Team</div><div class="match-item-vs-team-score">0</div></div></a>"""
+    fm = parse_matches(fb)
+    assert fm[0].jst_time == "13:00" and fm[0].jst_date.month == 10 and fm[0].done, fm
+    del os.environ["VLR_TZ"]
     print("selftest OK")
     for a in p:
         print("\n", a.title, a.publish_at.strftime("%m/%d %H:%M"))
