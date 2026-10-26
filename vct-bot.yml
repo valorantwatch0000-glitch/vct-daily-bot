@@ -3,8 +3,8 @@ name: VCT daily post
 on:
   schedule:
     # GitHub Actions cron is UTC. 15:00 UTC = 00:00 JST, 16:00 UTC = 01:00 JST.
-    - cron: "5 15 * * *"
-    - cron: "5 16 * * *"
+    - cron: "5 2 * * *"
+    - cron: "5 3 * * *"
   workflow_dispatch:
     inputs:
       live:
