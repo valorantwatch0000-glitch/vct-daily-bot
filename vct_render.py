@@ -9,7 +9,7 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOGO_DIR = os.path.join(HERE, "logos")
+LOGO_DIR = os.path.join(HERE, "logos") if os.path.isdir(os.path.join(HERE, "logos")) else HERE  # works with a flat upload too
 
 
 def _key(name: str) -> str:
