@@ -17,7 +17,7 @@ Environment variables
   NOW_JST            Override "now" for testing, e.g. "2026-10-22 00:10"
   DAY                Override the results day (YYYY-MM-DD) for testing
   HTML_FILE          Parse a saved HTML file instead of downloading (testing)
-  VLR_TZ             Time zone VLR.gg shows times in when the page has no UTC stamps (default UTC)
+  VLR_TZ             Time zone VLR.gg shows times in when the page has no UTC stamps (default America/New_York, as seen on the live page)
   IMAGES             "0" to disable table images (text only). Default: images on.
   IMG_DIR            Where images are written (default ./out)
   CHROMIUM_PATH      Optional path to a Chromium binary for Playwright
@@ -88,12 +88,13 @@ def _start_time(item) -> dt.datetime | None:
         except ValueError:
             pass
     t_el = item.select_one(".match-item-time")
-    label = item.find_previous(class_="wf-label")
-    if not t_el or not label:
+    # nearest preceding text that looks like a date header, e.g. "Wed, October 21st"
+    label_txt = item.find_previous(string=re.compile(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+[A-Z][a-z]+\s+\d{1,2}"))
+    if not t_el or not label_txt:
         return None
     ttxt = _clean(t_el.get_text(" "))
     m = re.search(r"(\d{1,2}:\d{2})\s*([AaPp][Mm])?", ttxt)
-    d = re.search(r"([A-Za-z]+)\s+(\d{1,2})", _clean(label.get_text(" ")).split(",")[-1])
+    d = re.search(r"([A-Za-z]+)\s+(\d{1,2})", _clean(str(label_txt)).split(",")[-1])
     if not m or not d:
         return None
     try:
@@ -102,7 +103,7 @@ def _start_time(item) -> dt.datetime | None:
         month = dt.datetime.strptime(d.group(1)[:3], "%b").month
     except ValueError:
         return None
-    tz = ZoneInfo(os.environ.get("VLR_TZ", "UTC"))
+    tz = ZoneInfo((os.environ.get("VLR_TZ") or "America/New_York"))
     today = dt.datetime.now(tz).date()
     best = None
     for y in (today.year - 1, today.year, today.year + 1):  # pick the year closest to today
