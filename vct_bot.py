@@ -10,8 +10,10 @@ prints what it parsed and what it WOULD post (dry run).
 Environment variables
   TYPEFULLY_API_KEY  Typefully v2 API key (needed only when LIVE=1 or to de-duplicate)
   SOCIAL_SET_ID      Typefully social set id (number)
+  ANALYZE            "1" = only print when matches start (JST) and the best day-boundary hour; posts nothing
   DAY_START          Hour (JST, 0-23) the "match day" starts. Default 0. Results/schedule are posted just after it.
   EVENTS             Events to cover, one per line: "3166 | VCT China 2026: Threshold" (id, optional name)
+  EVENT_FILTER       Regex; also cover every ongoing/upcoming event on vlr.gg/events whose title matches, e.g. "VCT 2027|Open Qualifier"
   EVENT_URL          (old way) a single VLR.gg event matches page
   LIVE               "1" to really create drafts. Anything else = dry run.
   SCHEDULE_AT        Local (JST) time for the "today's schedule" post, default 01:30
@@ -20,6 +22,7 @@ Environment variables
   DAY                Override the results day (YYYY-MM-DD) for testing
   HTML_FILE          Parse a saved HTML file instead of downloading (testing)
   VLR_TZ             Time zone VLR.gg shows times in when the page has no UTC stamps (default America/New_York, as seen on the live page)
+  COMBINE            "1" = put results and the day's schedule into one thread (one draft) instead of two posts
   IMAGES             "0" to disable table images (text only). Default: images on.
   IMG_DIR            Where images are written (default ./out)
   CHROMIUM_PATH      Optional path to a Chromium binary for Playwright
@@ -29,7 +32,7 @@ import json
 import os
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from zoneinfo import ZoneInfo
 
 JST = ZoneInfo("Asia/Tokyo")
@@ -305,6 +308,7 @@ class Action:
     posts: list[str]
     publish_at: dt.datetime
     image: dict | None = None  # table spec for vct_render; attached to the first post
+    more_images: list = field(default_factory=list)  # [(post_index, spec)] for later posts
 
 
 def at_time(d: dt.date, hhmm: str) -> dt.datetime:
@@ -345,6 +349,18 @@ def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:0
         actions.append(Action(f"[bot:schedule:{nxt}]", f"{md(nxt)} 対戦予定 [bot:schedule:{nxt}]",
                               schedule_posts(nxt, tomorrow), when, schedule_image(nxt, tomorrow)))
     return actions
+
+
+def combine_plan(plan: list[Action]) -> list[Action]:
+    """Put the results post(s) and the schedule post(s) into ONE thread (one draft), results first."""
+    res = [a for a in plan if ":results:" in a.key]
+    sch = [a for a in plan if ":schedule:" in a.key]
+    if not res or not sch:
+        return plan
+    r, c = res[0], sch[0]
+    merged = Action(key=r.key, title=f"{r.title} {c.key}", posts=r.posts + c.posts, publish_at=r.publish_at,
+                    image=r.image, more_images=[(len(r.posts), c.image)] if c.image else [])
+    return [merged]
 
 
 # ----------------------------------------------------------------- Typefully
@@ -393,10 +409,10 @@ class Typefully:
             time.sleep(2)
         raise RuntimeError("media did not become ready in time")
 
-    def create(self, a: Action, media_id: str | None = None):
+    def create(self, a: Action, media: dict[int, str] | None = None):
         posts = [{"text": t} for t in a.posts]
-        if media_id:
-            posts[0]["media_ids"] = [media_id]
+        for idx, mid in (media or {}).items():
+            posts[idx]["media_ids"] = [mid]
         body = {
             "draft_title": a.title,
             "platforms": {"x": {"enabled": True, "posts": posts}},
@@ -405,6 +421,31 @@ class Typefully:
         r = self.s.post(f"{self.BASE}/social-sets/{self.sid}/drafts", json=body, timeout=30)
         r.raise_for_status()
         return r.json()
+
+
+# ----------------------------------------------------------------- analysis
+def analyze(ms: list[Match], dur_h: float = 3.5) -> None:
+    """Print when matches start (JST) and which day-boundary hour splits the fewest matches."""
+    real = [m for m in ms if not (is_tbd(m.a) and is_tbd(m.b))]
+    if not real:
+        print("no matches to analyze")
+        return
+    hrs = [(m.start.astimezone(JST).hour + m.start.astimezone(JST).minute / 60) for m in real]
+    days = len({m.jst_date for m in real})
+    print(f"\n== analysis: {len(real)} matches on {days} days (match length assumed {dur_h}h) ==")
+    print("start hour (JST): number of matches starting")
+    for h in range(24):
+        n = sum(1 for t in hrs if int(t) == h)
+        print(f"  {h:02d}:00  {'#' * n if n < 60 else '#' * 60 + '+'} {n}")
+    cost = {}
+    for b in range(24):
+        cost[b] = sum(1 for t in hrs if 0 < (b - t) % 24 < dur_h)  # boundary falls while the match is on
+    print("\nmatches that would be split by a day boundary at HH:00 (fewer is better):")
+    for b, c in sorted(cost.items(), key=lambda kv: (kv[1], kv[0]))[:6]:
+        print(f"  {b:02d}:00  split={c} ({c * 100 // len(real)}%)")
+    best = min(cost.values())
+    ok = [b for b, c in cost.items() if c == best]
+    print(f"\nbest boundary hour(s): {', '.join(f'{b:02d}:00' for b in ok)}  (DAY_START = hour number)")
 
 
 # ----------------------------------------------------------------- events
@@ -431,6 +472,25 @@ def parse_events(env) -> list[tuple[str, str]]:
     return out
 
 
+def discover_events(html: str, pattern: str) -> list[tuple[str, str]]:
+    """Events listed on https://www.vlr.gg/events (ongoing + upcoming) whose title matches `pattern` (regex, case-insensitive)."""
+    from bs4 import BeautifulSoup
+
+    rx = re.compile(pattern, re.I)
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for a in BeautifulSoup(html, "html.parser").select("a[href]"):
+        m = re.match(r"^/event/(\d+)(?:/|$)", a["href"])
+        if not m or m.group(1) in seen:
+            continue
+        t = a.select_one(".event-item-title") or a.select_one(".wf-title")
+        title = _clean(t.get_text(" ")) if t else _clean(a.get_text(" ")).split(" Status")[0][:120]
+        if title and rx.search(title):
+            seen.add(m.group(1))
+            out.append((m.group(1), title))
+    return out
+
+
 def page_title(html: str) -> str:
     from bs4 import BeautifulSoup
 
@@ -447,10 +507,19 @@ def main() -> int:
            if env.get("NOW_JST") else dt.datetime.now(JST))
     live = env.get("LIVE") == "1"
 
-    events = parse_events(env)
+    events = parse_events(env) if (env.get("EVENTS", "").strip() or not env.get("EVENT_FILTER")) else []
+    if env.get("EVENT_FILTER"):
+        try:
+            found = discover_events(fetch_html("https://www.vlr.gg/events"), env["EVENT_FILTER"])
+        except Exception as e:
+            print(f"WARNING: could not read the VLR event list ({e!r})", file=sys.stderr)
+            found = []
+        known = {i for i, _ in events}
+        events += [(i, n) for i, n in found if i not in known]
+        print(f"events found by EVENT_FILTER={env['EVENT_FILTER']!r}: {found}")
     print(f"events: {[(i, n) for i, n in events]}")
     tz = ZoneInfo(env["VLR_TZ"]) if env.get("VLR_TZ") else None
-    cut = int(env.get("DAY_START", "0"))
+    cut = int(env.get("DAY_START") or "0")
     day = dt.date.fromisoformat(env["DAY"]) if env.get("DAY") else (now - dt.timedelta(hours=cut)).date() - dt.timedelta(days=1)
     all_ms: list[Match] = []
     failed = False
@@ -480,12 +549,19 @@ def main() -> int:
             sc = f"{m.sa}-{m.sb}" if m.sa is not None else "-"
             print(f"  {m.jst_date} {m.jst_time} JST  {m.a} vs {m.b}  [{st}] {sc}  {m.stage}")
         all_ms += ms
+    if env.get("ANALYZE") == "1":
+        for name in dict.fromkeys(m.event for m in all_ms):
+            analyze([m for m in all_ms if m.event == name])
+        if len({m.event for m in all_ms}) > 1:
+            print("\n######## ALL EVENTS TOGETHER ########")
+            analyze(all_ms)
+        return 2 if failed else 0
     print(f"\nnow={now:%Y-%m-%d %H:%M} JST  day starts {cut:02d}:00 JST  results_day={day}  live={live}")
     if not all_ms:
         print("no matches.")
         return 2 if failed else 0
-    plan = build_plan(all_ms, now, day, env.get("RESULTS_AT", f"{(cut + 1) % 24:02d}:00"),
-                      env.get("SCHEDULE_AT", f"{cut % 24:02d}:30"), cut)
+    plan = build_plan(all_ms, now, day, env.get("RESULTS_AT") or f"{(cut + 1) % 24:02d}:00",
+                      env.get("SCHEDULE_AT") or f"{cut % 24:02d}:30", cut)
     if not plan:
         print("nothing to post.")
         return 2 if failed else 0
@@ -495,6 +571,10 @@ def main() -> int:
     if env.get("TYPEFULLY_API_KEY") and env.get("SOCIAL_SET_ID"):
         api = Typefully(env["TYPEFULLY_API_KEY"], env["SOCIAL_SET_ID"])
         existing = api.titles()
+    if env.get("COMBINE") == "1":
+        # combine only what is not already posted (e.g. the schedule may have been created by an earlier run)
+        fresh = [a for a in plan if not any(a.key in t for t in existing)]
+        plan = combine_plan(fresh) + [a for a in plan if a not in fresh]
 
     for a in plan:
         dup = any(a.key in t for t in existing)
@@ -503,27 +583,29 @@ def main() -> int:
             print(f"[post {i}/{len(a.posts)}  weighted_len={wlen(t)}]\n{t}\n")
         if dup:
             continue
-        img_path = None
-        if a.image and env.get("IMAGES", "1") != "0":
-            try:
-                from vct_render import render_png
+        imgs: dict[int, str] = {}  # post index -> png path
+        todo = ([(0, a.image)] if a.image else []) + list(a.more_images)
+        if todo and env.get("IMAGES") != "0":
+            from vct_render import render_png
 
-                safe = re.sub(r"[^0-9A-Za-z]+", "_", a.key).strip("_")
-                img_path = render_png(a.image, os.path.join(env.get("IMG_DIR", "out"), f"{safe}.png"))
-                print("image:", img_path)
-            except Exception as e:  # never block the text post because of the image
-                print(f"WARNING: could not render image ({e!r}); posting text only", file=sys.stderr)
+            for idx, spec in todo:
+                try:
+                    safe = re.sub(r"[^0-9A-Za-z]+", "_", a.key).strip("_")
+                    imgs[idx] = render_png(spec, os.path.join(env.get("IMG_DIR", "out"), f"{safe}_{idx}.png"))
+                    print("image:", imgs[idx], "-> post", idx + 1)
+                except Exception as e:  # never block the text post because of the image
+                    print(f"WARNING: could not render image ({e!r}); that post is text only", file=sys.stderr)
         if live:
             if not api:
                 raise SystemExit("LIVE=1 needs TYPEFULLY_API_KEY and SOCIAL_SET_ID")
-            media_id = None
-            if img_path:
+            media: dict[int, str] = {}
+            for idx, path in imgs.items():
                 try:
-                    media_id = api.upload_image(img_path, alt=a.posts[0].split("\n")[0])
+                    media[idx] = api.upload_image(path, alt=a.posts[idx].split("\n")[0])
                 except Exception as e:
-                    print(f"WARNING: image upload failed ({e!r}); posting text only", file=sys.stderr)
-            res = api.create(a, media_id)
-            print("created draft id:", res.get("id"), "status:", res.get("status"), "image:", bool(media_id))
+                    print(f"WARNING: image upload failed ({e!r}); that post is text only", file=sys.stderr)
+            res = api.create(a, media)
+            print("created draft id:", res.get("id"), "status:", res.get("status"), "images:", len(media))
         else:
             print("(dry run: not created)")
     return 2 if failed else 0
@@ -587,6 +669,13 @@ def selftest() -> int:
     live_fb = """<div class="wf-label mod-large"> Tue, October 20, 2026 </div> <div class="wf-card"> <a class="wf-module-item match-item mod-color mod-first" href="/777944/x"> <div class="match-item-time"> 10:00 PM </div> <div class="match-item-vs"> <div class="match-item-vs-team mod-winner"> <div class="match-item-vs-team-name"> <div class="text-of"> <span class="flag mod-cn"></span> Wolves Esports </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 2 </div> </div> <div class="match-item-vs-team"> <div class="match-item-vs-team-name"> <div class="text-of"> A Team </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 0 </div> </div> </div> <div class="match-item-eta"> <div class="ml mod-completed"> <div class="ml-status">Completed</div> </div> </div> </a> </div>"""
     lm = parse_matches(live_fb, ZoneInfo("America/Denver"))[0]
     assert (lm.jst_date, lm.jst_time, lm.sa, lm.sb, lm.done) == (dt.date(2026, 10, 21), "13:00", 2, 0, True), lm
+    dh = """<a class="wf-card mod-flex event-item" href="/event/3167/vct-2027-emea-kickoff-mena-qualifier"><div class="event-item-title">VCT 2027: EMEA Kickoff - MENA Qualifier</div></a>
+    <a class="wf-card event-item" href="/event/3161/x"><div class="event-item-title">Valorant Masters Seoul 2027</div></a>
+    <a class="wf-card event-item" href="/event/3167/vct-2027-emea-kickoff-mena-qualifier"><div class="event-item-title">VCT 2027: EMEA Kickoff - MENA Qualifier</div></a>"""
+    assert discover_events(dh, "VCT 2027|Open Qualifier") == [("3167", "VCT 2027: EMEA Kickoff - MENA Qualifier")]
+    cp = combine_plan(p)
+    assert len(cp) == 1 and len(cp[0].posts) == len(p[0].posts) + len(p[1].posts) and cp[0].more_images[0][0] == len(p[0].posts)
+    assert p[1].key in cp[0].title and p[0].key in cp[0].title
     assert str(tz_from_text("Wednesday, October 21 12:00 AM EDT")) == "America/New_York"
     assert str(tz_from_text("x 9:00 PM PDT y")) == "America/Los_Angeles"
     # same match seen from a Pacific-time server gives the same JST time
