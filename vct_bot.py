@@ -32,6 +32,7 @@ import json
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from zoneinfo import ZoneInfo
 
@@ -45,6 +46,10 @@ X_LIMIT = 280  # weighted length for a non-premium X account
 
 class ParseError(Exception):
     pass
+
+
+class NoMatches(ParseError):
+    """The event page has no matches (yet). Normal for events that have not been scheduled."""
 
 
 @dataclass
@@ -160,7 +165,7 @@ def parse_matches(html: str, tz: ZoneInfo | None = None) -> list[Match]:
         stage_el = item.select_one(".match-item-event")
         out.append(Match(start, names[0], names[1], scores[0], scores[1], live, _clean(stage_el.get_text(" ")) if stage_el else ""))
     if not out:
-        raise ParseError("no matches found (page layout changed, or the request was blocked)")
+        raise NoMatches("no matches found (not scheduled yet, or the page layout changed / the request was blocked)")
     return out
 
 
@@ -528,6 +533,8 @@ def main() -> int:
             if env.get("HTML_FILE"):
                 html = open(env["HTML_FILE"], encoding="utf-8").read()
             else:
+                if all_ms or failed or eid != events[0][0]:
+                    time.sleep(1.5)  # be polite to vlr.gg when many events are covered
                 html = fetch_html(event_url(eid))
                 if tz is None:
                     try:
@@ -536,6 +543,9 @@ def main() -> int:
                         print(f"WARNING: could not detect VLR time zone ({e!r})", file=sys.stderr)
             print(f"\n===== event {eid} =====  VLR time zone: {tz or 'default (America/New_York)'}")
             ms = parse_matches(html, tz)
+        except NoMatches as e:
+            print(f"event {eid}: {e}")  # not an error: many events are listed before their matches exist
+            continue
         except ParseError as e:
             print(f"PARSE ERROR (event {eid}): {e}", file=sys.stderr)
             failed = True
