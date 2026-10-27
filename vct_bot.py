@@ -503,8 +503,8 @@ def main() -> int:
     env = os.environ
     if "--selftest" in sys.argv:
         return selftest()
-    now = (dt.datetime.strptime(env["NOW_JST"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
-           if env.get("NOW_JST") else dt.datetime.now(JST))
+    now_txt = re.sub(r"\s+", " ", (env.get("NOW_JST") or "").replace("T", " ")).strip()  # tolerate stray spaces
+    now = (dt.datetime.strptime(now_txt, "%Y-%m-%d %H:%M").replace(tzinfo=JST) if now_txt else dt.datetime.now(JST))
     live = env.get("LIVE") == "1"
 
     events = parse_events(env) if (env.get("EVENTS", "").strip() or not env.get("EVENT_FILTER")) else []
@@ -608,6 +608,13 @@ def main() -> int:
             print("created draft id:", res.get("id"), "status:", res.get("status"), "images:", len(media))
         else:
             print("(dry run: not created)")
+    try:
+        from vct_render import MISSING
+
+        if MISSING:
+            print("\nteams drawn WITHOUT a logo (put <team name>.png in the logos folder):", ", ".join(sorted(MISSING)))
+    except Exception:
+        pass
     return 2 if failed else 0
 
 

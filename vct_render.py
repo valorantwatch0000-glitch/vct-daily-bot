@@ -23,14 +23,57 @@ def _load_map() -> dict:
         return {}
 
 
+MISSING: set = set()  # teams drawn without a logo in this run (the bot prints them at the end)
+_INDEX: dict | None = None
+_EXTS = (".png", ".webp", ".jpg", ".jpeg")
+
+
+def _build_index() -> dict:
+    """Every image under the logo folder (sub-folders too) -> {name key: {"file", "glow"}}.
+    File name = team name. Several names: "Team A__TA.png". Dark logo: "Team A-glow.png"."""
+    idx: dict = {}
+    for root, _dirs, files in os.walk(LOGO_DIR):
+        if os.path.abspath(root) != os.path.abspath(LOGO_DIR) and ".git" in root:
+            continue
+        for fn in sorted(files):
+            stem, ext = os.path.splitext(fn)
+            if ext.lower() not in _EXTS:
+                continue
+            glow = bool(re.search(r"[-_ ]glow$", stem, re.I))
+            stem = re.sub(r"[-_ ]glow$", "", stem, flags=re.I)
+            rel = os.path.relpath(os.path.join(root, fn), LOGO_DIR)
+            for part in re.split(r"__|\+", stem):
+                k = _key(part)
+                if k and k not in idx:
+                    idx[k] = {"file": rel, "glow": glow}
+    return idx
+
+
+def _find_by_filename(team: str):
+    global _INDEX
+    if _INDEX is None:
+        _INDEX = _build_index()
+    want = _key(team)
+    if want in _INDEX:
+        return _INDEX[want]
+    # loose match: one name starts with the other (min 4 letters), e.g. "victory" ~ "victorynolimitsgaming"
+    for k, v in _INDEX.items():
+        if len(k) >= 4 and len(want) >= 4 and (want.startswith(k) or k.startswith(want)):
+            return v
+    return None
+
+
 def _logo_html(team: str, lmap: dict) -> str:
-    e = lmap.get(_key(team))
+    e = lmap.get(_key(team)) or _find_by_filename(team)
     if e:
         p = os.path.join(LOGO_DIR, e["file"])
         if os.path.exists(p):
             b64 = base64.b64encode(open(p, "rb").read()).decode()
+            mime = "image/webp" if p.lower().endswith(".webp") else ("image/jpeg" if p.lower().endswith((".jpg", ".jpeg")) else "image/png")
             glow = "filter:drop-shadow(0 0 1px #f2f4f7) drop-shadow(0 0 1px #f2f4f7);" if e.get("glow") else ""
-            return f'<img src="data:image/png;base64,{b64}" style="width:76px;height:76px;object-fit:contain;{glow}">'
+            return f'<img src="data:{mime};base64,{b64}" style="width:76px;height:76px;object-fit:contain;{glow}">'
+    if team and team.upper() != "TBD":
+        MISSING.add(team)
     words = re.findall(r"[A-Za-z0-9]+", team)
     ini = "".join(w[0] for w in words[:2]).upper() or "?"
     return f'<div class="ph">{html.escape(ini)}</div>'
