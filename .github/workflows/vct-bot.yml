@@ -2,9 +2,9 @@ name: VCT daily post
 
 on:
   schedule:
-    # GitHub Actions cron is UTC. 15:00 UTC = 00:00 JST, 16:00 UTC = 01:00 JST.
-    - cron: "5 15 * * *"
-    - cron: "5 16 * * *"
+    # GitHub Actions cron is UTC. 02:05 UTC = 11:05 JST, 03:05 UTC = 12:05 JST.
+    - cron: "5 2 * * *"
+    - cron: "5 3 * * *"
   workflow_dispatch:
     inputs:
       live:
@@ -12,6 +12,12 @@ on:
         default: "0"
       now_jst:
         description: "Override now, e.g. 2026-10-22 00:10 (optional, for testing)"
+        default: ""
+      analyze:
+        description: "1 = only analyze match start times (posts nothing)"
+        default: "0"
+      events:
+        description: "Override the EVENTS variable for this run (one per line or separated by ;)"
         default: ""
 
 jobs:
@@ -34,9 +40,16 @@ jobs:
           SOCIAL_SET_ID: ${{ vars.SOCIAL_SET_ID }}
           EVENT_URL: ${{ vars.EVENT_URL }}
           EVENT_NAME: ${{ vars.EVENT_NAME }}
+          EVENTS: ${{ github.event_name == 'workflow_dispatch' && inputs.events || vars.EVENTS }}
+          EVENT_FILTER: ${{ vars.EVENT_FILTER }}
+          COMBINE: ${{ vars.COMBINE }}
+          DAY_START: ${{ vars.DAY_START }}
+          RESULTS_AT: ${{ vars.RESULTS_AT }}
+          SCHEDULE_AT: ${{ vars.SCHEDULE_AT }}
           # Scheduled runs go live only when the repository variable LIVE is "1".
           LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live || vars.LIVE }}
           NOW_JST: ${{ github.event_name == 'workflow_dispatch' && inputs.now_jst || '' }}
+          ANALYZE: ${{ github.event_name == 'workflow_dispatch' && inputs.analyze || '' }}
       - name: Keep generated images (to check a dry run)
         if: always()
         uses: actions/upload-artifact@v4
