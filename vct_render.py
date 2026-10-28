@@ -63,6 +63,19 @@ def _find_by_filename(team: str):
     return None
 
 
+def _initials(team: str) -> str:
+    """Letters shown in the circle when a team has no logo, up to 4:
+    one word -> the word itself ("Gen.G" -> "GenG", "NRG" -> "NRG", "Fnatic" -> "Fnat");
+    several words -> first letters ("Team Liquid" -> "TL", "Natus Vincere Junior" -> "NVJ")."""
+    words = [re.sub(r"[^A-Za-z0-9]", "", w) for w in team.split()]
+    words = [w for w in words if w]
+    if not words:
+        return "?"
+    if len(words) == 1:
+        return words[0][:4]
+    return "".join(w[0] for w in words[:4]).upper()
+
+
 def _logo_html(team: str, lmap: dict) -> str:
     e = lmap.get(_key(team)) or _find_by_filename(team)
     if e:
@@ -74,9 +87,9 @@ def _logo_html(team: str, lmap: dict) -> str:
             return f'<img src="data:{mime};base64,{b64}" style="width:76px;height:76px;object-fit:contain;{glow}">'
     if team and team.upper() != "TBD":
         MISSING.add(team)
-    words = re.findall(r"[A-Za-z0-9]+", team)
-    ini = "".join(w[0] for w in words[:2]).upper() or "?"
-    return f'<div class="ph">{html.escape(ini)}</div>'
+    ini = _initials(team)
+    size = {1: 30, 2: 26, 3: 21, 4: 17}.get(len(ini), 17)
+    return f'<div class="ph" style="font-size:{size}px">{html.escape(ini)}</div>'
 
 
 CSS = """
