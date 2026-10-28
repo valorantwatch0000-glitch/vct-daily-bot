@@ -63,14 +63,31 @@ def _find_by_filename(team: str):
     return None
 
 
+_ABBR: dict | None = None
+
+
+def _abbr_table() -> dict:
+    """abbr.json (repo root): {team key: short letters}. Made so that no two known teams share the same letters."""
+    global _ABBR
+    if _ABBR is None:
+        try:
+            _ABBR = json.load(open(os.path.join(HERE, "abbr.json"), encoding="utf-8"))
+        except Exception:
+            _ABBR = {}
+    return _ABBR
+
+
 def _initials(team: str) -> str:
-    """Letters shown in the circle when a team has no logo, up to 4:
-    one word -> the word itself ("Gen.G" -> "GenG", "NRG" -> "NRG", "Fnatic" -> "Fnat");
-    several words -> first letters ("Team Liquid" -> "TL", "Natus Vincere Junior" -> "NVJ")."""
+    """Letters shown in the circle when a team has no logo, up to 4.
+    Known teams: abbr.json (unique). Others: one word -> the word's first 4 letters ("Gen.G" -> "GenG");
+    several words -> first letters ("Team Liquid" -> "TL")."""
+    hit = _abbr_table().get(_key(team))
+    if hit:
+        return hit
     words = [re.sub(r"[^A-Za-z0-9]", "", w) for w in team.split()]
     words = [w for w in words if w]
     if not words:
-        return "?"
+        return (team.replace(" ", "")[:2]) or "?"
     if len(words) == 1:
         return words[0][:4]
     return "".join(w[0] for w in words[:4]).upper()
