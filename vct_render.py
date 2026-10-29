@@ -66,6 +66,10 @@ def _find_by_filename(team: str):
 _ABBR: dict | None = None
 
 
+def _akey(name: str) -> str:
+    return _key(name) or name.strip().lower()  # names without Latin letters (Korean) keep their own text
+
+
 def _abbr_table() -> dict:
     """abbr.json (repo root): {team key: short letters}. Made so that no two known teams share the same letters."""
     global _ABBR
@@ -77,17 +81,33 @@ def _abbr_table() -> dict:
     return _ABBR
 
 
+_ABBR: dict | None = None
+
+
+def _abbr_map() -> dict:
+    """abbr.json = {team name: label up to 4 chars, unique per team}; made by tools/make_abbr.py."""
+    global _ABBR
+    if _ABBR is None:
+        _ABBR = {}
+        try:
+            for name, lab in json.load(open(os.path.join(HERE, "abbr.json"), encoding="utf-8")).items():
+                _ABBR[_akey(name)] = lab
+                _ABBR.setdefault(_akey(re.sub(r"\(.*?\)", "", name)), lab)  # "Natus Vincere (NAVI)" also as "Natus Vincere"
+        except Exception:
+            pass
+    return _ABBR
+
+
 def _initials(team: str) -> str:
-    """Letters shown in the circle when a team has no logo, up to 4.
-    Known teams: abbr.json (unique). Others: one word -> the word's first 4 letters ("Gen.G" -> "GenG");
-    several words -> first letters ("Team Liquid" -> "TL")."""
-    hit = _abbr_table().get(_key(team))
-    if hit:
-        return hit
-    words = [re.sub(r"[^A-Za-z0-9]", "", w) for w in team.split()]
+    """Letters shown in the circle when a team has no logo (max 4). Fixed unique labels come from abbr.json;
+    unknown teams: one word -> its first 4 letters ("Gen.G" -> "GenG"), several words -> their first letters."""
+    lab = _abbr_map().get(_akey(team))
+    if lab:
+        return lab
+    words = [re.sub(r"[\W_]", "", w) for w in team.split()]
     words = [w for w in words if w]
     if not words:
-        return (team.replace(" ", "")[:2]) or "?"
+        return "?"
     if len(words) == 1:
         return words[0][:4]
     return "".join(w[0] for w in words[:4]).upper()
