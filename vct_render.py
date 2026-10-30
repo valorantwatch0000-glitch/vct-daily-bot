@@ -116,6 +116,22 @@ def _initials(team: str) -> str:
     return "".join(w[0] for w in words[:4]).upper()
 
 
+_PH_ICON = None
+
+
+def _ph_icon() -> str:
+    """Valorant "V" placeholder shown above the short tag when a team has no logo (assets/valorant-placeholder.png)."""
+    global _PH_ICON
+    if _PH_ICON is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "valorant-placeholder.png")
+        try:
+            b64 = base64.b64encode(open(p, "rb").read()).decode()
+            _PH_ICON = f'<img src="data:image/png;base64,{b64}" style="width:36px;height:30px;object-fit:contain">'
+        except OSError:
+            _PH_ICON = ""
+    return _PH_ICON
+
+
 def _logo_html(team: str, lmap: dict) -> str:
     e = lmap.get(_key(team)) or _find_by_filename(team)
     if e:
@@ -128,8 +144,8 @@ def _logo_html(team: str, lmap: dict) -> str:
     if team and team.upper() != "TBD":
         MISSING.add(team)
     ini = _initials(team)
-    size = {1: 30, 2: 26, 3: 21, 4: 17}.get(len(ini), 17)
-    return f'<div class="ph" style="font-size:{size}px">{html.escape(ini)}</div>'
+    size = {1: 22, 2: 22, 3: 20, 4: 18}.get(len(ini), 16)
+    return f'<div class="ph">{_ph_icon()}<span style="font-size:{size}px">{html.escape(ini)}</span></div>'
 
 
 CSS = """
@@ -146,7 +162,7 @@ h1{margin:6px 0 0;font-size:56px;font-weight:900}
 .side.lose{opacity:.45}
 .score{width:150px;text-align:center;font-size:44px;font-weight:900;color:#ff6b78}
 .score.pending{font-size:20px;color:#a3adb8}
-.ph{width:76px;height:76px;border-radius:38px;background:#26303b;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex-shrink:0}
+.ph{width:76px;height:76px;border-radius:14px;background:#26303b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;flex-shrink:0;line-height:1}
 .sec{font-size:22px;font-weight:700;letter-spacing:.06em;color:#ff6b78;margin-top:10px}
 .foot{font-size:16px;color:#a3adb8;margin-top:8px}
 """
