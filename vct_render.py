@@ -140,7 +140,8 @@ def _logo_html(team: str, lmap: dict) -> str:
             b64 = base64.b64encode(open(p, "rb").read()).decode()
             mime = "image/webp" if p.lower().endswith(".webp") else ("image/jpeg" if p.lower().endswith((".jpg", ".jpeg")) else "image/png")
             glow = "filter:drop-shadow(0 0 1px #f2f4f7) drop-shadow(0 0 1px #f2f4f7);" if e.get("glow") else ""
-            return f'<img src="data:{mime};base64,{b64}" style="width:76px;height:76px;object-fit:contain;{glow}">'
+            return (f'<div class="lg"><img src="data:{mime};base64,{b64}" '
+                    f'style="max-width:60px;max-height:60px;object-fit:contain;{glow}"></div>')
     if team and team.upper() != "TBD":
         MISSING.add(team)
     ini = _initials(team)
@@ -162,6 +163,7 @@ h1{margin:6px 0 0;font-size:56px;font-weight:900}
 .side.lose{opacity:.45}
 .score{width:150px;text-align:center;font-size:44px;font-weight:900;color:#ff6b78}
 .score.pending{font-size:20px;color:#a3adb8}
+.lg{width:76px;height:76px;border-radius:14px;background:#26303b;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .ph{width:76px;height:76px;border-radius:14px;background:#26303b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;flex-shrink:0;line-height:1}
 .sec{font-size:22px;font-weight:700;letter-spacing:.06em;color:#ff6b78;margin-top:10px}
 .foot{font-size:16px;color:#a3adb8;margin-top:8px}
