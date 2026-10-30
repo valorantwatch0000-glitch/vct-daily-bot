@@ -30,7 +30,8 @@ _EXTS = (".png", ".webp", ".jpg", ".jpeg")
 
 def _build_index() -> dict:
     """Every image under the logo folder (sub-folders too) -> {name key: {"file", "glow"}}.
-    File name = team name. Several names: "Team A__TA.png". Dark logo: "Team A-glow.png"."""
+    File name = team name. Several names: "Team A__TA.png". Dark logo: "Team A-glow.png".
+    Dark-mode version: "Team A-dark.png" (preferred over the normal file when both exist)."""
     idx: dict = {}
     for root, _dirs, files in os.walk(LOGO_DIR):
         if os.path.abspath(root) != os.path.abspath(LOGO_DIR) and ".git" in root:
@@ -39,13 +40,15 @@ def _build_index() -> dict:
             stem, ext = os.path.splitext(fn)
             if ext.lower() not in _EXTS:
                 continue
+            dark = bool(re.search(r"[-_ ]dark$", stem, re.I))
+            stem = re.sub(r"[-_ ]dark$", "", stem, flags=re.I)
             glow = bool(re.search(r"[-_ ]glow$", stem, re.I))
             stem = re.sub(r"[-_ ]glow$", "", stem, flags=re.I)
             rel = os.path.relpath(os.path.join(root, fn), LOGO_DIR)
             for part in re.split(r"__|\+", stem):
                 k = _key(part)
-                if k and k not in idx:
-                    idx[k] = {"file": rel, "glow": glow}
+                if k and (k not in idx or (dark and not idx[k].get("dark"))):
+                    idx[k] = {"file": rel, "glow": glow, "dark": dark}
     return idx
 
 
