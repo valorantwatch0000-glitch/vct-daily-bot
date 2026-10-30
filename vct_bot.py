@@ -353,6 +353,12 @@ def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:0
         when = max(at_time(nxt, schedule_at), soon)
         actions.append(Action(f"[bot:schedule:{nxt}]", f"{md(nxt)} 対戦予定 [bot:schedule:{nxt}]",
                               schedule_posts(nxt, tomorrow), when, schedule_image(nxt, tomorrow)))
+    # Always post the results first, then the schedule: if both would go out at the same minute (or the
+    # schedule earlier), push the schedule 2 minutes after the results.
+    res = [a for a in actions if ":results:" in a.key]
+    sch = [a for a in actions if ":schedule:" in a.key]
+    if res and sch and sch[0].publish_at <= res[0].publish_at:
+        sch[0].publish_at = res[0].publish_at + dt.timedelta(minutes=2)
     return actions
 
 
