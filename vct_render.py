@@ -153,7 +153,8 @@ CSS = """
 body{margin:0;width:1200px;background:#0f1419;color:#f2f4f7;font-family:'Noto Sans CJK JP','Noto Sans JP',sans-serif;box-sizing:border-box;padding:48px 56px;display:flex;flex-direction:column;gap:28px}
 .kicker{font-size:20px;font-weight:700;letter-spacing:.12em;color:#ff6b78}
 h1{margin:6px 0 0;font-size:56px;font-weight:900}
-.sub{font-size:20px;color:#a3adb8;margin-top:8px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.sub{font-size:20px;color:#a3adb8;margin:0 0 8px;text-align:right}
 .rows{display:flex;flex-direction:column;gap:14px}
 .row{height:128px;background:#171d24;border-radius:14px;display:flex;align-items:center;padding:0 28px;gap:20px;box-sizing:border-box}
 .time{width:110px;font-size:34px;font-weight:900;display:flex;flex-direction:column;line-height:1}
@@ -209,8 +210,8 @@ def build_html(spec: dict) -> str:
   <div class="side left {'lose' if wa else ''}">{_logo_html(m['b'], lmap)}<div>{html.escape(m['b'])}</div></div>
 </div>"""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{_density_css(spec)}</style></head><body>
-<div><div class="kicker">{html.escape(spec['kicker'])}</div><h1>{html.escape(spec['title'])}</h1>
-<div class="sub">{html.escape(spec.get('sub', ''))}</div></div>
+<div><div class="kicker">{html.escape(spec['kicker'])}</div><div class="hrow"><h1>{html.escape(spec['title'])}</h1>
+<div class="sub">{html.escape(spec.get('sub', ''))}</div></div></div>
 <div class="rows">{rows}</div>
 <div class="foot">{html.escape(spec.get('foot', ''))}</div>
 </body></html>"""

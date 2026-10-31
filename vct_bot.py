@@ -294,14 +294,14 @@ def _img_rows(ms: list[Match]) -> list[dict]:
 
 def results_image(day: dt.date, done: list[Match], partial: bool) -> dict:
     return {"kicker": (event_name(done) or "VALORANT").upper(), "title": f"{md(day)} 結果",
-            "sub": "時刻は日本時間(JST)・全試合BO3",
+            "sub": "時刻は日本時間(JST)",
             "foot": "一部の試合は結果待ちです" if partial else "",
             "rows": _img_rows(done)}
 
 
 def schedule_image(day: dt.date, ms: list[Match]) -> dict:
     return {"kicker": (event_name(ms) or "VALORANT").upper(), "title": f"{md(day)} 本日の対戦",
-            "sub": "時刻は日本時間(JST)・全試合BO3", "pending_label": "VS",
+            "sub": "時刻は日本時間(JST)", "pending_label": "VS",
             "foot": "時刻は変更になる場合があります", "rows": _img_rows(ms)}
 
 
