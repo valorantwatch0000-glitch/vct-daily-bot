@@ -167,7 +167,7 @@ h1{margin:6px 0 0;font-size:56px;font-weight:900}
 .lg{width:76px;height:76px;border-radius:14px;background:#26303b;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .ph{width:76px;height:76px;border-radius:14px;background:#26303b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;flex-shrink:0;line-height:1}
 .sec{font-size:22px;font-weight:700;letter-spacing:.06em;color:#ff6b78;margin-top:10px}
-.foot{font-size:16px;color:#a3adb8;margin-top:8px}
+.foot{font-size:16px;color:#a3adb8;margin-top:8px;text-align:right}
 """
 
 
