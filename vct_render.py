@@ -170,6 +170,25 @@ h1{margin:6px 0 0;font-size:56px;font-weight:900}
 """
 
 
+def _density_css(spec: dict) -> str:
+    """Many matches in one image -> shrink the row height (and the logo / text with it) so the picture stays short.
+    Up to 5 matches: normal size (row 128px). More: row = 850px budget / matches, never below 60px."""
+    n = sum(1 for m in spec["rows"] if "section" not in m)
+    secs = sum(1 for m in spec["rows"] if "section" in m)
+    units = n + 0.4 * secs
+    if units <= 5:
+        return ""
+    rowh = max(60, min(128, int(850 / units) - 12))
+    f = rowh / 128
+    gap = max(8, round(14 * f))
+    logo = max(0.62, min(1.0, (rowh - 16) / 76))
+    return (f".rows{{gap:{gap}px}}.row{{height:{rowh}px;padding:0 24px}}"
+            f".time{{font-size:{max(22, round(34 * f))}px}}.time span{{font-size:12px;margin-top:3px}}"
+            f".side{{font-size:{max(18, round(24 * f))}px}}"
+            f".score{{font-size:{max(28, round(44 * f))}px}}.score.pending{{font-size:{max(16, round(20 * f))}px}}"
+            f".lg,.ph{{zoom:{logo:.3f}}}.sec{{margin-top:2px}}")
+
+
 def build_html(spec: dict) -> str:
     """spec: kicker,title,sub,foot,pending_label, rows=[{time,a,b,sa,sb}]"""
     lmap = _load_map()
@@ -189,7 +208,7 @@ def build_html(spec: dict) -> str:
   <div class="score {'' if done else 'pending'}">{html.escape(score)}</div>
   <div class="side left {'lose' if wa else ''}">{_logo_html(m['b'], lmap)}<div>{html.escape(m['b'])}</div></div>
 </div>"""
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{_density_css(spec)}</style></head><body>
 <div><div class="kicker">{html.escape(spec['kicker'])}</div><h1>{html.escape(spec['title'])}</h1>
 <div class="sub">{html.escape(spec.get('sub', ''))}</div></div>
 <div class="rows">{rows}</div>
