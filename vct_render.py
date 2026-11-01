@@ -145,8 +145,8 @@ def _logo_html(team: str, lmap: dict) -> str:
     if team and team.upper() != "TBD":
         MISSING.add(team)
     ini = _initials(team)
-    size = {1: 22, 2: 22, 3: 20, 4: 18}.get(len(ini), 16)
-    return f'<div class="ph">{_ph_icon()}<span style="font-size:{size}px">{html.escape(ini)}</span></div>'
+    size = {1: 32, 2: 32, 3: 30, 4: 26}.get(len(ini), 20)
+    return f'<div class="ph"><span style="font-size:{size}px">{html.escape(ini)}</span></div>'
 
 
 CSS = """
