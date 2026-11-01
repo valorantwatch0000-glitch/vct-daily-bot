@@ -16,6 +16,9 @@ on:
       analyze:
         description: "1 = only analyze match start times (posts nothing)"
         default: "0"
+      event_filter:
+        description: "Override EVENT_FILTER for this run (regex), e.g. Threshold China"
+        default: ""
       events:
         description: "Override the EVENTS variable for this run (one per line or separated by ;)"
         default: ""
@@ -43,7 +46,7 @@ jobs:
           EVENT_URL: ${{ vars.EVENT_URL }}
           EVENT_NAME: ${{ vars.EVENT_NAME }}
           EVENTS: ${{ github.event_name == 'workflow_dispatch' && inputs.events || vars.EVENTS }}
-          EVENT_FILTER: ${{ vars.EVENT_FILTER }}
+          EVENT_FILTER: ${{ github.event_name == 'workflow_dispatch' && inputs.event_filter || vars.EVENT_FILTER }}
           COMBINE: ${{ vars.COMBINE }}
           DAY_START: ${{ vars.DAY_START }}
           RESULTS_AT: ${{ vars.RESULTS_AT }}
