@@ -13,6 +13,8 @@ Environment variables
   ANALYZE            "1" = only print when matches start (JST) and the best day-boundary hour; posts nothing
   DAY_START          Hour (JST, 0-23) the "match day" starts. Default 0. Results/schedule are posted just after it.
   EVENTS             Events to cover, one per line: "3166 | VCT China 2026: Threshold" (id, optional name)
+  PANDASCORE_TOKEN   PandaScore API token (free "Fixtures" plan). When set, matches come from PandaScore instead of VLR.gg
+                     (SOURCE=vlr forces the old VLR.gg reader). EVENT_FILTER is then matched against "league serie tournament".
   EVENT_FILTER       Regex; also cover every ongoing/upcoming event on vlr.gg/events whose title matches, e.g. "VCT 2027|Open Qualifier"
   EVENT_URL          (old way) a single VLR.gg event matches page
   LIVE               "1" to really create drafts. Anything else = dry run.
@@ -509,6 +511,65 @@ def page_title(html: str) -> str:
     return _clean(h.get_text(" ")) if h else ""
 
 
+
+# ----------------------------------------------------------------- PandaScore source
+PS_BASE = "https://api.pandascore.co"
+
+
+def parse_ps_matches(rows: list, pattern: str = "") -> list[Match]:
+    """PandaScore match objects -> Match. `pattern` (regex) filters on "league serie tournament"."""
+    out: list[Match] = []
+    seen = set()
+    for r in rows:
+        if r.get("id") in seen or r.get("status") in ("canceled", "postponed"):
+            continue
+        seen.add(r.get("id"))
+        league = (r.get("league") or {}).get("name") or ""
+        serie = (r.get("serie") or {}).get("full_name") or (r.get("serie") or {}).get("name") or ""
+        tour = (r.get("tournament") or {}).get("name") or ""
+        label = _clean(f"{league} {serie}")
+        if pattern and not re.search(pattern, f"{league} {serie} {tour}", re.I):
+            continue
+        t = r.get("begin_at") or r.get("scheduled_at")
+        if not t:
+            continue
+        try:
+            start = dt.datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(UTC)
+        except ValueError:
+            continue
+        opp = [(o.get("opponent") or {}) for o in (r.get("opponents") or [])]
+        names = [o.get("name") or "TBD" for o in opp] + ["TBD", "TBD"]
+        ids = [o.get("id") for o in opp]
+        live = r.get("status") == "running"
+        sa = sb = None
+        if r.get("status") in ("finished", "running"):
+            sc = {x.get("team_id"): x.get("score") for x in (r.get("results") or [])}
+            if len(ids) == 2 and all(i in sc for i in ids):
+                sa, sb = sc[ids[0]], sc[ids[1]]
+        out.append(Match(start, names[0], names[1], sa, sb, live, tour, label or league))
+    return out
+
+
+def fetch_pandascore(token: str, now: dt.datetime, pattern: str = "") -> tuple[list[Match], list[str]]:
+    """Past + running + upcoming VALORANT matches around `now` (free "Fixtures" plan endpoints only)."""
+    import requests
+
+    lo = (now - dt.timedelta(days=4)).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    hi = (now + dt.timedelta(days=4)).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows: list = []
+    for path in ("past", "running", "upcoming"):
+        params = {"page[size]": 100, "sort": "begin_at"}
+        if path != "running":
+            params["range[begin_at]"] = f"{lo},{hi}"
+        r = requests.get(f"{PS_BASE}/valorant/matches/{path}", params=params,
+                         headers={"Authorization": f"Bearer {token}", "Accept": "application/json"}, timeout=30)
+        if r.status_code != 200:
+            raise ParseError(f"PandaScore /{path} returned HTTP {r.status_code}: {r.text[:200]}")
+        rows += r.json()
+        time.sleep(0.5)
+    leagues = sorted({_clean(f"{(x.get('league') or {}).get('name', '')} {(x.get('serie') or {}).get('full_name') or (x.get('serie') or {}).get('name', '')}") for x in rows})
+    return parse_ps_matches(rows, pattern), leagues
+
 # ----------------------------------------------------------------- main
 def main() -> int:
     env = os.environ
@@ -518,8 +579,9 @@ def main() -> int:
     now = (dt.datetime.strptime(now_txt, "%Y-%m-%d %H:%M").replace(tzinfo=JST) if now_txt else dt.datetime.now(JST))
     live = env.get("LIVE") == "1"
 
-    events = parse_events(env) if (env.get("EVENTS", "").strip() or not env.get("EVENT_FILTER")) else []
-    if env.get("EVENT_FILTER"):
+    use_ps = bool(env.get("PANDASCORE_TOKEN")) and env.get("SOURCE", "pandascore") != "vlr"
+    events = [] if use_ps else (parse_events(env) if (env.get("EVENTS", "").strip() or not env.get("EVENT_FILTER")) else [])
+    if env.get("EVENT_FILTER") and not use_ps:
         try:
             found = discover_events(fetch_html("https://www.vlr.gg/events"), env["EVENT_FILTER"])
         except Exception as e:
@@ -534,7 +596,19 @@ def main() -> int:
     day = dt.date.fromisoformat(env["DAY"]) if env.get("DAY") else (now - dt.timedelta(hours=cut)).date() - dt.timedelta(days=1)
     all_ms: list[Match] = []
     failed = False
-    for eid, ename in events:
+    if use_ps:
+        try:
+            all_ms, seen_events = fetch_pandascore(env["PANDASCORE_TOKEN"], now, env.get("EVENT_FILTER", ""))
+            print(f"PandaScore: events seen in the window: {seen_events}")
+            print(f"PandaScore: {len(all_ms)} matches kept (EVENT_FILTER={env.get('EVENT_FILTER', '')!r})")
+            for m in sorted(all_ms, key=lambda m: m.start):
+                st = "LIVE" if m.live else ("done" if m.done else "upcoming")
+                sc = f"{m.sa}-{m.sb}" if m.sa is not None else "-"
+                print(f"  {m.jst_date} {m.jst_time} JST  {m.a} vs {m.b}  [{st}] {sc}  {m.event} / {m.stage}")
+        except Exception as e:
+            print(f"PANDASCORE ERROR: {e!r}", file=sys.stderr)
+            failed = True
+    for eid, ename in ([] if use_ps else events):
         try:
             if env.get("HTML_FILE"):
                 html = open(env["HTML_FILE"], encoding="utf-8").read()
@@ -687,6 +761,16 @@ def selftest() -> int:
     fm = parse_matches(fb)
     assert fm[0].jst_time == "13:00" and fm[0].jst_date.month == 10 and fm[0].done, fm
     del os.environ["VLR_TZ"]
+    rows = [{"id": 1, "status": "finished", "begin_at": "2026-11-05T08:00:00Z", "league": {"name": "VCT EMEA"}, "serie": {"full_name": "Kickoff 2027"},
+             "tournament": {"name": "Group A"}, "opponents": [{"opponent": {"id": 10, "name": "Team Liquid"}}, {"opponent": {"id": 11, "name": "Fnatic"}}],
+             "results": [{"team_id": 10, "score": 2}, {"team_id": 11, "score": 1}]},
+            {"id": 2, "status": "not_started", "scheduled_at": "2026-11-06T11:00:00Z", "league": {"name": "VCT EMEA"}, "serie": {"name": "Kickoff"},
+             "opponents": [{"opponent": {"id": 10, "name": "Team Liquid"}}], "results": []},
+            {"id": 3, "status": "canceled", "begin_at": "2026-11-06T12:00:00Z", "league": {"name": "X"}, "serie": {}, "opponents": [], "results": []},
+            {"id": 4, "status": "finished", "begin_at": "2026-11-05T08:00:00Z", "league": {"name": "Other League"}, "serie": {}, "opponents": [], "results": []}]
+    pm = parse_ps_matches(rows, "VCT")
+    assert [(m.a, m.b, m.sa, m.sb, m.done) for m in pm] == [("Team Liquid", "Fnatic", 2, 1, True), ("Team Liquid", "TBD", None, None, False)], pm
+    assert pm[0].event == "VCT EMEA Kickoff 2027" and pm[1].start.hour == 11
     assert parse_events({"EVENTS": "3166 | VCT China 2026: Threshold\n2500\nhttps://www.vlr.gg/event/matches/99/x/"}) == [("3166", "VCT China 2026: Threshold"), ("2500", ""), ("99", "")]
     assert parse_events({"EVENT_URL": "https://www.vlr.gg/event/matches/3166/a/?x=1", "EVENT_NAME": "N"}) == [("3166", "N")]
     live_fb = """<div class="wf-label mod-large"> Tue, October 20, 2026 </div> <div class="wf-card"> <a class="wf-module-item match-item mod-color mod-first" href="/777944/x"> <div class="match-item-time"> 10:00 PM </div> <div class="match-item-vs"> <div class="match-item-vs-team mod-winner"> <div class="match-item-vs-team-name"> <div class="text-of"> <span class="flag mod-cn"></span> Wolves Esports </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 2 </div> </div> <div class="match-item-vs-team"> <div class="match-item-vs-team-name"> <div class="text-of"> A Team </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 0 </div> </div> </div> <div class="match-item-eta"> <div class="ml mod-completed"> <div class="ml-status">Completed</div> </div> </div> </a> </div>"""

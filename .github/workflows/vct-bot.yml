@@ -37,6 +37,8 @@ jobs:
       - run: python vct_bot.py
         env:
           TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          PANDASCORE_TOKEN: ${{ secrets.PANDASCORE_TOKEN }}
+          SOURCE: ${{ vars.SOURCE }}
           SOCIAL_SET_ID: ${{ vars.SOCIAL_SET_ID }}
           EVENT_URL: ${{ vars.EVENT_URL }}
           EVENT_NAME: ${{ vars.EVENT_NAME }}
