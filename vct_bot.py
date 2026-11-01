@@ -13,8 +13,8 @@ Environment variables
   ANALYZE            "1" = only print when matches start (JST) and the best day-boundary hour; posts nothing
   DAY_START          Hour (JST, 0-23) the "match day" starts. Default 0. Results/schedule are posted just after it.
   EVENTS             Events to cover, one per line: "3166 | VCT China 2026: Threshold" (id, optional name)
-  PANDASCORE_TOKEN   PandaScore API token (free "Fixtures" plan). When set, matches come from PandaScore instead of VLR.gg
-                     (SOURCE=vlr forces the old VLR.gg reader). EVENT_FILTER is then matched against "league serie tournament".
+  PANDASCORE_TOKEN   PandaScore API token (free "Fixtures" plan). Matches come from PandaScore; the old VLR.gg reader
+                     runs only with SOURCE=vlr. EVENT_FILTER is then matched against "league serie tournament".
   EVENT_FILTER       Regex; also cover every ongoing/upcoming event on vlr.gg/events whose title matches, e.g. "VCT 2027|Open Qualifier"
   EVENT_URL          (old way) a single VLR.gg event matches page
   LIVE               "1" to really create drafts. Anything else = dry run.
@@ -579,7 +579,10 @@ def main() -> int:
     now = (dt.datetime.strptime(now_txt, "%Y-%m-%d %H:%M").replace(tzinfo=JST) if now_txt else dt.datetime.now(JST))
     live = env.get("LIVE") == "1"
 
-    use_ps = bool(env.get("PANDASCORE_TOKEN")) and env.get("SOURCE", "pandascore") != "vlr"
+    use_ps = env.get("SOURCE", "") != "vlr"  # VLR.gg is read only when SOURCE=vlr is set explicitly (its terms forbid bots)
+    if use_ps and not env.get("PANDASCORE_TOKEN"):
+        print("ERROR: PANDASCORE_TOKEN is not set (GitHub: Settings > Secrets and variables > Actions > Secrets). Nothing fetched, nothing posted.", file=sys.stderr)
+        return 2
     events = [] if use_ps else (parse_events(env) if (env.get("EVENTS", "").strip() or not env.get("EVENT_FILTER")) else [])
     if env.get("EVENT_FILTER") and not use_ps:
         try:
