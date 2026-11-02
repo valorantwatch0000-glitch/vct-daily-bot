@@ -516,7 +516,7 @@ def page_title(html: str) -> str:
 PS_BASE = "https://api.pandascore.co"
 
 
-def parse_ps_matches(rows: list, pattern: str = "") -> list[Match]:
+def parse_ps_matches(rows: list, pattern: str = "", exclude: str = "") -> list[Match]:
     """PandaScore match objects -> Match. `pattern` (regex) filters on "league serie tournament"."""
     out: list[Match] = []
     seen = set()
@@ -529,6 +529,8 @@ def parse_ps_matches(rows: list, pattern: str = "") -> list[Match]:
         tour = (r.get("tournament") or {}).get("name") or ""
         label = _clean(f"{league} {serie}")
         if pattern and not re.search(pattern, f"{league} {serie} {tour}", re.I):
+            continue
+        if exclude and re.search(exclude, f"{league} {serie} {tour}", re.I):
             continue
         t = r.get("begin_at") or r.get("scheduled_at")
         if not t:
@@ -550,7 +552,7 @@ def parse_ps_matches(rows: list, pattern: str = "") -> list[Match]:
     return out
 
 
-def fetch_pandascore(token: str, now: dt.datetime, pattern: str = "") -> tuple[list[Match], list[str]]:
+def fetch_pandascore(token: str, now: dt.datetime, pattern: str = "", exclude: str = "") -> tuple[list[Match], list[str]]:
     """Past + running + upcoming VALORANT matches around `now` (free "Fixtures" plan endpoints only)."""
     import requests
 
@@ -568,7 +570,7 @@ def fetch_pandascore(token: str, now: dt.datetime, pattern: str = "") -> tuple[l
         rows += r.json()
         time.sleep(0.5)
     leagues = sorted({_clean(f"{(x.get('league') or {}).get('name', '')} {(x.get('serie') or {}).get('full_name') or (x.get('serie') or {}).get('name', '')}") for x in rows})
-    return parse_ps_matches(rows, pattern), leagues
+    return parse_ps_matches(rows, pattern, exclude), leagues
 
 # ----------------------------------------------------------------- main
 def main() -> int:
@@ -604,7 +606,7 @@ def main() -> int:
             # EVENTS used to name VLR event ids; PandaScore has no such ids, so events already running
             # under EVENTS (e.g. Threshold) are matched by name too: PS_EXTRA (regex), default "Threshold".
             pat = "|".join(x for x in (env.get("EVENT_FILTER", ""), env.get("PS_EXTRA", "Threshold")) if x)
-            all_ms, seen_events = fetch_pandascore(env["PANDASCORE_TOKEN"], now, pat)
+            all_ms, seen_events = fetch_pandascore(env["PANDASCORE_TOKEN"], now, pat, env.get("PS_EXCLUDE", "Game Changers|Streamers Battle"))
             print(f"PandaScore: events seen in the window: {seen_events}")
             print(f"PandaScore: {len(all_ms)} matches kept (EVENT_FILTER={env.get('EVENT_FILTER', '')!r})")
             for m in sorted(all_ms, key=lambda m: m.start):
@@ -774,6 +776,7 @@ def selftest() -> int:
              "opponents": [{"opponent": {"id": 10, "name": "Team Liquid"}}], "results": []},
             {"id": 3, "status": "canceled", "begin_at": "2026-11-06T12:00:00Z", "league": {"name": "X"}, "serie": {}, "opponents": [], "results": []},
             {"id": 4, "status": "finished", "begin_at": "2026-11-05T08:00:00Z", "league": {"name": "Other League"}, "serie": {}, "opponents": [], "results": []}]
+    assert [m.a for m in parse_ps_matches(rows, "VCT", "Kickoff 2027")] == []
     pm = parse_ps_matches(rows, "VCT")
     assert [(m.a, m.b, m.sa, m.sb, m.done) for m in pm] == [("Team Liquid", "Fnatic", 2, 1, True), ("Team Liquid", "TBD", None, None, False)], pm
     assert pm[0].event == "VCT EMEA Kickoff 2027" and pm[1].start.hour == 11
