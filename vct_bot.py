@@ -776,7 +776,8 @@ def selftest() -> int:
              "opponents": [{"opponent": {"id": 10, "name": "Team Liquid"}}], "results": []},
             {"id": 3, "status": "canceled", "begin_at": "2026-11-06T12:00:00Z", "league": {"name": "X"}, "serie": {}, "opponents": [], "results": []},
             {"id": 4, "status": "finished", "begin_at": "2026-11-05T08:00:00Z", "league": {"name": "Other League"}, "serie": {}, "opponents": [], "results": []}]
-    assert [m.a for m in parse_ps_matches(rows, "VCT", "Kickoff 2027")] == []
+    ex = parse_ps_matches(rows, "VCT", "Kickoff 2027")  # row 1 is excluded by its serie name, row 2 (serie "Kickoff") stays
+    assert [(m.a, m.b) for m in ex] == [("Team Liquid", "TBD")], ex
     pm = parse_ps_matches(rows, "VCT")
     assert [(m.a, m.b, m.sa, m.sb, m.done) for m in pm] == [("Team Liquid", "Fnatic", 2, 1, True), ("Team Liquid", "TBD", None, None, False)], pm
     assert pm[0].event == "VCT EMEA Kickoff 2027" and pm[1].start.hour == 11
