@@ -601,7 +601,10 @@ def main() -> int:
     failed = False
     if use_ps:
         try:
-            all_ms, seen_events = fetch_pandascore(env["PANDASCORE_TOKEN"], now, env.get("EVENT_FILTER", ""))
+            # EVENTS used to name VLR event ids; PandaScore has no such ids, so events already running
+            # under EVENTS (e.g. Threshold) are matched by name too: PS_EXTRA (regex), default "Threshold".
+            pat = "|".join(x for x in (env.get("EVENT_FILTER", ""), env.get("PS_EXTRA", "Threshold")) if x)
+            all_ms, seen_events = fetch_pandascore(env["PANDASCORE_TOKEN"], now, pat)
             print(f"PandaScore: events seen in the window: {seen_events}")
             print(f"PandaScore: {len(all_ms)} matches kept (EVENT_FILTER={env.get('EVENT_FILTER', '')!r})")
             for m in sorted(all_ms, key=lambda m: m.start):
