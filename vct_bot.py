@@ -213,6 +213,56 @@ def fetch_html(url: str) -> str:
 
 
 # ----------------------------------------------------------------- texts
+
+# ----------------------------------------------------------------- open-stage reduction
+_FAMOUS: set | None = None
+
+
+def _fkey(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower()) or name.strip().lower()
+
+
+def famous_keys() -> set:
+    """famous.json = teams worth naming when they lose in the early open rounds (made from the logo board)."""
+    global _FAMOUS
+    if _FAMOUS is None:
+        try:
+            _FAMOUS = {_fkey(n) for n in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "famous.json"), encoding="utf-8"))}
+        except Exception:
+            _FAMOUS = set()
+    return _FAMOUS
+
+
+def is_famous(name: str) -> bool:
+    k = _fkey(name)
+    fk = famous_keys()
+    return k in fk or any(len(x) >= 5 and len(k) >= 5 and (k.startswith(x) or x.startswith(k)) for x in fk)
+
+
+OPEN_RE = r"Open|Qualifier|\bQ[1-9]\b"
+LATE_RE = r"Playoff|Swiss|Round of (32|16|8|4)\b|Quarter|Semi|Final|Upper|Lower|Decider|Last Chance|Group|Kickoff Stage"
+
+
+def is_early_open(m: Match) -> bool:
+    """Early open-qualifier round (before the best 32): names come from PandaScore, tune with PS_OPEN / PS_LATE."""
+    text = f"{m.event} {m.stage}"
+    return bool(re.search(os.environ.get("PS_OPEN") or OPEN_RE, text, re.I)) and not re.search(os.environ.get("PS_LATE") or LATE_RE, text, re.I)
+
+
+def reduce_open(done: list[Match]) -> tuple[list[Match], int]:
+    """Early open rounds: keep only matches a famous team lost; return (matches to show, how many were left out)."""
+    keep, hidden = [], 0
+    for m in done:
+        if not is_early_open(m):
+            keep.append(m)
+            continue
+        loser = m.b if (m.sa or 0) > (m.sb or 0) else m.a
+        if m.sa != m.sb and is_famous(loser):
+            keep.append(m)
+        else:
+            hidden += 1
+    return keep, hidden
+
 def wlen(s: str) -> int:
     """Approximate X weighted length: CJK / full-width characters count double."""
     n = 0
@@ -270,9 +320,9 @@ def _lines(ms: list[Match], fmt) -> list[str]:
     return out
 
 
-def results_posts(day: dt.date, done: list[Match], partial: bool) -> list[str]:
+def results_posts(day: dt.date, done: list[Match], partial: bool, hidden: int = 0) -> list[str]:
     lines = _lines(done, lambda m: f"{m.a} {m.sa}-{m.sb} {m.b}")
-    foot = ("※一部の試合は結果待ちです\n" if partial else "") + HASHTAGS
+    foot = ("※一部の試合は結果待ちです\n" if partial else "") + (f"※ほか{hidden}試合の結果は省略\n" if hidden else "") + HASHTAGS
     return split_posts(f"【{md(day)} 結果】{event_name(done)}", lines, foot)
 
 
@@ -294,10 +344,10 @@ def _img_rows(ms: list[Match]) -> list[dict]:
     return rows
 
 
-def results_image(day: dt.date, done: list[Match], partial: bool) -> dict:
+def results_image(day: dt.date, done: list[Match], partial: bool, hidden: int = 0) -> dict:
     return {"kicker": (event_name(done) or "VALORANT").upper(), "title": f"{md(day)} 結果",
             "sub": "時刻は日本時間(JST)",
-            "foot": "一部の試合は結果待ちです" if partial else "",
+            "foot": " / ".join(x for x in ("一部の試合は結果待ちです" if partial else "", f"ほか{hidden}試合の結果は省略" if hidden else "") if x),
             "rows": _img_rows(done)}
 
 
@@ -344,11 +394,13 @@ def build_plan(ms: list[Match], now: dt.datetime, day: dt.date, results_at="01:0
     done = [m for m in todays if m.done]
     if todays and done:
         all_done = len(done) == len(todays)
-        if all_done or final:
+        shown, hidden = reduce_open(done)  # early open rounds: only famous-team losses are listed, the rest is counted
+        if (all_done or final) and shown:
             when = max(at_time(nxt, results_at), soon) if all_done else soon
+            shown = sorted(shown, key=lambda m: m.start)
             actions.append(Action(f"[bot:results:{day}]", f"{md(day)} 結果 [bot:results:{day}]",
-                                  results_posts(day, sorted(done, key=lambda m: m.start), not all_done), when,
-                                  results_image(day, sorted(done, key=lambda m: m.start), not all_done)))
+                                  results_posts(day, shown, not all_done, hidden), when,
+                                  results_image(day, shown, not all_done, hidden)))
 
     tomorrow = [m for m in ms if gday(m, cut) == nxt and not (is_tbd(m.a) and is_tbd(m.b))]
     if tomorrow:
@@ -781,6 +833,14 @@ def selftest() -> int:
     pm = parse_ps_matches(rows, "VCT")
     assert [(m.a, m.b, m.sa, m.sb, m.done) for m in pm] == [("Team Liquid", "Fnatic", 2, 1, True), ("Team Liquid", "TBD", None, None, False)], pm
     assert pm[0].event == "VCT EMEA Kickoff 2027" and pm[1].start.hour == 11
+    mm = lambda a, b, sa, sb, ev, st="": Match(dt.datetime(2026, 11, 5, 9, 0, tzinfo=UTC), a, b, sa, sb, False, st, ev)
+    o = [mm("Unknown FC", "Team Liquid", 2, 0, "VCT EMEA Kickoff 2027: EU Q1", "Round of 128"),  # famous loser -> shown
+         mm("Foo", "Bar", 2, 1, "VCT EMEA Kickoff 2027: EU Q1", "Round of 128"),  # nobody famous -> hidden
+         mm("Fnatic", "Team Heretics", 2, 1, "VCT EMEA Kickoff 2027: EU Q1", "Round of 32"),  # best 32 -> always shown
+         mm("Fnatic", "Gentle Mates", 2, 0, "VCT EMEA Kickoff 2027", "Group A")]  # not an open round
+    sh, hd = reduce_open(o)
+    assert (len(sh), hd) == (3, 1) and sh[0].a == "Unknown FC", (sh, hd)
+    assert "ほか1試合" in results_posts(dt.date(2026, 11, 5), sh, False, 1)[0] and "ほか1試合" in results_image(dt.date(2026, 11, 5), sh, False, 1)["foot"]
     assert parse_events({"EVENTS": "3166 | VCT China 2026: Threshold\n2500\nhttps://www.vlr.gg/event/matches/99/x/"}) == [("3166", "VCT China 2026: Threshold"), ("2500", ""), ("99", "")]
     assert parse_events({"EVENT_URL": "https://www.vlr.gg/event/matches/3166/a/?x=1", "EVENT_NAME": "N"}) == [("3166", "N")]
     live_fb = """<div class="wf-label mod-large"> Tue, October 20, 2026 </div> <div class="wf-card"> <a class="wf-module-item match-item mod-color mod-first" href="/777944/x"> <div class="match-item-time"> 10:00 PM </div> <div class="match-item-vs"> <div class="match-item-vs-team mod-winner"> <div class="match-item-vs-team-name"> <div class="text-of"> <span class="flag mod-cn"></span> Wolves Esports </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 2 </div> </div> <div class="match-item-vs-team"> <div class="match-item-vs-team-name"> <div class="text-of"> A Team </div> </div> <div class="match-item-vs-team-score sp-mask mod-dash"> 0 </div> </div> </div> <div class="match-item-eta"> <div class="ml mod-completed"> <div class="ml-status">Completed</div> </div> </div> </a> </div>"""
