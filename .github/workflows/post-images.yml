@@ -1,0 +1,24 @@
+name: Post images (one-shot)
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job file, e.g. posts/job_1106.json"
+        default: ""
+      live:
+        description: "1 = publish now, 0 = save as draft only"
+        default: "0"
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python tools/post_images.py "${{ inputs.job }}"
+        env:
+          TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          SOCIAL_SET_ID: ${{ vars.SOCIAL_SET_ID }}
+          LIVE: ${{ inputs.live }}
