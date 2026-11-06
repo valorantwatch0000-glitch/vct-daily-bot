@@ -20,6 +20,7 @@ import vct_render as vr
 
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "oq_config.json"), encoding="utf8"))
 WD = vb.WEEKDAY
+LATE = re.compile(r"Round of (8|4|2)\b|Quarter|Semi|Final", re.I)  # best 8 and later
 
 
 def nkey(s: str) -> str:
@@ -68,8 +69,9 @@ def analyze_event(ev: dict, ms: list, now: dt.datetime) -> dict:
         if canon(m.a) or canon(m.b):
             print(f"    [{'done' if m.done else 'up'}] {m.start.astimezone(vb.JST):%m-%d %H:%M} {m.a} {m.sa}-{m.sb} {m.b} ({m.stage})")
     first = min((m for m in nxt.values()), key=lambda m: m.start, default=None)
+    late = any(LATE.search(m.stage or "") for m in win + up)  # best 8 reached: back to the usual full tables
     return {"ev": ev, "adv": [t for t in order if t in adv], "out": [t for t in order if t in out],
-            "next": first, "direct": sorted(direct, key=lambda d: d[2].start)}
+            "next": first, "direct": sorted(direct, key=lambda d: d[2].start), "late": late, "win": win, "up": up}
 
 
 # ----------------------------------------------------------------- rendering
@@ -152,6 +154,18 @@ def build(rs: list, now: dt.datetime, img_dir: str):
     """-> list of (text, png_path or None) in thread order."""
     posts = []
     for r in rs:
+        if r["late"]:  # usual style: every match of the stage, results then schedule
+            for m in r["win"] + r["up"]:
+                m.event = r["ev"]["short"]
+            short = re.sub(r"[^0-9A-Za-z]+", "_", r["ev"]["short"])
+            if r["win"]:
+                for i, t in enumerate(vb.results_posts(now.date(), r["win"], False)):
+                    posts.append((t, vr.render_png(vb.results_image(now.date(), r["win"], False), os.path.join(img_dir, f"late_res_{short}.png")) if i == 0 else None))
+            if r["up"]:
+                day = min(r["up"], key=lambda m: m.start).start.astimezone(vb.JST).date()
+                for i, t in enumerate(vb.schedule_posts(day, r["up"])):
+                    posts.append((t, vr.render_png(vb.schedule_image(day, r["up"]), os.path.join(img_dir, f"late_sch_{short}.png")) if i == 0 else None))
+            continue
         if not (r["adv"] or r["out"]):
             continue
         t = f"【{r['ev']['label']}】 {now.month}/{now.day}の結果\n▶ 勝ち上がり{len(r['adv'])}チーム／敗退{len(r['out'])}チーム\n"
@@ -160,7 +174,7 @@ def build(rs: list, now: dt.datetime, img_dir: str):
         t += "※ロゴボード掲載チームのみ。時刻は日本時間\n出典: VLR.gg"
         short = re.sub(r"[^0-9A-Za-z]+", "_", r["ev"]["short"])
         posts.append((t, results_png(r, now, os.path.join(img_dir, f"res_{short}.png"))))
-    planned = [r for r in rs if r["adv"]]
+    planned = [r for r in rs if r["adv"] and not r["late"]]
     if planned or CFG.get("ongoing"):
         lines = ["【VCT Open Qualifiers】 ロゴボードのチームの予定"]
         for r in planned:
@@ -189,6 +203,13 @@ def selftest() -> int:
     assert len(r["direct"]) == 1
     posts = build([r, analyze_event(CFG["events"][1], [], now)], now, os.environ.get("IMG_DIR", "out"))
     assert len(posts) == 2 and all(os.path.exists(p) for _, p in posts)
+    L = [vb.Match(U(8, 5), "Jackpot", "Rase", 2, 0, False, "Round of 8 Open Qualifier #1", event="NA Q1"),
+         vb.Match(U(9, 7), "Dynamo", "Berzerkers", None, None, False, "Round of 4 Open Qualifier #1", event="NA Q1")]
+    nowl = dt.datetime(2026, 11, 8, 11, 5, tzinfo=J)
+    rl = analyze_event(CFG["events"][1], L, nowl)
+    assert rl["late"]
+    pl = build([rl], nowl, os.environ.get("IMG_DIR", "out"))
+    assert len(pl) == 3 and "結果" in pl[0][0] and "対戦予定" in pl[1][0] and "開催中" in pl[2][0], pl
     print("selftest ok")
     return 0
 
@@ -234,7 +255,7 @@ def main() -> int:
             print("already posted today, skip")
             return 0
     for t, p in posts:
-        print(f"\n--- post ({p})\n{t}")
+        print(f"\n--- post ({p})\n{t}")  # p may be None (text-only continuation)
     if not live:
         print("(dry run: not created)")
         return 0
@@ -242,7 +263,8 @@ def main() -> int:
     for t, p in posts:
         d = {"text": t}
         try:
-            d["media_ids"] = [api.upload_image(p, alt=t.split("\n")[0])]
+            if p:
+                d["media_ids"] = [api.upload_image(p, alt=t.split("\n")[0])]
         except Exception as e:
             print(f"WARNING: image upload failed ({e!r}); text only", file=sys.stderr)
         body_posts.append(d)
