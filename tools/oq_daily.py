@@ -243,8 +243,20 @@ def selftest() -> int:
     new = auto_register(ev, [vb.Match(U(9, 7), "Brand New Team", "Dynamo", None, None, False, "Qualifier Playoffs"),
                              vb.Match(U(9, 7), "TBD", "Jackpot", None, None, False, "Qualifier Playoffs")], st)
     assert new == ["Brand New Team"] and "Brand New Team" in ev["board"] and st == {"3186": ["Brand New Team"]}, (new, st)
+    assert is_live({"EVENT_NAME": "schedule"}) and not is_live({"EVENT_NAME": "schedule", "VAR_LIVE": "0"})
+    assert not is_live({"EVENT_NAME": "workflow_dispatch", "INPUT_LIVE": "0", "VAR_LIVE": "1"}) and is_live({"EVENT_NAME": "workflow_dispatch", "INPUT_LIVE": "1"})
+    assert not is_live({})
     print("selftest ok")
     return 0
+
+
+def is_live(env) -> bool:
+    """Scheduled runs are live unless the repo variable OQ_LIVE is "0". Manual runs follow their own "live" input."""
+    if env.get("EVENT_NAME") == "workflow_dispatch":
+        return env.get("INPUT_LIVE") == "1"
+    if env.get("EVENT_NAME") == "schedule":
+        return env.get("VAR_LIVE") != "0"
+    return env.get("LIVE") == "1"
 
 
 def main() -> int:
@@ -253,7 +265,7 @@ def main() -> int:
         return selftest()
     txt = re.sub(r"\s+", " ", (env.get("NOW_JST") or "").replace("T", " ")).strip()
     now = dt.datetime.strptime(txt, "%Y-%m-%d %H:%M").replace(tzinfo=vb.JST) if txt else dt.datetime.now(vb.JST)
-    live = env.get("LIVE") == "1"
+    live = is_live(env)
     rs, failed = [], False
     state = load_state()
     for ev in CFG["events"]:

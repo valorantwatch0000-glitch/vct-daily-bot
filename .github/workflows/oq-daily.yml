@@ -29,7 +29,9 @@ jobs:
         env:
           TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
           SOCIAL_SET_ID: ${{ vars.SOCIAL_SET_ID }}
-          LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live || vars.OQ_LIVE }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_LIVE: ${{ inputs.live }}
+          VAR_LIVE: ${{ vars.OQ_LIVE }}
           NOW_JST: ${{ github.event_name == 'workflow_dispatch' && inputs.now_jst || '' }}
       - name: Save auto-registered teams
         run: |
