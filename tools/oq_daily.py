@@ -52,16 +52,18 @@ def analyze_event(ev: dict, ms: list, now: dt.datetime) -> dict:
                     nxt[c] = m
         if ca and cb:
             direct.append((ca, cb, m))
-    for m in win:
-        ca, cb = canon(m.a), canon(m.b)
-        if m.sa == m.sb:  # 0-0 etc. (walkover): outcome unknown, rely on upcoming
+    state = {}  # latest decided result per team inside the window: True = won, False = lost
+    for m in sorted(win, key=lambda m: m.start):
+        if m.sa == m.sb:  # 0-0 etc. (walkover): outcome unknown, rely on later matches
             continue
+        ca, cb = canon(m.a), canon(m.b)
         w, l = (ca, cb) if m.sa > m.sb else (cb, ca)
         if w:
-            adv.add(w)
-        if l and l not in adv:
-            out.add(l)
-    out -= adv
+            state[w] = True
+        if l:
+            state[l] = False
+    adv |= {t for t, won in state.items() if won}
+    out = {t for t, won in state.items() if not won} - {t for t in adv if t in nxt}
     for m in win + up:
         if canon(m.a) or canon(m.b):
             print(f"    [{'done' if m.done else 'up'}] {m.start.astimezone(vb.JST):%m-%d %H:%M} {m.a} {m.sa}-{m.sb} {m.b} ({m.stage})")
@@ -178,10 +180,12 @@ def selftest() -> int:
           vb.Match(U(6, 5, 30), "VINFO Esports", "Engines Stuttgart", 1, 2, False, "Round of 128"),
           vb.Match(U(7, 3), "Szach Mat", "Team Protocol", None, None, False, "Round of 64"),
           vb.Match(U(7, 3), "Barca eSports", "FAST LEARNER", None, None, False, "Round of 64"),
-          vb.Match(U(7, 3), "Espergaerde Esport", "X", 0, 0, False, "Round of 128")]
+          vb.Match(U(6, 3), "Espergaerde Esport", "Atlas", 2, 0, False, "Round of 256"),
+          vb.Match(U(6, 5, 30), "Espergaerde Esport", "Engines Stuttgart", 1, 2, False, "Round of 128"),
+          vb.Match(U(6, 3), "LEO Esports", "Malgachitos", 0, 0, False, "Round of 256")]
     r = analyze_event(CFG["events"][0], ms, now)
     assert r["adv"] == ["Szach Mat", "Barça eSports", "FAST LEARNER"], r["adv"]
-    assert r["out"] == ["VINFO Esports"], r["out"]
+    assert r["out"] == ["Espergærde Esport", "VINFO Esports"], r["out"]  # won R256, lost R128 -> out; 0-0 ignored
     assert len(r["direct"]) == 1
     posts = build([r, analyze_event(CFG["events"][1], [], now)], now, os.environ.get("IMG_DIR", "out"))
     assert len(posts) == 2 and all(os.path.exists(p) for _, p in posts)
