@@ -1,0 +1,37 @@
+name: Open Qualifier daily post
+on:
+  schedule:
+    - cron: "5 2 * * *"   # 11:05 JST
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "1 = really post (scheduled 3 min ahead), 0 = dry run"
+        default: "0"
+      now_jst:
+        description: "Override now, e.g. 2026-11-06 11:05 (optional)"
+        default: ""
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - run: python tools/oq_daily.py --selftest
+      - run: python tools/oq_daily.py
+        env:
+          TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          SOCIAL_SET_ID: ${{ vars.SOCIAL_SET_ID }}
+          LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live || vars.OQ_LIVE }}
+          NOW_JST: ${{ github.event_name == 'workflow_dispatch' && inputs.now_jst || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oq-images
+          path: out/*.png
+          if-no-files-found: ignore

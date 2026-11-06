@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "id": "3175",
+      "label": "EMEA Kickoff｜Europe Q1",
+      "short": "EMEA Europe Q1",
+      "kicker": "EMEA KICKOFF · EUROPE QUALIFIER 1",
+      "board": {
+        "Szach Mat": [], "FRG": [], "CGN Esports": [], "RB CORP": [], "Pixel Lumina": [], "Aurora Gaming": [],
+        "Barça eSports": ["Barca eSports"], "BONK": [], "F9 EICAR": [], "shine or die": [], "VentuCorp eSports": [],
+        "UNIWAY": [], "Twisted Saints Esports": [], "FULL BOX 200": [], "WIP Esports": [], "Royal Legion": [],
+        "FAST LEARNER": [], "Glacial Guardians": [], "Dortmund eSports": [], "Espergærde Esport": ["Espergaerde Esport"],
+        "HL Tauri Esports": [], "VINFO Esports": [], "LEO Esports": []
+      }
+    },
+    {
+      "id": "3186",
+      "label": "NA Kickoff｜North America Q1",
+      "short": "NA Q1",
+      "kicker": "NA KICKOFF · NORTH AMERICA QUALIFIER 1",
+      "board": {
+        "Jackpot": [], "Winthrop University": [], "Evictix": [], "Berzerkers": [], "Nightblood Gaming": [],
+        "Division One": [], "Dynamo Esports": ["Dynamo"], "Maryville Esports": ["Maryville University"]
+      }
+    }
+  ],
+  "ongoing": ["BR / LAN / LAS Qualifier は開催中"]
+}
