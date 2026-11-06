@@ -62,6 +62,9 @@ def analyze_event(ev: dict, ms: list, now: dt.datetime) -> dict:
         if l and l not in adv:
             out.add(l)
     out -= adv
+    for m in win + up:
+        if canon(m.a) or canon(m.b):
+            print(f"    [{'done' if m.done else 'up'}] {m.start.astimezone(vb.JST):%m-%d %H:%M} {m.a} {m.sa}-{m.sb} {m.b} ({m.stage})")
     first = min((m for m in nxt.values()), key=lambda m: m.start, default=None)
     return {"ev": ev, "adv": [t for t in order if t in adv], "out": [t for t in order if t in out],
             "next": first, "direct": sorted(direct, key=lambda d: d[2].start)}
