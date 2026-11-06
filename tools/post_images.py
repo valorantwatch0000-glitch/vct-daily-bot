@@ -17,7 +17,11 @@ for p in job["posts"]:
     posts.append(d)
 body = {"draft_title": job["title"], "platforms": {"x": {"enabled": True, "posts": posts}}}
 if os.environ.get("LIVE") == "1":
-    body["publish_at"] = job.get("publish_at", "now")
+    pa = job.get("publish_at", "now")
+    if pa == "now":  # X blocks direct publishing of text that looks like a URL (e.g. "VLR.gg"); schedule 3 min ahead instead
+        import datetime as dt
+        pa = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=3)).replace(microsecond=0).isoformat()
+    body["publish_at"] = pa
 r = api.s.post(f"{api.BASE}/social-sets/{api.sid}/drafts", json=body, timeout=30)
 print(r.status_code, r.text[:500])
 r.raise_for_status()
