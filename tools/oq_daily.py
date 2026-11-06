@@ -20,6 +20,34 @@ import vct_render as vr
 
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "oq_config.json"), encoding="utf8"))
 WD = vb.WEEKDAY
+STATE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "oq_state.json")  # teams auto-added after reaching Qualifier Playoffs
+PLAYOFF = re.compile(r"Playoff|Play-?In", re.I)
+
+
+def load_state() -> dict:
+    try:
+        return json.load(open(STATE_PATH, encoding="utf8"))
+    except Exception:
+        return {}
+
+
+def auto_register(ev: dict, ms: list, state: dict) -> list:
+    """Teams playing a Qualifier Playoffs / Play-In match that are not on the board yet -> added to the board list (kept in oq_state.json)."""
+    known = {nkey(n) for n in alias_map(ev["board"])}
+    new = []
+    for m in ms:
+        if not PLAYOFF.search(m.stage or ""):
+            continue
+        for n in (m.a, m.b):
+            if not vb.is_tbd(n) and nkey(n) not in known:
+                known.add(nkey(n))
+                new.append(n.strip())
+    if new:
+        lst = state.setdefault(ev["id"], [])
+        lst += [n for n in new if n not in lst]
+        for n in new:
+            ev["board"].setdefault(n, [])
+    return new
 LATE = re.compile(r"Round of (8|4|2)\b|Quarter|Semi|Final", re.I)  # best 8 and later
 
 
@@ -210,6 +238,11 @@ def selftest() -> int:
     assert rl["late"]
     pl = build([rl], nowl, os.environ.get("IMG_DIR", "out"))
     assert len(pl) == 3 and "結果" in pl[0][0] and "対戦予定" in pl[1][0] and "開催中" in pl[2][0], pl
+    ev = json.loads(json.dumps(CFG["events"][1]))
+    st = {}
+    new = auto_register(ev, [vb.Match(U(9, 7), "Brand New Team", "Dynamo", None, None, False, "Qualifier Playoffs"),
+                             vb.Match(U(9, 7), "TBD", "Jackpot", None, None, False, "Qualifier Playoffs")], st)
+    assert new == ["Brand New Team"] and "Brand New Team" in ev["board"] and st == {"3186": ["Brand New Team"]}, (new, st)
     print("selftest ok")
     return 0
 
@@ -222,6 +255,11 @@ def main() -> int:
     now = dt.datetime.strptime(txt, "%Y-%m-%d %H:%M").replace(tzinfo=vb.JST) if txt else dt.datetime.now(vb.JST)
     live = env.get("LIVE") == "1"
     rs, failed = [], False
+    state = load_state()
+    for ev in CFG["events"]:
+        for n in state.get(ev["id"], []):
+            ev["board"].setdefault(n, [])
+    changed = False
     for i, ev in enumerate(CFG["events"]):
         try:
             if i:
@@ -234,6 +272,10 @@ def main() -> int:
                 pass
             ms = vb.parse_matches(page, tz)
             print(f"{ev['short']}: parsed {len(ms)} matches")
+            added = auto_register(ev, ms, state)
+            if added:
+                changed = True
+                print(f"  auto-registered (reached Qualifier Playoffs): {added}")
             rs.append(analyze_event(ev, ms, now))
             r = rs[-1]
             print(f"  advanced={r['adv']} out={r['out']} direct={[(a, b) for a, b, _ in r['direct']]}")
@@ -243,6 +285,8 @@ def main() -> int:
     if failed:  # never post a half-true picture
         print("a source failed: nothing posted", file=sys.stderr)
         return 2
+    if changed and live:
+        json.dump(state, open(STATE_PATH, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     posts = build(rs, now, env.get("IMG_DIR", "out"))
     if not posts:
         print("nothing to post.")
