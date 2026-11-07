@@ -203,7 +203,7 @@ def build(rs: list, now: dt.datetime, img_dir: str):
         t += "※ロゴボード掲載チームのみ。時刻は日本時間\n出典: VLR.gg"
         short = re.sub(r"[^0-9A-Za-z]+", "_", r["ev"]["short"])
         posts.append((t, results_png(r, now, os.path.join(img_dir, f"res_{short}.png"))))
-    planned = [r for r in rs if r["adv"] and not r["late"]]
+    planned = [r for r in rs if r["adv"] and not r["late"] and r["next"]]
     if planned or CFG.get("ongoing"):
         lines = ["【VCT Open Qualifiers】 ロゴボードのチームの予定"]
         for r in planned:
