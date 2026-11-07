@@ -97,7 +97,8 @@ def analyze_event(ev: dict, ms: list, now: dt.datetime) -> dict:
         if canon(m.a) or canon(m.b):
             print(f"    [{'done' if m.done else 'up'}] {m.start.astimezone(vb.JST):%m-%d %H:%M} {m.a} {m.sa}-{m.sb} {m.b} ({m.stage})")
     first = min((m for m in nxt.values()), key=lambda m: m.start, default=None)
-    late = any(LATE.search(m.stage or "") for m in win + up)  # best 8 reached: back to the usual full tables
+    known = lambda m: m.done or not any(str(x or "").strip().upper() in ("", "TBD", "未定") for x in (m.a, m.b))
+    late = any(LATE.search(m.stage or "") and known(m) for m in win + up)  # best 8 really reached (teams known): usual full tables
     return {"ev": ev, "adv": [t for t in order if t in adv], "out": [t for t in order if t in out],
             "next": first, "direct": sorted(direct, key=lambda d: d[2].start), "late": late, "win": win, "up": up}
 
