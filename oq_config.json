@@ -143,6 +143,63 @@
         "MAYHEM": [],
         "Stallions Esports": []
       }
+    },
+    {
+      "id": "3187",
+      "label": "Americas Kickoff｜Brazil Open Qualifier",
+      "short": "Americas Brazil OQ",
+      "kicker": "AMERICAS KICKOFF · BRAZIL OPEN QUALIFIER",
+      "slot": "A",
+      "board": {
+        "ABACATUDOS": [],
+        "Equipe Caos": [],
+        "F4TALITY": [],
+        "FURIA Academy": [],
+        "HOLY": [],
+        "Lost Puppies Tau": [],
+        "MIBR Academy": [],
+        "MIBR GC": [],
+        "Paysandu Esports": [],
+        "PEEK": [],
+        "Remo Esports": [],
+        "TBK Esports": [],
+        "TEAM EGO": [],
+        "Team Gaseous": [],
+        "Team Liquid Brazil": [],
+        "TRIBE": []
+      }
+    },
+    {
+      "id": "3189",
+      "label": "Americas Kickoff｜LATAM North Open Qualifier",
+      "short": "Americas LAN OQ",
+      "kicker": "AMERICAS KICKOFF · LATAM NORTH OPEN QUALIFIER",
+      "slot": "A",
+      "board": {
+        "Stray Kittens": [],
+        "AB3 Esports": [],
+        "Atletico San Pancho": [],
+        "FUSION": [],
+        "LAZER": [],
+        "ShindeN": [],
+        "STREAMER ARENA": [],
+        "Tezcat Gaming": []
+      }
+    },
+    {
+      "id": "3190",
+      "label": "Americas Kickoff｜LATAM South Open Qualifier",
+      "short": "Americas LAS OQ",
+      "kicker": "AMERICAS KICKOFF · LATAM SOUTH OPEN QUALIFIER",
+      "slot": "A",
+      "board": {
+        "ALT F4": [],
+        "Aura": [],
+        "BESTIA": [],
+        "KRÜ SPARK": [],
+        "LEVIATÁN Academy": [],
+        "OXEN": []
+      }
     }
   ],
   "ongoing": [
