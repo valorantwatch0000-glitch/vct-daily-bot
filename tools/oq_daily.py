@@ -186,7 +186,7 @@ def plan_png(rs: list, ongoing: list, path: str) -> str:
     return _shot(body, path)
 
 
-def build(rs: list, now: dt.datetime, img_dir: str):
+def build(rs: list, now: dt.datetime, img_dir: str, slot: str = "A"):
     """-> list of (text, png_path or None) in thread order."""
     posts = []
     for r in rs:
@@ -211,13 +211,14 @@ def build(rs: list, now: dt.datetime, img_dir: str):
         short = re.sub(r"[^0-9A-Za-z]+", "_", r["ev"]["short"])
         posts.append((t, results_png(r, now, os.path.join(img_dir, f"res_{short}.png"))))
     planned = [r for r in rs if r["adv"] and not r["late"] and r["next"]]
-    if planned or CFG.get("ongoing"):
+    ongoing = CFG.get("ongoing", []) if slot == "A" else []
+    if planned or ongoing:
         lines = ["【VCT Open Qualifiers】 ロゴボードのチームの予定"]
         for r in planned:
             lines.append(f"{r['ev']['short']}: {when(r['next'])} {r['next'].stage}")
-        lines += CFG.get("ongoing", [])
+        lines += ongoing
         lines.append("※時刻は日本時間\n出典: VLR.gg")
-        posts.append(("\n".join(lines), plan_png(planned, CFG.get("ongoing", []), os.path.join(img_dir, "plan.png"))))
+        posts.append(("\n".join(lines), plan_png(planned, ongoing, os.path.join(img_dir, "plan.png"))))
     return posts
 
 
@@ -269,6 +270,8 @@ def is_live(env) -> bool:
 
 def main() -> int:
     env = os.environ
+    slot = (env.get("SLOT") or "A").strip().upper() or "A"
+    events = [e for e in CFG["events"] if e.get("slot", "A") == slot]
     if "--selftest" in sys.argv:
         return selftest()
     txt = re.sub(r"\s+", " ", (env.get("NOW_JST") or "").replace("T", " ")).strip()
@@ -276,16 +279,16 @@ def main() -> int:
     live = is_live(env)
     rs, failed = [], False
     state = load_state()
-    for ev in CFG["events"]:
+    for ev in events:
         for n in state.get(ev["id"], []):
             ev["board"].setdefault(n, [])
     changed = False
-    last = (state.get("_last") or {}).get("A")
+    last = (state.get("_last") or {}).get(slot)
     since = None
     if last:
         since = max(dt.datetime.fromisoformat(last) - dt.timedelta(hours=6), now - dt.timedelta(hours=48))
     posted = set(state.get("_posted") or [])
-    for i, ev in enumerate(CFG["events"]):
+    for i, ev in enumerate(events):
         try:
             if i:
                 time.sleep(2)
@@ -312,11 +315,12 @@ def main() -> int:
         return 2
     if changed and live:
         json.dump(state, open(STATE_PATH, "w", encoding="utf8"), ensure_ascii=False, indent=1)
-    posts = build(rs, now, env.get("IMG_DIR", "out"))
+    posts = build(rs, now, env.get("IMG_DIR", "out"), slot)
     if not posts:
         print("nothing to post.")
         return 0
-    key = f"[bot:oq:{now:%Y-%m-%d}]"
+    key_day = (now - dt.timedelta(hours=6)).date()  # a run just after midnight still belongs to the previous evening
+    key = f"[bot:oq:{key_day:%Y-%m-%d}]" if slot == "A" else f"[bot:oq:{key_day:%Y-%m-%d}:{slot}]"
     api = None
     if env.get("TYPEFULLY_API_KEY") and env.get("SOCIAL_SET_ID"):
         api = vb.Typefully(env["TYPEFULLY_API_KEY"], env["SOCIAL_SET_ID"])
@@ -342,9 +346,9 @@ def main() -> int:
     r = api.s.post(f"{api.BASE}/social-sets/{api.sid}/drafts", json=body, timeout=30)
     print(r.status_code, r.text[:300])
     r.raise_for_status()
-    state.setdefault("_last", {})["A"] = now.isoformat()
+    state.setdefault("_last", {})[slot] = now.isoformat()
     keys = set(posted)
-    for ev, rr in zip(CFG["events"], rs):
+    for ev, rr in zip(events, rs):
         keys |= {mkey(ev, m) for m in rr["win"]}
     state["_posted"] = sorted(keys)[-800:]
     json.dump(state, open(STATE_PATH, "w", encoding="utf8"), ensure_ascii=False, indent=1)

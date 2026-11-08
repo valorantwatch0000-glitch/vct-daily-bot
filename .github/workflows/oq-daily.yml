@@ -1,12 +1,16 @@
 name: Open Qualifier daily post
 on:
   schedule:
-    - cron: "5 3,4 * * *"   # 12:05 JST (+ 13:05 backup; the first run posts, the second skips)
+    - cron: "5 3,4 * * *"   # slot A (EMEA/Americas): 12:05 JST (+ 13:05 backup; the first run posts, the second skips)
+    - cron: "5 14,15 * * *"   # slot B (Pacific/China): 23:05 JST (+ 00:05 backup)
   workflow_dispatch:
     inputs:
       live:
         description: "1 = really post (scheduled 3 min ahead), 0 = dry run"
         default: "0"
+      slot:
+        description: "A = EMEA/Americas, B = Pacific/China"
+        default: "A"
       now_jst:
         description: "Override now, e.g. 2026-11-06 11:05 (optional)"
         default: ""
@@ -32,6 +36,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_LIVE: ${{ inputs.live }}
           VAR_LIVE: ${{ vars.OQ_LIVE }}
+          SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || (startsWith(github.event.schedule, '5 14') && 'B' || 'A') }}
           NOW_JST: ${{ github.event_name == 'workflow_dispatch' && inputs.now_jst || '' }}
       - name: Save auto-registered teams
         run: |

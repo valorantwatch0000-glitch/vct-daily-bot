@@ -34,7 +34,8 @@
         "VINFO Esports": [],
         "LEO Esports": [],
         "xXxMasterProMegaTeamxXx": []
-      }
+      },
+      "slot": "A"
     },
     {
       "id": "3186",
@@ -54,7 +55,80 @@
         "Maryville Esports": [
           "Maryville University"
         ]
+      },
+      "slot": "A"
+    },
+    {
+      "id": "3218",
+      "label": "China National Tournament S7｜Pro Qualifier",
+      "short": "CN S7 Pro",
+      "kicker": "CHINA · NATIONAL TOURNAMENT S7 PRO QUALIFIER",
+      "slot": "B",
+      "board": {
+        "A Team": [],
+        "LNG Esports": [],
+        "LGD Gaming": [],
+        "Young Gaming": [],
+        "Any Questions Gaming": [],
+        "FunPlus Phoenix": [],
+        "KeepBest Gaming": [],
+        "Titan Esports Club": [],
+        "Unsettled Resentment": [],
+        "Ambitious Legend Gaming": [],
+        "Havoc & Yonder Gaming": [],
+        "Victory No Limits Gaming": []
       }
+    },
+    {
+      "id": "3210",
+      "label": "Pacific Kickoff｜Japan Qualifier",
+      "short": "Pacific Japan",
+      "kicker": "PACIFIC KICKOFF · JAPAN QUALIFIER",
+      "slot": "B",
+      "board": {
+        "DetonatioN FocusMe": [],
+        "QT DIG∞": []
+      }
+    },
+    {
+      "id": "3211",
+      "label": "Pacific Kickoff｜Korea Qualifier",
+      "short": "Pacific Korea",
+      "kicker": "PACIFIC KICKOFF · KOREA QUALIFIER",
+      "slot": "B",
+      "board": {
+        "VARREL": [],
+        "KIWOOM DRX": [],
+        "Nongshim RedForce": [],
+        "ONSIDE GAMING": []
+      }
+    },
+    {
+      "id": "3207",
+      "label": "Pacific Kickoff｜SEA Qualifier Playoffs",
+      "short": "Pacific SEA QP",
+      "kicker": "PACIFIC KICKOFF · SEA QUALIFIER PLAYOFFS",
+      "slot": "B",
+      "board": {
+        "Team Secret": [],
+        "Sharper Esports": []
+      }
+    },
+    {
+      "id": "3205",
+      "label": "Pacific Kickoff｜Oceania Qualifier",
+      "short": "Pacific Oceania",
+      "kicker": "PACIFIC KICKOFF · OCEANIA QUALIFIER",
+      "slot": "B",
+      "board": {}
+    },
+    {
+      "id": "3206",
+      "label": "Pacific Kickoff｜South Asia Qualifier",
+      "short": "Pacific South Asia",
+      "kicker": "PACIFIC KICKOFF · SOUTH ASIA QUALIFIER",
+      "slot": "B",
+      "board": {}
     }
   ],
   "ongoing": [
