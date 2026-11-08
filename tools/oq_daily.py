@@ -64,12 +64,19 @@ def alias_map(board: dict) -> dict:
     return out
 
 
-def analyze_event(ev: dict, ms: list, now: dt.datetime) -> dict:
+def mkey(ev: dict, m) -> str:
+    """Identity of a match for "already posted" bookkeeping (single-elimination brackets: a pair meets once)."""
+    return f"{ev['id']}|{nkey(m.a)}|{nkey(m.b)}"
+
+
+def analyze_event(ev: dict, ms: list, now: dt.datetime, since: dt.datetime | None = None, posted: set | None = None) -> dict:
     amap = alias_map(ev["board"])
     order = list(ev["board"])
     canon = lambda n: amap.get(nkey(n))
-    lo, hi = now - dt.timedelta(hours=24), now + dt.timedelta(hours=24)
-    win = [m for m in ms if lo <= m.start.astimezone(vb.JST) < now and m.done]
+    lo, hi = (since if since else now - dt.timedelta(hours=24)), now + dt.timedelta(hours=24)
+    posted = posted or set()
+    # results = matches finished since the last post (not yet posted), whatever their start time
+    win = [m for m in ms if lo <= m.start.astimezone(vb.JST) < now and m.done and mkey(ev, m) not in posted]
     up = [m for m in ms if not m.done and now <= m.start.astimezone(vb.JST) < hi]
     adv, out, nxt, direct = set(), set(), {}, []
     for m in up:
@@ -192,8 +199,8 @@ def build(rs: list, now: dt.datetime, img_dir: str):
                     posts.append((t, vr.render_png(vb.results_image(now.date(), r["win"], False), os.path.join(img_dir, f"late_res_{short}.png")) if i == 0 else None))
             if r["up"]:
                 day = min(r["up"], key=lambda m: m.start).start.astimezone(vb.JST).date()
-                for i, t in enumerate(vb.schedule_posts(day, r["up"])):
-                    posts.append((t, vr.render_png(vb.schedule_image(day, r["up"]), os.path.join(img_dir, f"late_sch_{short}.png")) if i == 0 else None))
+                for i, t in enumerate(vb.schedule_posts(day, r["up"], now.date())):
+                    posts.append((t, vr.render_png(vb.schedule_image(day, r["up"], now.date()), os.path.join(img_dir, f"late_sch_{short}.png")) if i == 0 else None))
             continue
         if not (r["adv"] or r["out"]):
             continue
@@ -273,6 +280,11 @@ def main() -> int:
         for n in state.get(ev["id"], []):
             ev["board"].setdefault(n, [])
     changed = False
+    last = (state.get("_last") or {}).get("A")
+    since = None
+    if last:
+        since = max(dt.datetime.fromisoformat(last) - dt.timedelta(hours=6), now - dt.timedelta(hours=48))
+    posted = set(state.get("_posted") or [])
     for i, ev in enumerate(CFG["events"]):
         try:
             if i:
@@ -289,7 +301,7 @@ def main() -> int:
             if added:
                 changed = True
                 print(f"  auto-registered (reached Qualifier Playoffs): {added}")
-            rs.append(analyze_event(ev, ms, now))
+            rs.append(analyze_event(ev, ms, now, since, posted))
             r = rs[-1]
             print(f"  advanced={r['adv']} out={r['out']} direct={[(a, b) for a, b, _ in r['direct']]}")
         except Exception as e:
@@ -330,6 +342,12 @@ def main() -> int:
     r = api.s.post(f"{api.BASE}/social-sets/{api.sid}/drafts", json=body, timeout=30)
     print(r.status_code, r.text[:300])
     r.raise_for_status()
+    state.setdefault("_last", {})["A"] = now.isoformat()
+    keys = set(posted)
+    for ev, rr in zip(CFG["events"], rs):
+        keys |= {mkey(ev, m) for m in rr["win"]}
+    state["_posted"] = sorted(keys)[-800:]
+    json.dump(state, open(STATE_PATH, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     return 0
 
 

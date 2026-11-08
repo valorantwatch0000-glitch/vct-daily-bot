@@ -1,7 +1,7 @@
 name: Open Qualifier daily post
 on:
   schedule:
-    - cron: "5 2 * * *"   # 11:05 JST
+    - cron: "5 3,4 * * *"   # 12:05 JST (+ 13:05 backup; the first run posts, the second skips)
   workflow_dispatch:
     inputs:
       live:

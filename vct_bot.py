@@ -326,10 +326,20 @@ def results_posts(day: dt.date, done: list[Match], partial: bool, hidden: int = 
     return split_posts(f"【{md(day)} 結果】{event_name(done)}", lines, foot)
 
 
-def schedule_posts(day: dt.date, ms: list[Match]) -> list[str]:
+def day_word(day: dt.date, today: dt.date | None) -> str:
+    """"本日" / "明日" / plain date; today=None keeps the old behaviour ("本日")."""
+    if today is None or day == today:
+        return f"本日 {md(day)}"
+    if day == today + dt.timedelta(days=1):
+        return f"明日 {md(day)}"
+    return md(day)
+
+
+def schedule_posts(day: dt.date, ms: list[Match], today: dt.date | None = None) -> list[str]:
     lines = _lines(ms, lambda m: f"{m.jst_time} {m.a if not is_tbd(m.a) else '未定'} vs {m.b if not is_tbd(m.b) else '未定'}")
     en = event_name(ms)
-    head = f"【本日 {md(day)}の対戦予定】{en}(日本時間)" if en else f"【本日 {md(day)}の対戦予定】(日本時間)"
+    dw = day_word(day, today)
+    head = f"【{dw}の対戦予定】{en}(日本時間)" if en else f"【{dw}の対戦予定】(日本時間)"
     return split_posts(head, lines, "※時刻は変更になる場合があります\n" + HASHTAGS)
 
 
@@ -351,8 +361,8 @@ def results_image(day: dt.date, done: list[Match], partial: bool, hidden: int = 
             "rows": _img_rows(done)}
 
 
-def schedule_image(day: dt.date, ms: list[Match]) -> dict:
-    return {"kicker": (event_name(ms) or "VALORANT").upper(), "title": f"{md(day)} 本日の対戦",
+def schedule_image(day: dt.date, ms: list[Match], today: dt.date | None = None) -> dict:
+    return {"kicker": (event_name(ms) or "VALORANT").upper(), "title": (f"{md(day)} 本日の対戦" if today is None or day == today else f"{md(day)} 明日の対戦" if day == today + dt.timedelta(days=1) else f"{md(day)} の対戦"),
             "sub": "時刻は日本時間(JST)", "pending_label": "VS",
             "foot": "時刻は変更になる場合があります", "rows": _img_rows(ms)}
 
