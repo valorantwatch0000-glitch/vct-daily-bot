@@ -298,7 +298,10 @@ def main() -> int:
                 tz = vb.detect_tz(page)
             except Exception:
                 pass
-            ms = vb.parse_matches(page, tz)
+            try:
+                ms = vb.parse_matches(page, tz)
+            except vb.NoMatches:  # not scheduled yet: not an error, just nothing to report for this event
+                ms = []
             print(f"{ev['short']}: parsed {len(ms)} matches")
             added = auto_register(ev, ms, state)
             if added:
