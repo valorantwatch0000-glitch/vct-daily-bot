@@ -129,6 +129,20 @@
       "kicker": "PACIFIC KICKOFF · SOUTH ASIA QUALIFIER",
       "slot": "B",
       "board": {}
+    },
+    {
+      "id": "3167",
+      "label": "EMEA Kickoff｜MENA Qualifier",
+      "short": "EMEA MENA Q1",
+      "kicker": "EMEA KICKOFF · MENA QUALIFIER 1",
+      "slot": "A",
+      "board": {
+        "BAAM Esports": [],
+        "Gamax Esports": [],
+        "Howlers": [],
+        "MAYHEM": [],
+        "Stallions Esports": []
+      }
     }
   ],
   "ongoing": [
