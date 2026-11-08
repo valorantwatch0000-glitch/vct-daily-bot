@@ -324,8 +324,8 @@ def main() -> int:
         return 0
     key_day = (now - dt.timedelta(hours=6)).date()  # a run just after midnight still belongs to the previous evening
     key = f"[bot:oq:{key_day:%Y-%m-%d}]" if slot == "A" else f"[bot:oq:{key_day:%Y-%m-%d}:{slot}]"
-    if slot == "A" and now.hour < 11:  # a manual catch-up post in the morning must not block the regular 12:05 post
-        key = key[:-1] + ":early]"
+    if slot == "A":  # a manual catch-up post in the morning must not block the regular 12:05 post
+        key = key[:-1] + (":early]" if now.hour < 11 else ":noon]")
     api = None
     if env.get("TYPEFULLY_API_KEY") and env.get("SOCIAL_SET_ID"):
         api = vb.Typefully(env["TYPEFULLY_API_KEY"], env["SOCIAL_SET_ID"])
