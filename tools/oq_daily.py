@@ -347,7 +347,9 @@ def main() -> int:
             print(f"WARNING: image upload failed ({e!r}); text only", file=sys.stderr)
         body_posts.append(d)
     pa = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=3)).replace(microsecond=0).isoformat()  # X rejects direct publish of URL-like text
-    body = {"draft_title": f"Open Qualifier {now.month}/{now.day} {key}", "platforms": {"x": {"enabled": True, "posts": body_posts}}, "publish_at": pa}
+    body = {"draft_title": f"Open Qualifier {now.month}/{now.day} {key}", "platforms": {"x": {"enabled": True, "posts": body_posts}}}
+    if (env.get("OQ_DRAFT_ONLY", "1") or "1") != "1":  # default: leave as a draft; the owner schedules it by hand (Typefully free plan = 10 publishes/month)
+        body["publish_at"] = pa
     r = api.s.post(f"{api.BASE}/social-sets/{api.sid}/drafts", json=body, timeout=30)
     print(r.status_code, r.text[:300])
     r.raise_for_status()
