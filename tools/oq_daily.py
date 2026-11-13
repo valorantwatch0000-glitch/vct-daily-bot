@@ -325,7 +325,7 @@ def main() -> int:
     key_day = (now - dt.timedelta(hours=6)).date()  # a run just after midnight still belongs to the previous evening
     key = f"[bot:oq:{key_day:%Y-%m-%d}]" if slot == "A" else f"[bot:oq:{key_day:%Y-%m-%d}:{slot}]"
     if slot == "A":  # a manual catch-up post in the morning must not block the regular 12:05 post
-        key = key[:-1] + (":early]" if now.hour < 11 else ":noon]")
+        key = key[:-1] + (":early]" if now.hour < 9 else ":noon]")
     api = None
     if env.get("TYPEFULLY_API_KEY") and env.get("SOCIAL_SET_ID"):
         api = vb.Typefully(env["TYPEFULLY_API_KEY"], env["SOCIAL_SET_ID"])
@@ -353,6 +353,20 @@ def main() -> int:
     r = api.s.post(f"{api.BASE}/social-sets/{api.sid}/drafts", json=body, timeout=30)
     print(r.status_code, r.text[:300])
     r.raise_for_status()
+    try:  # queue for the browser extension: text + images, committed to the repo by the workflow
+        import shutil
+        qn = key.strip("[]").replace("bot:oq:", "").replace(":", "_")
+        os.makedirs("queue", exist_ok=True)
+        qposts = []
+        for i, (t, p) in enumerate(posts):
+            img = None
+            if p and os.path.exists(p):
+                img = f"queue/{qn}_{i}.png"
+                shutil.copyfile(p, img)
+            qposts.append({"text": t, "image": img})
+        json.dump({"key": key, "name": qn, "created": now.isoformat(), "posts": qposts}, open(f"queue/{qn}.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print(f"WARNING: queue file failed ({e!r})", file=sys.stderr)
     state.setdefault("_last", {})[slot] = now.isoformat()
     keys = set(posted)
     for ev, rr in zip(events, rs):
