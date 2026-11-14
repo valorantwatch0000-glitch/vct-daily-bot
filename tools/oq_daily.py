@@ -364,6 +364,16 @@ def main() -> int:
                 img = f"queue/{qn}_{i}.png"
                 shutil.copyfile(p, img)
             qposts.append({"text": t, "image": img})
+        if slot == "B":  # the late-evening (Pacific/China) post goes out with tomorrow's 12:00 post: stash it for slot A
+            pn = f"{key_day + dt.timedelta(days=1):%Y-%m-%d}_pre"
+            for i, qp in enumerate(qposts):
+                if qp["image"]:
+                    shutil.copyfile(qp["image"], f"queue/{pn}_{i}.png")
+            json.dump({"key": key, "name": pn, "created": now.isoformat(), "posts": [{"text": qp["text"], "image": (f"queue/{pn}_{i}.png" if qp["image"] else None)} for i, qp in enumerate(qposts)]}, open(f"queue/{pn}.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+        if slot == "A" and os.path.exists(f"queue/{now:%Y-%m-%d}_pre.json"):  # add last night's results (first post only; skip its schedule footer)
+            pre = json.load(open(f"queue/{now:%Y-%m-%d}_pre.json", encoding="utf8"))["posts"][:1]
+            if pre and qposts:
+                qposts = qposts[:-1] + pre + qposts[-1:]
         json.dump({"key": key, "name": qn, "created": now.isoformat(), "posts": qposts}, open(f"queue/{qn}.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
     except Exception as e:
         print(f"WARNING: queue file failed ({e!r})", file=sys.stderr)
