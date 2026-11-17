@@ -1,15 +1,9 @@
 {
  "_last": {
   "A": "2026-11-17T11:17:46.063788+09:00",
-  "B": "2026-11-17T01:08:56.477578+09:00"
+  "B": "2026-11-17T23:57:24.320433+09:00"
  },
  "_posted": [
-  "3175|hourslost|karolinernaesports",
-  "3175|hourslost|teamnull",
-  "3175|iceboxenjoyers|drugiedno",
-  "3175|iceboxenjoyers|reformolandia",
-  "3175|iceboxenjoyers|techfleecetroopers",
-  "3175|imagoesports|dynasty",
   "3175|imagoesports|mystic",
   "3175|imagoesports|tropischfruit",
   "3175|inzauma|lns",
@@ -780,6 +774,7 @@
   "3190|sdufen|lowlight",
   "3190|seriedades|fracasadosny",
   "3190|seriedades|quenodecaiga",
+  "3218|ambitiouslegendgaming|keepbestgaming",
   "3218|ambitiouslegendgaming|qianxinggaming",
   "3218|ambitiouslegendgaming|titanesportsclub",
   "3218|ambitiouslegendgaming|victorynolimitsgaming",
@@ -793,15 +788,20 @@
   "3218|keepbestgaming|lngesports",
   "3218|keepbestgaming|secondesportclub",
   "3218|lgdgaming|anyquestionsgaming",
+  "3218|lgdgaming|havocyondergaming",
   "3218|lgdgaming|xunjingesports",
   "3218|lgdgaming|younggaming",
+  "3218|qianxinggaming|ateam",
   "3218|qianxinggaming|keepbestgaming",
   "3218|qianxinggaming|victorynolimitsgaming",
   "3218|titanesportsclub|lngesports",
   "3218|titanesportsclub|secondesportclub",
+  "3218|titanesportsclub|victorynolimitsgaming",
   "3218|victorynolimitsgaming|ateam",
   "3218|xunjingesports|anyquestionsgaming",
   "3218|xunjingesports|havocyondergaming",
+  "3218|xunjingesports|hypertidegaming",
+  "3218|younggaming|anyquestionsgaming",
   "3218|younggaming|funplusphoenix",
   "3218|younggaming|unsettledresentment"
  ]
