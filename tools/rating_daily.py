@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Daily Elo rating of teams that reached Closed Qualifier / Qualifier Playoffs or later.
+
+Replays every finished match of the events in rating_config.json (VLR.gg event match pages, same parser as the
+other bots), starting from the priors in rating_priors.json (made from the roster's VLR player ratings), and writes
+docs/rating/index.html (self-contained, with logos), rating.json and rating.csv.
+
+  python tools/rating_daily.py            (reads VLR.gg, writes docs/rating/*, updates rating_history.json)
+  python tools/rating_daily.py --selftest (no network; replays tests/rating_sample_matches.csv, compares with tests/rating_expected.json)
+"""
+import csv
+import re
+import datetime as dt
+import html as H
+import json
+import os
+import sys
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, ROOT)
+import vct_bot as vb  # noqa: E402
+import vct_render as vr  # noqa: E402
+from tools.oq_daily import nkey  # noqa: E402
+
+JST = ZoneInfo("Asia/Tokyo")
+P = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
+CFG = json.load(open(P("rating_config.json"), encoding="utf8"))
+PRM = CFG["params"]
+
+
+def load(name, default):
+    try:
+        return json.load(open(P(name), encoding="utf8"))
+    except Exception:
+        return default
+
+
+# --------------------------------------------------------------------------- engine
+def series_result(sw: int, sl: int) -> float:
+    """Result value of the winner: 2-0 -> 1.0, 2-1 -> 0.75 (loser gets 1 - value)."""
+    return 0.5 + 0.5 * (sw - sl) / sw
+
+
+def replay(matches: list, priors: dict, prm: dict = PRM):
+    """matches: dicts(ev, start, a, b, sa, sb), finished only. Returns (teams, log, unknown)."""
+    alias = {nkey(t): t for t in priors}
+    teams, unknown, log = {}, [], []
+
+    def team(name, ev):
+        c = alias.get(nkey(name))
+        if c is None:
+            c = name.strip()
+            alias[nkey(c)] = c
+            unknown.append(c)
+            priors[c] = {"prior": float(prm["init"]), "event": ev, "source": "provisional"}
+        if c not in teams:
+            p = priors[c]
+            teams[c] = dict(team=c, event=p.get("event", ev), source=p.get("source", ""), init=float(p["prior"]),
+                            rating=float(p["prior"]), w=0, l=0, mw=0, ml=0, games=0)
+        return teams[c]
+
+    for t in priors:  # every team with a prior is listed, even before its first match
+        team(t, priors[t].get("event", ""))
+    for m in sorted(matches, key=lambda x: (x["start"], x["a"])):
+        if m["sa"] == m["sb"]:
+            continue
+        a, b = team(m["a"], m["ev"]), team(m["b"], m["ev"])
+        w, l, sw, sl = (a, b, m["sa"], m["sb"]) if m["sa"] > m["sb"] else (b, a, m["sb"], m["sa"])
+        s = series_result(sw, sl)
+        e = 1 / (1 + 10 ** (-(w["rating"] - l["rating"]) / prm["div"]))
+        km = lambda t: prm["k"] * (prm["boost1"] if t["games"] < prm["games1"] else prm["boost2"] if t["games"] < prm["games2"] else 1.0)  # noqa: E731
+        dw, dl = km(w) * (s - e), km(l) * (s - e)
+        log.append(dict(start=m["start"], ev=m["ev"], w=w["team"], l=l["team"], score=f"{sw}-{sl}", exp=e, dw=dw, dl=-dl))
+        w["rating"] += dw
+        l["rating"] -= dl
+        w["games"] += 1
+        l["games"] += 1
+        w["w"] += 1
+        l["l"] += 1
+        w["mw"] += sw
+        w["ml"] += sl
+        l["mw"] += sl
+        l["ml"] += sw
+    return teams, log, unknown
+
+
+# --------------------------------------------------------------------------- data
+def fetch_matches(cfg: dict) -> tuple[list, list]:
+    out, notes = [], []
+    for ev in cfg["events"]:
+        try:
+            ms = vb.parse_matches(vb.fetch_html(vb.event_url(ev["id"])), None)
+        except vb.NoMatches:
+            notes.append(f"{ev['label']}: 試合なし")
+            continue
+        except Exception as e:  # 1イベントの解析失敗で全体を止めない
+            notes.append(f"{ev['label']}: 取得失敗 ({type(e).__name__}: {str(e)[:80]})")
+            print("WARN", ev["label"], e)
+            continue
+        n = 0
+        sf = re.compile(ev["stage"], re.I) if ev.get("stage") else None
+        for m in ms:
+            if sf and not sf.search(m.stage or ""):
+                continue  # 例: オープン予選のステージを除外し、Closed Qualifier 相当だけ数える
+            if m.done and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):
+                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb))
+                n += 1
+        notes.append(f"{ev['label']}: 終了 {n} 試合")
+    return out, notes
+
+
+def sample_matches() -> list:
+    order = {"Swiss R1": 1, "Swiss R2": 2, "Swiss R3": 3}
+    out = []
+    for r in csv.DictReader(open(P("tests", "rating_sample_matches.csv"), encoding="utf8")):
+        d = dt.datetime.fromisoformat(r["date"]).replace(tzinfo=dt.timezone.utc) + dt.timedelta(hours=order[r["round"]])
+        out.append(dict(ev=r["event"], start=d, a=r["team_a"], b=r["team_b"], sa=int(r["score_a"]), sb=int(r["score_b"])))
+    return out
+
+
+# --------------------------------------------------------------------------- output
+_LOGO_CACHE: dict = {}
+
+
+def logo_html(team: str) -> str:
+    """Small inline logo (max 88px, so the page stays light). Falls back to the bot's initials circle."""
+    if team in _LOGO_CACHE:
+        return _LOGO_CACHE[team]
+    out = None
+    try:
+        import base64
+        import io
+
+        from PIL import Image
+
+        e = vr._find_by_filename(team)
+        if e:
+            im = Image.open(os.path.join(vr.LOGO_DIR, e["file"])).convert("RGBA")
+            im.thumbnail((88, 88))
+            buf = io.BytesIO()
+            im.save(buf, "PNG", optimize=True)
+            glow = "filter:drop-shadow(0 0 1px #f2f4f7) drop-shadow(0 0 1px #f2f4f7);" if e.get("glow") else ""
+            out = f'<div class="lg"><img alt="" src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}" style="{glow}"></div>'
+    except Exception:
+        out = None
+    if out is None:
+        out = vr._logo_html(team, {})
+    _LOGO_CACHE[team] = out
+    return out
+
+CSS = """
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0f1419;color:#f2f4f7;font:15px/1.45 'Noto Sans JP','Noto Sans CJK JP',system-ui,sans-serif;padding:24px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:980px;margin:0 auto}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:#ff6b78}
+h1{margin:4px 0 6px;font-size:30px;font-weight:900}
+.sub{color:#a3adb8;font-size:13px;margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bar input,.bar button{font:inherit;color:#f2f4f7;background:#171d24;border:1px solid #2a3440;border-radius:999px;padding:7px 14px}
+.bar button{cursor:pointer}.bar button.on{background:#ff4655;border-color:#ff4655;color:#0f1419;font-weight:700}
+.bar input{flex:1 1 180px;min-width:0}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}
+th{font-size:12px;color:#a3adb8;font-weight:600;text-align:right;padding:0 10px}th.l{text-align:left}
+td{background:#171d24;padding:8px 10px;text-align:right;white-space:nowrap}
+td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}
+td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:center}
+.tm{display:flex;align-items:center;gap:12px;font-weight:700;white-space:normal}
+.tm small{display:block;color:#a3adb8;font-weight:500;font-size:12px}
+.lg,.ph{width:44px;height:44px;border-radius:10px;background:#26303b;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.lg img{max-width:36px;max-height:36px;object-fit:contain}
+.ph{font-weight:900;color:#7c8696}.ph span{font-size:14px!important}
+.rt{font-size:20px;font-weight:900}.up{color:#4cc98a}.dn{color:#ff6b78}.fl{color:#a3adb8}
+.prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
+.note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
+h2{font-size:17px;margin:28px 0 8px}
+tr.hid{display:none}
+@media (max-width:640px){td.opt,th.opt{display:none}.rt{font-size:17px}.lg,.ph{width:36px;height:36px}.lg img{max-width:30px;max-height:30px}}
+"""
+JS = """
+const rows=[...document.querySelectorAll('#t tbody tr')];let ev='',q='';
+const ap=()=>rows.forEach(r=>r.classList.toggle('hid',!((!ev||r.dataset.ev===ev)&&(!q||r.dataset.n.includes(q)))));
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===b));ap()});
+document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
+"""
+
+
+def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list, unknown: list) -> str:
+    order = sorted(teams.values(), key=lambda t: (-t["rating"], t["team"]))
+    rank, last = {}, None
+    for i, t in enumerate(order, 1):
+        r = round(t["rating"], 1)
+        rank[t["team"]] = rank[last] if last is not None and r == round(teams[last]["rating"], 1) else i
+        last = t["team"]
+    events = list(dict.fromkeys(t["event"] for t in order))
+    rows = []
+    for t in order:
+        d = t["rating"] - prev[t["team"]] if t["team"] in prev else None
+        dc = "fl" if d is None or abs(d) < 0.5 else "up" if d > 0 else "dn"
+        ds = "–" if d is None else ("±0" if abs(d) < 0.5 else f"{'▲' if d > 0 else '▼'}{abs(d):,.0f}")
+        prov = '<span class="prov">暫定</span>' if t["source"] == "provisional" else ""
+        rows.append(
+            f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td>'
+            f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
+            f'<td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
+            f'<td class="opt">{t["init"]:,.0f}</td><td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
+    recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
+    rl = "".join(
+        f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l">{H.escape(x["ev"])}</td>'
+        f'<td class="l"><b>{H.escape(x["w"])}</b> {x["score"]} {H.escape(x["l"])}</td><td>{x["exp"]*100:.0f}%</td>'
+        f'<td class="up">+{x["dw"]:,.0f}</td><td class="dn">{x["dl"]:,.0f}</td></tr>' for x in recent)
+    btn = '<button class="on" data-ev="">すべて</button>' + "".join(f'<button data-ev="{H.escape(e)}">{H.escape(e)}</button>' for e in events)
+    nt = "".join(f"<li>{H.escape(n)}</li>" for n in notes)
+    warn = f'<li>初期値が未登録で暫定(10000)のチーム: {H.escape(", ".join(unknown))}</li>' if unknown else ""
+    return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
+<div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
+<p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合 ・ 初期値 {PRM['init']:,}(選手のRatingから算出)</p>
+<div class="bar"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div>
+<table id="t"><thead><tr><th>順位</th><th class="l">チーム</th><th>レート</th><th>前回比</th><th class="opt">初期値</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
+<ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
+<li>初期値は現ロスターの選手のVLR Rating(ラウンド重み付き、地域平均に補正)から算出。QPの統計を使うため、試合結果と一部重なる。</li>
+<li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
+<li>前回比は、前日までの最後の更新との差。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
+
+
+def main() -> int:
+    selftest = "--selftest" in sys.argv
+    priors = load("rating_priors.json", {})
+    now = dt.datetime.now(dt.timezone.utc)
+    ko = CFG.get("kickoff")
+    if ko and not selftest:  # Kickoff 直接参加: 「QP を全勝した場合」と同じ値(init から n 連勝・2-0・平均相手)
+        r, prm = float(PRM["init"]), PRM
+        for g in range(int(ko["wins"])):
+            km = prm["k"] * (prm["boost1"] if g < prm["games1"] else prm["boost2"] if g < prm["games2"] else 1.0)
+            r += km * (1 - 1 / (1 + 10 ** (-(r - prm["init"]) / prm["div"])))
+        have = {nkey(t): t for t in priors}
+        for name in ko["teams"]:
+            old = have.get(nkey(name))
+            if old is None or priors[old].get("source") == "provisional":
+                priors[old or name] = {"prior": round(r, 1), "event": "Kickoff直接", "source": "kickoff"}
+    if selftest:
+        matches, notes = sample_matches(), ["selftest"]
+    else:
+        matches, notes = fetch_matches(CFG)
+    teams, log, unknown = replay(matches, priors)
+    if selftest:
+        exp = json.load(open(P("tests", "rating_expected.json"), encoding="utf8"))
+        bad = [(t, round(teams[t]["rating"], 1), v) for t, v in exp.items() if abs(teams[t]["rating"] - v) > 0.6]
+        print(f"selftest: {len(exp)} teams, {len(log)} matches, mismatches={len(bad)}", bad[:5])
+        out_dir = P("out")
+        os.makedirs(out_dir, exist_ok=True)
+        open(os.path.join(out_dir, "rating_selftest.html"), "w", encoding="utf8").write(build_page(teams, log, {}, now, notes, unknown))
+        return 1 if bad or len(log) != 52 else 0
+    if not matches:
+        print("no finished matches fetched; leaving the page unchanged")
+        return 0
+    hist = load("rating_history.json", {})
+    today = now.astimezone(JST).date().isoformat()
+    before = [d for d in sorted(hist) if d < today]
+    prev = hist[before[-1]] if before else {}
+    page = build_page(teams, log, prev, now, notes, unknown)
+    os.makedirs(P("docs", "rating"), exist_ok=True)
+    open(P("docs", "rating", "index.html"), "w", encoding="utf8").write(page)
+    order = sorted(teams.values(), key=lambda t: -t["rating"])
+    json.dump([{k: (round(v, 1) if isinstance(v, float) else v) for k, v in t.items()} for t in order],
+              open(P("docs", "rating", "rating.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    with open(P("docs", "rating", "rating.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["rank", "team", "event", "rating", "initial", "wins", "losses", "map_wins", "map_losses"])
+        for i, t in enumerate(order, 1):
+            w.writerow([i, t["team"], t["event"], round(t["rating"]), round(t["init"]), t["w"], t["l"], t["mw"], t["ml"]])
+    hist[today] = {t["team"]: round(t["rating"], 1) for t in order}
+    for d in sorted(hist)[:-60]:
+        del hist[d]
+    json.dump(hist, open(P("rating_history.json"), "w", encoding="utf8"), ensure_ascii=False)
+    if unknown or ko:  # keep them listed on the next run as provisional teams
+        json.dump(priors, open(P("rating_priors.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    print("\n".join(notes), f"\nteams={len(teams)} matches={len(log)} unknown={unknown} missing_logos={sorted(vr.MISSING)}", sep="")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

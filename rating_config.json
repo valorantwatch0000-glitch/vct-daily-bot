@@ -1,0 +1,124 @@
+{
+ "params": {
+  "init": 10000,
+  "k": 213,
+  "div": 2667,
+  "boost1": 2.0,
+  "games1": 5,
+  "boost2": 1.5,
+  "games2": 10
+ },
+ "events": [
+  {
+   "id": "3179",
+   "label": "NA QP",
+   "region": "Americas"
+  },
+  {
+   "id": "3183",
+   "label": "Brazil QP",
+   "region": "Americas"
+  },
+  {
+   "id": "3184",
+   "label": "LATAM North QP",
+   "region": "Americas"
+  },
+  {
+   "id": "3185",
+   "label": "LATAM South QP",
+   "region": "Americas"
+  },
+  {
+   "id": "3233",
+   "label": "EU QP",
+   "region": "EMEA"
+  },
+  {
+   "id": "3177",
+   "label": "Türkiye QP",
+   "region": "EMEA",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3167",
+   "label": "MENA QP",
+   "region": "EMEA",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3218",
+   "label": "China Pro QP",
+   "region": "China"
+  },
+  {
+   "id": "3206",
+   "label": "South Asia QP",
+   "region": "Pacific",
+   "stage": "Swiss|Playoff"
+  },
+  {
+   "id": "3205",
+   "label": "Oceania QP",
+   "region": "Pacific",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3210",
+   "label": "Japan QP",
+   "region": "Pacific",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3211",
+   "label": "Korea QP",
+   "region": "Pacific",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3207",
+   "label": "SEA QP",
+   "region": "Pacific"
+  }
+ ],
+ "title": "VCT レート(Closed Qualifier 以降)",
+ "kickoff": {
+  "wins": 5,
+  "teams": [
+   "100 Thieves",
+   "G2 Esports",
+   "NRG",
+   "Sentinels",
+   "LOUD",
+   "MIBR",
+   "KRÜ Esports",
+   "LEVIATÁN",
+   "All Gamers",
+   "Bilibili Gaming",
+   "EDward Gaming",
+   "JD Gaming",
+   "Trace Esports",
+   "TYLOO",
+   "Weibo Gaming",
+   "Xi Lai Gaming",
+   "Dragon Ranger Gaming",
+   "Nova Esports",
+   "Fnatic",
+   "Gentle Mates",
+   "Karmine Corp",
+   "Team Heretics",
+   "Team Liquid",
+   "Team Vitality",
+   "BBL Esports",
+   "FUT Esports",
+   "Paper Rex",
+   "Rex Regum Qeon",
+   "Crazy Raccoon",
+   "ZETA DIVISION",
+   "Gen.G",
+   "T1",
+   "FULL SENSE",
+   "GAM Esports"
+  ]
+ }
+}
