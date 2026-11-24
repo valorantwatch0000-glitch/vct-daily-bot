@@ -9,6 +9,7 @@ docs/rating/index.html (self-contained, with logos), rating.json and rating.csv.
   python tools/rating_daily.py --selftest (no network; replays tests/rating_sample_matches.csv, compares with tests/rating_expected.json)
 """
 import csv
+import re
 import datetime as dt
 import html as H
 import json
@@ -94,7 +95,10 @@ def fetch_matches(cfg: dict) -> tuple[list, list]:
             notes.append(f"{ev['label']}: 試合なし")
             continue
         n = 0
+        sf = re.compile(ev["stage"], re.I) if ev.get("stage") else None
         for m in ms:
+            if sf and not sf.search(m.stage or ""):
+                continue  # 例: オープン予選のステージを除外し、Closed Qualifier 相当だけ数える
             if m.done and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):
                 out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb))
                 n += 1

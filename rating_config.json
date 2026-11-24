@@ -28,6 +28,57 @@
    "id": "3185",
    "label": "LATAM South QP",
    "region": "Americas"
+  },
+  {
+   "id": "3233",
+   "label": "EU QP",
+   "region": "EMEA"
+  },
+  {
+   "id": "3177",
+   "label": "Türkiye QP",
+   "region": "EMEA",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3167",
+   "label": "MENA QP",
+   "region": "EMEA",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3218",
+   "label": "China Pro QP",
+   "region": "China"
+  },
+  {
+   "id": "3206",
+   "label": "South Asia QP",
+   "region": "Pacific",
+   "stage": "Swiss|Playoff"
+  },
+  {
+   "id": "3205",
+   "label": "Oceania QP",
+   "region": "Pacific",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3210",
+   "label": "Japan QP",
+   "region": "Pacific",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3211",
+   "label": "Korea QP",
+   "region": "Pacific",
+   "stage": "Playoff"
+  },
+  {
+   "id": "3207",
+   "label": "SEA QP",
+   "region": "Pacific"
   }
  ],
  "title": "VCT レート(Closed Qualifier 以降)"
