@@ -94,6 +94,10 @@ def fetch_matches(cfg: dict) -> tuple[list, list]:
         except vb.NoMatches:
             notes.append(f"{ev['label']}: 試合なし")
             continue
+        except Exception as e:  # 1イベントの解析失敗で全体を止めない
+            notes.append(f"{ev['label']}: 取得失敗 ({type(e).__name__}: {str(e)[:80]})")
+            print("WARN", ev["label"], e)
+            continue
         n = 0
         sf = re.compile(ev["stage"], re.I) if ev.get("stage") else None
         for m in ms:
