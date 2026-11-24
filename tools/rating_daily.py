@@ -229,6 +229,17 @@ def main() -> int:
     selftest = "--selftest" in sys.argv
     priors = load("rating_priors.json", {})
     now = dt.datetime.now(dt.timezone.utc)
+    ko = CFG.get("kickoff")
+    if ko and not selftest:  # Kickoff 直接参加: 「QP を全勝した場合」と同じ値(init から n 連勝・2-0・平均相手)
+        r, prm = float(PRM["init"]), PRM
+        for g in range(int(ko["wins"])):
+            km = prm["k"] * (prm["boost1"] if g < prm["games1"] else prm["boost2"] if g < prm["games2"] else 1.0)
+            r += km * (1 - 1 / (1 + 10 ** (-(r - prm["init"]) / prm["div"])))
+        have = {nkey(t): t for t in priors}
+        for name in ko["teams"]:
+            old = have.get(nkey(name))
+            if old is None or priors[old].get("source") == "provisional":
+                priors[old or name] = {"prior": round(r, 1), "event": "Kickoff直接", "source": "kickoff"}
     if selftest:
         matches, notes = sample_matches(), ["selftest"]
     else:
@@ -264,7 +275,7 @@ def main() -> int:
     for d in sorted(hist)[:-60]:
         del hist[d]
     json.dump(hist, open(P("rating_history.json"), "w", encoding="utf8"), ensure_ascii=False)
-    if unknown:  # keep them listed on the next run as provisional teams
+    if unknown or ko:  # keep them listed on the next run as provisional teams
         json.dump(priors, open(P("rating_priors.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print("\n".join(notes), f"\nteams={len(teams)} matches={len(log)} unknown={unknown} missing_logos={sorted(vr.MISSING)}", sep="")
     return 0

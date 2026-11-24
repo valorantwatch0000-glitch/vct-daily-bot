@@ -81,5 +81,44 @@
    "region": "Pacific"
   }
  ],
- "title": "VCT レート(Closed Qualifier 以降)"
+ "title": "VCT レート(Closed Qualifier 以降)",
+ "kickoff": {
+  "wins": 5,
+  "teams": [
+   "100 Thieves",
+   "G2 Esports",
+   "NRG",
+   "Sentinels",
+   "LOUD",
+   "MIBR",
+   "KRÜ Esports",
+   "LEVIATÁN",
+   "All Gamers",
+   "Bilibili Gaming",
+   "EDward Gaming",
+   "JD Gaming",
+   "Trace Esports",
+   "TYLOO",
+   "Weibo Gaming",
+   "Xi Lai Gaming",
+   "Dragon Ranger Gaming",
+   "Nova Esports",
+   "Fnatic",
+   "Gentle Mates",
+   "Karmine Corp",
+   "Team Heretics",
+   "Team Liquid",
+   "Team Vitality",
+   "BBL Esports",
+   "FUT Esports",
+   "Paper Rex",
+   "Rex Regum Qeon",
+   "Crazy Raccoon",
+   "ZETA DIVISION",
+   "Gen.G",
+   "T1",
+   "FULL SENSE",
+   "GAM Esports"
+  ]
+ }
 }
