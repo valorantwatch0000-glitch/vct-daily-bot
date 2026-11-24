@@ -1,5 +1,41 @@
 [
  {
+  "team": "Any Questions Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 11074.0,
+  "w": 9,
+  "l": 0,
+  "mw": 18,
+  "ml": 4,
+  "games": 9
+ },
+ {
+  "team": "Victory No Limits Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10756.0,
+  "w": 7,
+  "l": 2,
+  "mw": 16,
+  "ml": 7,
+  "games": 9
+ },
+ {
+  "team": "A Team",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10670.7,
+  "w": 7,
+  "l": 2,
+  "mw": 15,
+  "ml": 5,
+  "games": 9
+ },
+ {
   "team": "LEONS",
   "event": "LATAM North QP",
   "source": "players",
@@ -34,6 +70,42 @@
   "mw": 4,
   "ml": 0,
   "games": 2
+ },
+ {
+  "team": "FunPlus Phoenix",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10493.3,
+  "w": 6,
+  "l": 2,
+  "mw": 12,
+  "ml": 6,
+  "games": 8
+ },
+ {
+  "team": "Young Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10457.8,
+  "w": 6,
+  "l": 3,
+  "mw": 13,
+  "ml": 7,
+  "games": 9
+ },
+ {
+  "team": "KeepBest Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10442.6,
+  "w": 5,
+  "l": 4,
+  "mw": 14,
+  "ml": 8,
+  "games": 9
  },
  {
   "team": "Shopify Rebellion Black",
@@ -144,6 +216,18 @@
   "games": 2
  },
  {
+  "team": "Unsettled Resentment",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10333.9,
+  "w": 6,
+  "l": 2,
+  "mw": 12,
+  "ml": 8,
+  "games": 8
+ },
+ {
   "team": "Team Solid",
   "event": "Brazil QP",
   "source": "players",
@@ -204,6 +288,54 @@
   "games": 3
  },
  {
+  "team": "GodLike Esports",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10213.0,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
+  "team": "SIGN Esports",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10213.0,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
+  "team": "Eternal Fire",
+  "event": "Türkiye QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10213.0,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
+  "team": "Trigon Titans",
+  "event": "Türkiye QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10213.0,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
   "team": "counterfeit",
   "event": "NA QP",
   "source": "players",
@@ -226,6 +358,18 @@
   "mw": 3,
   "ml": 2,
   "games": 2
+ },
+ {
+  "team": "Titan Esports Club",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10172.2,
+  "w": 4,
+  "l": 3,
+  "mw": 9,
+  "ml": 7,
+  "games": 7
  },
  {
   "team": "QoR",
@@ -252,6 +396,54 @@
   "games": 2
  },
  {
+  "team": "No Org No Problem",
+  "event": "MENA QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10106.5,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
+ },
+ {
+  "team": "Mix My Miks",
+  "event": "MENA QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10106.5,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
+ },
+ {
+  "team": "Revenant XSpark",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10106.5,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
+ },
+ {
+  "team": "Kryon Esports",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10106.5,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
+ },
+ {
   "team": "9z Globant",
   "event": "LATAM South QP",
   "source": "players",
@@ -262,6 +454,18 @@
   "mw": 3,
   "ml": 2,
   "games": 2
+ },
+ {
+  "team": "Second E-sport Club",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10033.1,
+  "w": 3,
+  "l": 5,
+  "mw": 9,
+  "ml": 10,
+  "games": 8
  },
  {
   "team": "Next",
@@ -348,6 +552,54 @@
   "games": 2
  },
  {
+  "team": "Stallions Esports",
+  "event": "MENA QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9893.5,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "Gamax Esports",
+  "event": "MENA QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9893.5,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "GOC Esports",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9893.5,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "RANKERS",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9893.5,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
   "team": "Arashi",
   "event": "Brazil QP",
   "source": "players",
@@ -360,6 +612,30 @@
   "games": 3
  },
  {
+  "team": "Havoc & Yonder Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9816.4,
+  "w": 3,
+  "l": 4,
+  "mw": 7,
+  "ml": 9,
+  "games": 7
+ },
+ {
+  "team": "Xunjing Esports",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9802.5,
+  "w": 2,
+  "l": 5,
+  "mw": 7,
+  "ml": 10,
+  "games": 7
+ },
+ {
   "team": "Winthrop University",
   "event": "NA QP",
   "source": "players",
@@ -370,6 +646,54 @@
   "mw": 2,
   "ml": 4,
   "games": 3
+ },
+ {
+  "team": "Trigger Point Esports",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9787.0,
+  "w": 0,
+  "l": 1,
+  "mw": 0,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "ZEXAR ESPORTS",
+  "event": "South Asia QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9787.0,
+  "w": 0,
+  "l": 1,
+  "mw": 0,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "Misa Esports",
+  "event": "Türkiye QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9787.0,
+  "w": 0,
+  "l": 1,
+  "mw": 0,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "Fire Flux Esports",
+  "event": "Türkiye QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9787.0,
+  "w": 0,
+  "l": 1,
+  "mw": 0,
+  "ml": 2,
+  "games": 1
  },
  {
   "team": "FlyQuest",
@@ -540,6 +864,18 @@
   "games": 2
  },
  {
+  "team": "Ambitious Legend Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9519.7,
+  "w": 2,
+  "l": 5,
+  "mw": 4,
+  "ml": 10,
+  "games": 7
+ },
+ {
   "team": "KRÜ BLAZE",
   "event": "LATAM South QP",
   "source": "players",
@@ -574,5 +910,53 @@
   "mw": 0,
   "ml": 4,
   "games": 2
+ },
+ {
+  "team": "LNG Esports",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9328.9,
+  "w": 1,
+  "l": 5,
+  "mw": 2,
+  "ml": 10,
+  "games": 6
+ },
+ {
+  "team": "Hyper Tide Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9263.0,
+  "w": 1,
+  "l": 6,
+  "mw": 3,
+  "ml": 12,
+  "games": 7
+ },
+ {
+  "team": "LGD Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 8892.9,
+  "w": 0,
+  "l": 7,
+  "mw": 0,
+  "ml": 14,
+  "games": 7
+ },
+ {
+  "team": "Qian Xing Gaming",
+  "event": "China Pro QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 8887.9,
+  "w": 0,
+  "l": 7,
+  "mw": 0,
+  "ml": 14,
+  "games": 7
  }
 ]
