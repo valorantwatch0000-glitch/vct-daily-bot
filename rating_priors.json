@@ -1,0 +1,242 @@
+{
+ "LEONS": {
+  "prior": 10112.8,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "Cloud9": {
+  "prior": 10110.0,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "SÓ TEM VELHO": {
+  "prior": 10087.8,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "Shopify Rebellion Black": {
+  "prior": 10140.6,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "ENVY": {
+  "prior": 10130.2,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "FUEGO": {
+  "prior": 10072.0,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "2Game Esports": {
+  "prior": 10075.0,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "YFP": {
+  "prior": 10033.3,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Oafs": {
+  "prior": 10064.8,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Fluxo W7M": {
+  "prior": 10048.4,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "ARG.MIX": {
+  "prior": 10122.6,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "Team Solid": {
+  "prior": 10098.3,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "University War": {
+  "prior": 10077.4,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "ELEVATE": {
+  "prior": 10098.7,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "Mafiosos": {
+  "prior": 10042.3,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "BRASIL2002": {
+  "prior": 10035.7,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "TRAMITE": {
+  "prior": 10013.8,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "Wildcard": {
+  "prior": 10028.7,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "counterfeit": {
+  "prior": 9979.2,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "QoR": {
+  "prior": 10054.6,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Chivas Esports": {
+  "prior": 10060.3,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "EL LEGADO": {
+  "prior": 10027.0,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "Next": {
+  "prior": 9983.4,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "Manticore": {
+  "prior": 10025.6,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "505": {
+  "prior": 9976.1,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "Contra": {
+  "prior": 9953.5,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "STREAMER ARENA": {
+  "prior": 10029.0,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "Arashi": {
+  "prior": 9984.7,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "9z Globant": {
+  "prior": 9957.8,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "Winthrop University": {
+  "prior": 10017.7,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "FlyQuest": {
+  "prior": 9967.1,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "MALAJUNTA": {
+  "prior": 9983.8,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "ARRANCA DREAMS": {
+  "prior": 9965.1,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "Maryville University": {
+  "prior": 9955.6,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Master Bank": {
+  "prior": 9930.7,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "KRÜ BLAZE": {
+  "prior": 9935.8,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "fracasados ny": {
+  "prior": 9884.6,
+  "event": "LATAM South QP",
+  "source": "players"
+ },
+ "GANGUE": {
+  "prior": 9955.2,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "SaD Esports": {
+  "prior": 9915.3,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Yellow Dragon Gaming": {
+  "prior": 9907.9,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Squirtle Rangers": {
+  "prior": 9917.8,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "Masterclass": {
+  "prior": 9932.2,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Piranhas do Caribe": {
+  "prior": 9890.8,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "Xora Esports": {
+  "prior": 9900.5,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "Shopify Rebellion Gold": {
+  "prior": 9882.1,
+  "event": "NA QP",
+  "source": "players"
+ },
+ "TIME DO B3M": {
+  "prior": 9871.1,
+  "event": "Brazil QP",
+  "source": "players"
+ },
+ "Old School Kr3w": {
+  "prior": 9881.4,
+  "event": "LATAM North QP",
+  "source": "players"
+ },
+ "0 intelecto": {
+  "prior": 9870.8,
+  "event": "Brazil QP",
+  "source": "players"
+ }
+}

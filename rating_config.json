@@ -1,0 +1,34 @@
+{
+ "params": {
+  "init": 10000,
+  "k": 213,
+  "div": 2667,
+  "boost1": 2.0,
+  "games1": 5,
+  "boost2": 1.5,
+  "games2": 10
+ },
+ "events": [
+  {
+   "id": "3179",
+   "label": "NA QP",
+   "region": "Americas"
+  },
+  {
+   "id": "3183",
+   "label": "Brazil QP",
+   "region": "Americas"
+  },
+  {
+   "id": "3184",
+   "label": "LATAM North QP",
+   "region": "Americas"
+  },
+  {
+   "id": "3185",
+   "label": "LATAM South QP",
+   "region": "Americas"
+  }
+ ],
+ "title": "VCT レート(Closed Qualifier 以降)"
+}

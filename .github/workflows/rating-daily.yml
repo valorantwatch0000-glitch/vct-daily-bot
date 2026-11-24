@@ -1,0 +1,35 @@
+name: Rating daily update
+on:
+  schedule:
+    - cron: "30 2,14 * * *"   # 11:30 JST and 23:30 JST (after the day's matches are on VLR.gg)
+  workflow_dispatch:
+  push:
+    branches: [rating-daily]   # test runs while the feature branch is open
+permissions:
+  contents: write
+concurrency:
+  group: rating-daily
+  cancel-in-progress: false
+jobs:
+  rating:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 pillow
+      - run: sudo apt-get install -y fonts-noto-cjk >/dev/null
+      - run: python tools/rating_daily.py --selftest
+      - run: python tools/rating_daily.py
+      - name: Save the page and history
+        run: |
+          git config user.name "vct-daily-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/rating rating_history.json rating_priors.json
+          git diff --cached --quiet || (git commit -m "Update ratings" && git pull --rebase -q && git push)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rating-page
+          path: docs/rating/
+          if-no-files-found: ignore
