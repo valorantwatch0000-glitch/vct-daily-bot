@@ -398,5 +398,175 @@
   "prior": 10000.0,
   "event": "Türkiye QP",
   "source": "provisional"
+ },
+ "100 Thieves": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "G2 Esports": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "NRG": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Sentinels": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "LOUD": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "MIBR": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "KRÜ Esports": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "LEVIATÁN": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "All Gamers": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Bilibili Gaming": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "EDward Gaming": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "JD Gaming": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Trace Esports": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "TYLOO": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Weibo Gaming": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Xi Lai Gaming": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Dragon Ranger Gaming": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Nova Esports": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Fnatic": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Gentle Mates": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Karmine Corp": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Team Heretics": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Team Liquid": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Team Vitality": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "BBL Esports": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "FUT Esports": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Paper Rex": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Rex Regum Qeon": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Crazy Raccoon": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "ZETA DIVISION": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "Gen.G": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "T1": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "FULL SENSE": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
+ },
+ "GAM Esports": {
+  "prior": 10889.9,
+  "event": "Kickoff直接",
+  "source": "kickoff"
  }
 }
