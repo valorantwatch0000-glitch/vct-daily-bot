@@ -187,7 +187,7 @@ def logo_html(team: str) -> str:
 
         from PIL import Image
 
-        e = vr._find_by_filename(team)
+        e = vr._find_by_filename(team) or vr._find_by_filename(CFG.get("logo_alias", {}).get(team, ""))
         if e:
             im = Image.open(os.path.join(vr.LOGO_DIR, e["file"])).convert("RGBA")
             im.thumbnail((88, 88))
