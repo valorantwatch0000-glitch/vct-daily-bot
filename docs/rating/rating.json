@@ -408,78 +408,6 @@
   "games": 0
  },
  {
-  "team": "Any Questions Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10834.4,
-  "w": 9,
-  "l": 0,
-  "mw": 18,
-  "ml": 4,
-  "games": 9
- },
- {
-  "team": "A Team",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10694.6,
-  "w": 7,
-  "l": 2,
-  "mw": 15,
-  "ml": 5,
-  "games": 9
- },
- {
-  "team": "Victory No Limits Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10655.5,
-  "w": 7,
-  "l": 2,
-  "mw": 16,
-  "ml": 7,
-  "games": 9
- },
- {
-  "team": "Young Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10499.1,
-  "w": 6,
-  "l": 3,
-  "mw": 13,
-  "ml": 7,
-  "games": 9
- },
- {
-  "team": "KeepBest Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10453.6,
-  "w": 5,
-  "l": 4,
-  "mw": 14,
-  "ml": 8,
-  "games": 9
- },
- {
-  "team": "LEONS",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 10112.8,
-  "rating": 10430.6,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 0,
-  "games": 2
- },
- {
   "team": "Cloud9",
   "event": "NA QP",
   "source": "players",
@@ -516,18 +444,6 @@
   "games": 2
  },
  {
-  "team": "Chivas Esports",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 10060.3,
-  "rating": 10359.9,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 2,
-  "games": 3
- },
- {
   "team": "ENVY",
   "event": "NA QP",
   "source": "players",
@@ -550,18 +466,6 @@
   "mw": 4,
   "ml": 1,
   "games": 2
- },
- {
-  "team": "FunPlus Phoenix",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10320.7,
-  "w": 6,
-  "l": 2,
-  "mw": 12,
-  "ml": 6,
-  "games": 8
  },
  {
   "team": "2Game Esports",
@@ -600,18 +504,6 @@
   "games": 3
  },
  {
-  "team": "FUEGO",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 10072.0,
-  "rating": 10269.5,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
- },
- {
   "team": "Team Solid",
   "event": "Brazil QP",
   "source": "players",
@@ -636,16 +528,28 @@
   "games": 3
  },
  {
-  "team": "Unsettled Resentment",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10265.6,
-  "w": 6,
-  "l": 2,
-  "mw": 12,
-  "ml": 8,
-  "games": 8
+  "team": "Bonkers",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 10067.9,
+  "rating": 10260.9,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
+  "team": "MeatZn",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 10103.4,
+  "rating": 10252.2,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
  },
  {
   "team": "Fluxo W7M",
@@ -756,18 +660,6 @@
   "games": 1
  },
  {
-  "team": "Titan Esports Club",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10142.0,
-  "w": 4,
-  "l": 3,
-  "mw": 9,
-  "ml": 7,
-  "games": 7
- },
- {
   "team": "Wildcard",
   "event": "NA QP",
   "source": "players",
@@ -802,6 +694,18 @@
   "mw": 4,
   "ml": 3,
   "games": 3
+ },
+ {
+  "team": "LEONS",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 10112.8,
+  "rating": 10112.8,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
  },
  {
   "team": "counterfeit",
@@ -840,6 +744,30 @@
   "games": 1
  },
  {
+  "team": "FUEGO",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 10072.0,
+  "rating": 10072.0,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
+ },
+ {
+  "team": "Chivas Esports",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 10060.3,
+  "rating": 10060.3,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
+ },
+ {
   "team": "9z Globant",
   "event": "LATAM South QP",
   "source": "players",
@@ -876,16 +804,16 @@
   "games": 3
  },
  {
-  "team": "Contra",
+  "team": "STREAMER ARENA",
   "event": "LATAM North QP",
   "source": "players",
-  "init": 9953.5,
-  "rating": 10030.2,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 3,
-  "games": 3
+  "init": 10029.0,
+  "rating": 10029.0,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
  },
  {
   "team": "PCIFIC Esports",
@@ -898,18 +826,6 @@
   "mw": 0,
   "ml": 0,
   "games": 0
- },
- {
-  "team": "Second E-sport Club",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9999.1,
-  "w": 3,
-  "l": 5,
-  "mw": 9,
-  "ml": 10,
-  "games": 8
  },
  {
   "team": "Next",
@@ -936,6 +852,18 @@
   "games": 1
  },
  {
+  "team": "505",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 9976.1,
+  "rating": 9976.1,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
+ },
+ {
   "team": "Gamax Esports",
   "event": "MENA QP",
   "source": "players",
@@ -946,6 +874,18 @@
   "mw": 1,
   "ml": 2,
   "games": 1
+ },
+ {
+  "team": "Contra",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 9953.5,
+  "rating": 9953.5,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
  },
  {
   "team": "Arashi",
@@ -996,6 +936,18 @@
   "games": 2
  },
  {
+  "team": "Squirtle Rangers",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 9917.8,
+  "rating": 9917.8,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
+ },
+ {
   "team": "RANKERS",
   "event": "South Asia QP",
   "source": "players",
@@ -1020,6 +972,18 @@
   "games": 2
  },
  {
+  "team": "Trigger Point Esports",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 9996.4,
+  "rating": 9890.2,
+  "w": 1,
+  "l": 1,
+  "mw": 2,
+  "ml": 3,
+  "games": 2
+ },
+ {
   "team": "Stallions Esports",
   "event": "MENA QP",
   "source": "players",
@@ -1028,6 +992,30 @@
   "w": 0,
   "l": 1,
   "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "Old School Kr3w",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 9881.4,
+  "rating": 9881.4,
+  "w": 0,
+  "l": 0,
+  "mw": 0,
+  "ml": 0,
+  "games": 0
+ },
+ {
+  "team": "TROOPERS",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 10069.5,
+  "rating": 9876.5,
+  "w": 0,
+  "l": 1,
+  "mw": 0,
   "ml": 2,
   "games": 1
  },
@@ -1042,54 +1030,6 @@
   "mw": 2,
   "ml": 4,
   "games": 3
- },
- {
-  "team": "STREAMER ARENA",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 10029.0,
-  "rating": 9856.5,
-  "w": 1,
-  "l": 2,
-  "mw": 3,
-  "ml": 5,
-  "games": 3
- },
- {
-  "team": "Havoc & Yonder Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9849.2,
-  "w": 3,
-  "l": 4,
-  "mw": 7,
-  "ml": 9,
-  "games": 7
- },
- {
-  "team": "Trigger Point Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 9996.4,
-  "rating": 9840.2,
-  "w": 0,
-  "l": 1,
-  "mw": 0,
-  "ml": 2,
-  "games": 1
- },
- {
-  "team": "Xunjing Esports",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9835.4,
-  "w": 2,
-  "l": 5,
-  "mw": 7,
-  "ml": 10,
-  "games": 7
  },
  {
   "team": "FlyQuest",
@@ -1128,28 +1068,16 @@
   "games": 1
  },
  {
-  "team": "ZEXAR ESPORTS",
-  "event": "South Asia QP",
+  "team": "Finishers",
+  "event": "Oceania QP",
   "source": "players",
-  "init": 10013.6,
-  "rating": 9804.8,
+  "init": 9941.3,
+  "rating": 9792.5,
   "w": 0,
   "l": 1,
   "mw": 0,
   "ml": 2,
   "games": 1
- },
- {
-  "team": "505",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 9976.1,
-  "rating": 9790.3,
-  "w": 1,
-  "l": 2,
-  "mw": 2,
-  "ml": 4,
-  "games": 3
  },
  {
   "team": "Master Bank",
@@ -1188,6 +1116,18 @@
   "games": 3
  },
  {
+  "team": "ZEXAR ESPORTS",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 10013.6,
+  "rating": 9754.8,
+  "w": 0,
+  "l": 2,
+  "mw": 1,
+  "ml": 4,
+  "games": 2
+ },
+ {
   "team": "GANGUE",
   "event": "Brazil QP",
   "source": "players",
@@ -1222,18 +1162,6 @@
   "mw": 2,
   "ml": 5,
   "games": 3
- },
- {
-  "team": "Squirtle Rangers",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 9917.8,
-  "rating": 9706.0,
-  "w": 0,
-  "l": 2,
-  "mw": 1,
-  "ml": 4,
-  "games": 2
  },
  {
   "team": "Masterclass",
@@ -1308,30 +1236,6 @@
   "games": 2
  },
  {
-  "team": "Ambitious Legend Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9569.7,
-  "w": 2,
-  "l": 5,
-  "mw": 4,
-  "ml": 10,
-  "games": 7
- },
- {
-  "team": "Old School Kr3w",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 9881.4,
-  "rating": 9559.9,
-  "w": 0,
-  "l": 2,
-  "mw": 0,
-  "ml": 4,
-  "games": 2
- },
- {
   "team": "0 intelecto",
   "event": "Brazil QP",
   "source": "players",
@@ -1354,53 +1258,5 @@
   "mw": 0,
   "ml": 4,
   "games": 2
- },
- {
-  "team": "LNG Esports",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9355.2,
-  "w": 1,
-  "l": 5,
-  "mw": 2,
-  "ml": 10,
-  "games": 6
- },
- {
-  "team": "Hyper Tide Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9351.5,
-  "w": 1,
-  "l": 6,
-  "mw": 3,
-  "ml": 12,
-  "games": 7
- },
- {
-  "team": "LGD Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9075.8,
-  "w": 0,
-  "l": 7,
-  "mw": 0,
-  "ml": 14,
-  "games": 7
- },
- {
-  "team": "Qian Xing Gaming",
-  "event": "China Pro QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9050.6,
-  "w": 0,
-  "l": 7,
-  "mw": 0,
-  "ml": 14,
-  "games": 7
  }
 ]

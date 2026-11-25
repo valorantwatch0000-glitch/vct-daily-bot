@@ -503,5 +503,25 @@
   "prior": 9937.0,
   "event": "Türkiye QP",
   "source": "players"
+ },
+ "MeatZn": {
+  "prior": 10103.4,
+  "event": "Oceania QP",
+  "source": "players"
+ },
+ "TROOPERS": {
+  "prior": 10069.5,
+  "event": "Oceania QP",
+  "source": "players"
+ },
+ "Finishers": {
+  "prior": 9941.3,
+  "event": "Oceania QP",
+  "source": "players"
+ },
+ "Bonkers": {
+  "prior": 10067.9,
+  "event": "Oceania QP",
+  "source": "players"
  }
 }
