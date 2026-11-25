@@ -1,20 +1,13 @@
-import re,sys
+import sys
 sys.path.insert(0,'.')
 import vct_bot as vb
 from bs4 import BeautifulSoup
-for eid in ["3218","3177","3167","3206","3205","3207"]:
-    url=f"https://www.vlr.gg/event/stats/{eid}/?exclude=&min_rounds=0&min_rating=0&agent=all&map_id=all"
-    try:
-        h=vb.fetch_html(url)
-    except Exception as e:
-        print(eid,"FAIL",e); continue
-    s=BeautifulSoup(h,"html.parser")
-    rows=s.select("table.wf-table tbody tr")
-    print("EVENT",eid,"rows",len(rows))
-    hd=[th.get_text(" ",strip=True) for th in s.select("table.wf-table thead th")]
-    print("HEAD",hd[:8])
-    for r in rows[:3]:
-        print("ROW",[c.get_text(" ",strip=True) for c in r.select("td")][:6])
-    eh=vb.fetch_html(f"https://www.vlr.gg/event/{eid}")
-    es=BeautifulSoup(eh,"html.parser")
-    print("TEAMLINKS",[a.get_text(" ",strip=True)[:30] for a in es.select("a.event-team-name, .event-teams-container a")][:12])
+for u in ["https://www.vlr.gg/event/stats/3218/","https://www.vlr.gg/event/stats/3218/?exclude=&min_rounds=0&min_rating=0&agent=all&map_id=all"]:
+    h=vb.fetch_html(u); s=BeautifulSoup(h,"html.parser")
+    print("URL",u,"len",len(h),"tables",[t.get("class") for t in s.select("table")])
+    t=s.select_one("table")
+    if t:
+        print("TH",[x.get_text(" ",strip=True) for x in t.select("th")][:14])
+        for r in t.select("tr")[1:4]: print("TR",[c.get_text(" ",strip=True) for c in r.select("td")][:12]); print("HTML",str(r)[:700].replace("\n"," "))
+    else:
+        i=h.find("stats"); print("NOTABLE",h[:300].replace("\n"," "))
