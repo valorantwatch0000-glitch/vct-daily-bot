@@ -504,6 +504,18 @@
   "games": 3
  },
  {
+  "team": "GodLike Esports",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 10077.8,
+  "rating": 10287.3,
+  "w": 2,
+  "l": 0,
+  "mw": 4,
+  "ml": 1,
+  "games": 2
+ },
+ {
   "team": "Team Solid",
   "event": "Brazil QP",
   "source": "players",
@@ -588,30 +600,6 @@
   "games": 2
  },
  {
-  "team": "SIGN Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 10025.7,
-  "rating": 10234.5,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 0,
-  "games": 1
- },
- {
-  "team": "GodLike Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 10077.8,
-  "rating": 10234.0,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 0,
-  "games": 1
- },
- {
   "team": "BRASIL2002",
   "event": "Brazil QP",
   "source": "players",
@@ -634,6 +622,18 @@
   "mw": 2,
   "ml": 0,
   "games": 1
+ },
+ {
+  "team": "SIGN Esports",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 10025.7,
+  "rating": 10181.2,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 2,
+  "games": 2
  },
  {
   "team": "Mafiosos",
@@ -670,6 +670,18 @@
   "mw": 5,
   "ml": 3,
   "games": 3
+ },
+ {
+  "team": "GOC Esports",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 10025.7,
+  "rating": 10139.4,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 2,
+  "games": 2
  },
  {
   "team": "Trigon Titans",
@@ -900,18 +912,6 @@
   "games": 3
  },
  {
-  "team": "GOC Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 10025.7,
-  "rating": 9940.3,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
- },
- {
   "team": "team apanthe",
   "event": "Türkiye QP",
   "source": "players",
@@ -946,18 +946,6 @@
   "mw": 0,
   "ml": 0,
   "games": 0
- },
- {
-  "team": "RANKERS",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 10015.4,
-  "rating": 9917.5,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
  },
  {
   "team": "fracasados ny",
@@ -1145,6 +1133,18 @@
   "source": "players",
   "init": 9907.9,
   "rating": 9727.0,
+  "w": 0,
+  "l": 2,
+  "mw": 1,
+  "ml": 4,
+  "games": 2
+ },
+ {
+  "team": "RANKERS",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 10015.4,
+  "rating": 9718.4,
   "w": 0,
   "l": 2,
   "mw": 1,
