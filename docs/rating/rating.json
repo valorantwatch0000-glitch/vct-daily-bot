@@ -756,18 +756,6 @@
   "games": 1
  },
  {
-  "team": "IGZIST Academy",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10150.7,
-  "rating": 10150.7,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "Titan Esports Club",
   "event": "China Pro QP",
   "source": "provisional",
@@ -790,18 +778,6 @@
   "mw": 5,
   "ml": 3,
   "games": 3
- },
- {
-  "team": "CR創造性開発",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10137.4,
-  "rating": 10137.4,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
  },
  {
   "team": "Trigon Titans",
@@ -840,66 +816,6 @@
   "games": 3
  },
  {
-  "team": "SCARZ",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10106.7,
-  "rating": 10106.7,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "FENNEL",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10102.9,
-  "rating": 10102.9,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "OCS HIROSHIMA",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10095.5,
-  "rating": 10095.5,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "ENJOY",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10088.9,
-  "rating": 10088.9,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Nathan",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10083.3,
-  "rating": 10083.3,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "No Org No Problem",
   "event": "MENA QP",
   "source": "players",
@@ -924,30 +840,6 @@
   "games": 1
  },
  {
-  "team": "Insomnia",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10077.9,
-  "rating": 10077.9,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "SBG(青春バスガイド)",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10072.2,
-  "rating": 10072.2,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "9z Globant",
   "event": "LATAM South QP",
   "source": "players",
@@ -960,71 +852,11 @@
   "games": 2
  },
  {
-  "team": "REJECT",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10048.1,
-  "rating": 10048.1,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "雨のち晴れ",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10041.8,
-  "rating": 10041.8,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Murash Gaming",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10037.3,
-  "rating": 10037.3,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "TEAM Z",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10035.5,
-  "rating": 10035.5,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "Galatasaray Esports",
   "event": "Türkiye QP",
   "source": "players",
   "init": 10035.4,
   "rating": 10035.4,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Heroes",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10032.1,
-  "rating": 10032.1,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -1056,107 +888,11 @@
   "games": 3
  },
  {
-  "team": "手つなぎエントリー",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10027.6,
-  "rating": 10027.6,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "QwQhegdgdew",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10023.8,
-  "rating": 10023.8,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "carry or feed",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10022.5,
-  "rating": 10022.5,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "KADOKAWA FAV Academy",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10012.4,
-  "rating": 10012.4,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Kirihana Academy",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10011.2,
-  "rating": 10011.2,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Question",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10008.4,
-  "rating": 10008.4,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Acris",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10004.5,
-  "rating": 10004.5,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "PCIFIC Esports",
   "event": "Türkiye QP",
   "source": "players",
   "init": 10001.2,
   "rating": 10001.2,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Neo Prime Aegis Esports",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10001.1,
-  "rating": 10001.1,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -1174,54 +910,6 @@
   "mw": 9,
   "ml": 10,
   "games": 8
- },
- {
-  "team": "IcePlanetFuture",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9996.4,
-  "rating": 9996.4,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "AuraGaming",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9992.6,
-  "rating": 9992.6,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "AXELIA NOVA",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9991.3,
-  "rating": 9991.3,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "TEAM LFT",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9987.8,
-  "rating": 9987.8,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
  },
  {
   "team": "Next",
@@ -1248,18 +936,6 @@
   "games": 1
  },
  {
-  "team": "ワニワニふれあいランド",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9979.1,
-  "rating": 9979.1,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "Gamax Esports",
   "event": "MENA QP",
   "source": "players",
@@ -1270,126 +946,6 @@
   "mw": 1,
   "ml": 2,
   "games": 1
- },
- {
-  "team": "CREST GAMING Academy",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9969.2,
-  "rating": 9969.2,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "BlueOceanGaming",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9966.0,
-  "rating": 9966.0,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Pxlarized",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9956.1,
-  "rating": 9956.1,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Ho Lu",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9956.0,
-  "rating": 9956.0,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Re:AUTH",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9953.4,
-  "rating": 9953.4,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "UNCHAIN",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9952.0,
-  "rating": 9952.0,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Team KAMASHI",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9951.6,
-  "rating": 9951.6,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "ASTREVA",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9950.0,
-  "rating": 9950.0,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "RE:IAM",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9949.1,
-  "rating": 9949.1,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "Team SEIBI",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9949.1,
-  "rating": 9949.1,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
  },
  {
   "team": "Arashi",
@@ -1404,18 +960,6 @@
   "games": 3
  },
  {
-  "team": "gents",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9943.9,
-  "rating": 9943.9,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "GOC Esports",
   "event": "South Asia QP",
   "source": "players",
@@ -1428,83 +972,11 @@
   "games": 1
  },
  {
-  "team": "LFT",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9939.6,
-  "rating": 9939.6,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "HELIX",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9938.9,
-  "rating": 9938.9,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "team apanthe",
   "event": "Türkiye QP",
   "source": "players",
   "init": 9937.0,
   "rating": 9937.0,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "TEAM Teshirogi",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9933.0,
-  "rating": 9933.0,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "OZE",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9929.7,
-  "rating": 9929.7,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "SETOUCHI SPARKS",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9926.3,
-  "rating": 9926.3,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "FUNCTION KYOTO",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9924.4,
-  "rating": 9924.4,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -1536,18 +1008,6 @@
   "games": 1
  },
  {
-  "team": "FA CLUB",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9915.4,
-  "rating": 9915.4,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
   "team": "fracasados ny",
   "event": "LATAM South QP",
   "source": "players",
@@ -1558,54 +1018,6 @@
   "mw": 2,
   "ml": 2,
   "games": 2
- },
- {
-  "team": "NIX VISION",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9909.7,
-  "rating": 9909.7,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "FANCY Esports",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9907.2,
-  "rating": 9907.2,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "RAVEN",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9899.3,
-  "rating": 9899.3,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
- },
- {
-  "team": "AMORIS Vega",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9894.6,
-  "rating": 9894.6,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
  },
  {
   "team": "Stallions Esports",
@@ -1630,18 +1042,6 @@
   "mw": 2,
   "ml": 4,
   "games": 3
- },
- {
-  "team": "記念受験",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9861.3,
-  "rating": 9861.3,
-  "w": 0,
-  "l": 0,
-  "mw": 0,
-  "ml": 0,
-  "games": 0
  },
  {
   "team": "STREAMER ARENA",
