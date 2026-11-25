@@ -278,7 +278,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <li>前回比は、前日までの最後の更新との差。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
 
-def stats_priors(cfg: dict, priors: dict) -> list:
+def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     """選手統計(VLR event stats の Rating 2.0)から、暫定/未登録チームの初期値を作る。
     チーム値 = 全体平均との差 x scale。選手Rを rounds で重み付けし、shrink ラウンド分だけ平均へ寄せる。"""
     from bs4 import BeautifulSoup
@@ -317,6 +317,8 @@ def stats_priors(cfg: dict, priors: dict) -> list:
                 adj = [((r * n + mean * sp["shrink"]) / (n + sp["shrink"]), n) for r, n in got]
                 tr_ = sum(a * n for a, n in adj) / sum(n for _, n in adj)
                 val = round(cfg["params"]["init"] + (tr_ - mean) * sp["scale"], 1)
+                if nkey(team) not in only:
+                    continue  # 試合に出ていないチーム(オープン予選など)は表に入れない
                 old = have.get(nkey(team))
                 if old is None or priors[old].get("source") == "provisional":
                     priors[old or team] = {"prior": val, "event": ev["label"], "source": "players"}
@@ -343,12 +345,13 @@ def main() -> int:
             old = have.get(nkey(name))
             if old is None or priors[old].get("source") == "provisional":
                 priors[old or name] = {"prior": round(r, 1), "event": "Kickoff直接", "source": "kickoff"}
-    prior_notes = [] if selftest else stats_priors(CFG, priors)
-    print("\n".join(prior_notes))
     if selftest:
         matches, notes = sample_matches(), ["selftest"]
+        prior_notes = []
     else:
         matches, notes = fetch_matches(CFG)
+        prior_notes = stats_priors(CFG, priors, {nkey(x) for m in matches for x in (m["a"], m["b"])})
+        print("\n".join(prior_notes))
     teams, log, unknown = replay(matches, priors)
     if selftest:
         exp = json.load(open(P("tests", "rating_expected.json"), encoding="utf8"))
