@@ -27,6 +27,7 @@ JST = ZoneInfo("Asia/Tokyo")
 P = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
 CFG = json.load(open(P("rating_config.json"), encoding="utf8"))
 PRM = CFG["params"]
+ROUNDS: dict = {}
 
 
 def load(name, default):
@@ -37,6 +38,21 @@ def load(name, default):
 
 
 # --------------------------------------------------------------------------- engine
+def round_value(rw: int, rl: int, gain: float) -> float:
+    """Winner's value from the round share over all maps (0.5 even .. 1.0 blowout); 13-8 -> 0.74 at gain 2."""
+    share = rw / (rw + rl) if rw + rl else 0.5
+    return min(1.0, max(0.5, 0.5 + (share - 0.5) * gain))
+
+
+def final_value(sw: int, sl: int, rw, rl, prm: dict) -> float:
+    """Series result of the winner = (1-w) x map score + w x round-share value (maps only when rounds are unknown)."""
+    sm = series_result(sw, sl)
+    wgt = float(prm.get("round_weight", 0))
+    if rw is None or not wgt:
+        return sm
+    return (1 - wgt) * sm + wgt * round_value(rw, rl, float(prm.get("round_gain", 2.0)))
+
+
 def series_result(sw: int, sl: int) -> float:
     """Result value of the winner: 2-0 -> 1.0, 2-1 -> 0.75 (loser gets 1 - value)."""
     return 0.5 + 0.5 * (sw - sl) / sw
@@ -67,11 +83,16 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
             continue
         a, b = team(m["a"], m["ev"]), team(m["b"], m["ev"])
         w, l, sw, sl = (a, b, m["sa"], m["sb"]) if m["sa"] > m["sb"] else (b, a, m["sb"], m["sa"])
-        s = series_result(sw, sl)
+        rd = m.get("rounds")  # [[a_rounds, b_rounds], ...] per map, in team a / b order
+        rw = rl = None
+        if rd:
+            ia = 0 if w is a else 1
+            rw, rl = sum(x[ia] for x in rd), sum(x[1 - ia] for x in rd)
+        s = final_value(sw, sl, rw, rl, prm)
         e = 1 / (1 + 10 ** (-(w["rating"] - l["rating"]) / prm["div"]))
         km = lambda t: prm["k"] * (prm["boost1"] if t["games"] < prm["games1"] else prm["boost2"] if t["games"] < prm["games2"] else 1.0)  # noqa: E731
         dw, dl = km(w) * (s - e), km(l) * (s - e)
-        log.append(dict(start=m["start"], ev=m["ev"], w=w["team"], l=l["team"], score=f"{sw}-{sl}", exp=e, dw=dw, dl=-dl))
+        log.append(dict(start=m["start"], ev=m["ev"], w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
         w["rating"] += dw
         l["rating"] -= dl
         w["games"] += 1
@@ -86,11 +107,39 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
 
 
 # --------------------------------------------------------------------------- data
+def fetch_rounds(href: str, cache: dict):
+    """Per-map round scores [[a, b], ...] from the VLR match page (cached by match path; None when unavailable)."""
+    if href in cache:
+        return cache[href]
+    from bs4 import BeautifulSoup
+    import time
+    try:
+        time.sleep(0.4)
+        soup = BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + href), "html.parser")
+        maps = []
+        for g in soup.select("div.vm-stats-game"):
+            if (g.get("data-game-id") or "").strip().lower() == "all":
+                continue
+            sc = [x.get_text(strip=True) for x in g.select(".vm-stats-game-header .team .score")][:2]
+            if len(sc) == 2 and all(x.isdigit() for x in sc):
+                maps.append([int(sc[0]), int(sc[1])])
+        if maps:
+            cache[href] = maps
+            return maps
+    except Exception as e:  # noqa: BLE001
+        print("WARN rounds", href, e)
+    return None
+
+
 def fetch_matches(cfg: dict) -> tuple[list, list]:
     out, notes = [], []
     for ev in cfg["events"]:
         try:
-            ms = vb.parse_matches(vb.fetch_html(vb.event_url(ev["id"])), None)
+            page = vb.fetch_html(vb.event_url(ev["id"]))
+            ms = vb.parse_matches(page, None)
+            from bs4 import BeautifulSoup
+            hrefs = [it.get("href") for it in BeautifulSoup(page, "html.parser").select("a.match-item")
+                     if len(it.select(".match-item-vs-team")) >= 2]
         except vb.NoMatches:
             notes.append(f"{ev['label']}: 試合なし")
             continue
@@ -100,11 +149,15 @@ def fetch_matches(cfg: dict) -> tuple[list, list]:
             continue
         n = 0
         sf = re.compile(ev["stage"], re.I) if ev.get("stage") else None
-        for m in ms:
+        for idx, m in enumerate(ms):
             if sf and not sf.search(m.stage or ""):
                 continue  # 例: オープン予選のステージを除外し、Closed Qualifier 相当だけ数える
             if m.done and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):
-                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb))
+                href = hrefs[idx] if idx < len(hrefs) else None
+                rd = fetch_rounds(href, ROUNDS) if href else None
+                if rd and (sum(x[0] > x[1] for x in rd), sum(x[1] > x[0] for x in rd)) != (m.sa, m.sb):
+                    rd = None  # map count disagrees with the series score: do not trust the rounds
+                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, rounds=rd))
                 n += 1
         notes.append(f"{ev['label']}: 終了 {n} 試合")
     return out, notes
@@ -228,6 +281,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 def main() -> int:
     selftest = "--selftest" in sys.argv
     priors = load("rating_priors.json", {})
+    ROUNDS.update(load("rating_rounds.json", {}))
     now = dt.datetime.now(dt.timezone.utc)
     ko = CFG.get("kickoff")
     if ko and not selftest:  # Kickoff 直接参加: 「QP を全勝した場合」と同じ値(init から n 連勝・2-0・平均相手)
@@ -275,6 +329,8 @@ def main() -> int:
     for d in sorted(hist)[:-60]:
         del hist[d]
     json.dump(hist, open(P("rating_history.json"), "w", encoding="utf8"), ensure_ascii=False)
+    if not selftest:
+        json.dump(ROUNDS, open(P("rating_rounds.json"), "w", encoding="utf8"), separators=(",", ":"))
     if unknown or ko:  # keep them listed on the next run as provisional teams
         json.dump(priors, open(P("rating_priors.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print("\n".join(notes), f"\nteams={len(teams)} matches={len(log)} unknown={unknown} missing_logos={sorted(vr.MISSING)}", sep="")
