@@ -34,19 +34,22 @@
   {
    "id": "3233",
    "label": "EU QP",
-   "region": "EMEA"
+   "region": "EMEA",
+   "stats": true
   },
   {
    "id": "3177",
    "label": "Türkiye QP",
    "region": "EMEA",
-   "stage": "Playoff"
+   "stage": "Playoff",
+   "stats": true
   },
   {
    "id": "3167",
    "label": "MENA QP",
    "region": "EMEA",
-   "stage": "Playoff"
+   "stage": "Playoff",
+   "stats": true
   },
   {
    "id": "3218",
@@ -57,25 +60,29 @@
    "id": "3206",
    "label": "South Asia QP",
    "region": "Pacific",
-   "stage": "Swiss|Playoff"
+   "stage": "Swiss|Playoff",
+   "stats": true
   },
   {
    "id": "3205",
    "label": "Oceania QP",
    "region": "Pacific",
-   "stage": "Playoff"
+   "stage": "Playoff",
+   "stats": true
   },
   {
    "id": "3210",
    "label": "Japan QP",
    "region": "Pacific",
-   "stage": "Playoff"
+   "stage": "Playoff",
+   "stats": true
   },
   {
    "id": "3211",
    "label": "Korea QP",
    "region": "Pacific",
-   "stage": "Playoff"
+   "stage": "Playoff",
+   "stats": true
   },
   {
    "id": "3207",
@@ -128,5 +135,9 @@
   "Maryville University": "Maryville Esports",
   "9z Globant": "9z Team",
   "Old School Kr3w": "Old School Krew"
+ },
+ "stats_prior": {
+  "scale": 2000,
+  "shrink": 150
  }
 }
