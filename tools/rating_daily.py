@@ -278,6 +278,55 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <li>前回比は、前日までの最後の更新との差。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
 
+def stats_priors(cfg: dict, priors: dict) -> list:
+    """選手統計(VLR event stats の Rating 2.0)から、暫定/未登録チームの初期値を作る。
+    チーム値 = 全体平均との差 x scale。選手Rを rounds で重み付けし、shrink ラウンド分だけ平均へ寄せる。"""
+    from bs4 import BeautifulSoup
+    sp = cfg.get("stats_prior", {"scale": 2000, "shrink": 150})
+    notes, have = [], {nkey(t): t for t in priors}
+    for ev in cfg["events"]:
+        if not ev.get("stats"):
+            continue
+        try:
+            st = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/event/stats/{ev['id']}/"), "html.parser")
+            stat = {}
+            for tr in st.select("table.st-table tbody tr"):
+                a, r_td, n_td = tr.select_one("a[href^='/player/']"), tr.select_one('td[data-col="rating"]'), tr.select_one('td[data-col="rnd"]')
+                if not (a and r_td and n_td):
+                    continue
+                try:
+                    stat[a["href"].split("/")[2]] = (float(r_td.get_text(strip=True)), int(n_td.get_text(strip=True)))
+                except ValueError:
+                    continue
+            if not stat:
+                notes.append(f"{ev['label']}: 選手Ratingなし")
+                continue
+            tot = sum(n for _, n in stat.values())
+            mean = sum(r * n for r, n in stat.values()) / tot
+            eh = BeautifulSoup(vb.fetch_html(vb.event_url(ev["id"]).replace("/matches", "")), "html.parser")
+            for card in eh.select("div.event-team"):
+                name = card.select_one("a.event-team-name")
+                if not name:
+                    continue
+                team = " ".join(name.get_text().split())
+                ids = [x["href"].split("/")[2] for x in card.select("a.event-team-players-item")]
+                got = [stat[i] for i in ids if i in stat]
+                rn = sum(n for _, n in got)
+                if not got:
+                    continue
+                adj = [((r * n + mean * sp["shrink"]) / (n + sp["shrink"]), n) for r, n in got]
+                tr_ = sum(a * n for a, n in adj) / sum(n for _, n in adj)
+                val = round(cfg["params"]["init"] + (tr_ - mean) * sp["scale"], 1)
+                old = have.get(nkey(team))
+                if old is None or priors[old].get("source") == "provisional":
+                    priors[old or team] = {"prior": val, "event": ev["label"], "source": "players"}
+                    have[nkey(team)] = old or team
+                    notes.append(f"{ev['label']}: {team} 初期値 {val} (選手{len(got)}/{len(ids)}人, {rn}R)")
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"{ev['label']}: 選手統計の取得失敗 ({type(e).__name__}: {str(e)[:80]})")
+    return notes
+
+
 def main() -> int:
     selftest = "--selftest" in sys.argv
     priors = load("rating_priors.json", {})
@@ -294,6 +343,8 @@ def main() -> int:
             old = have.get(nkey(name))
             if old is None or priors[old].get("source") == "provisional":
                 priors[old or name] = {"prior": round(r, 1), "event": "Kickoff直接", "source": "kickoff"}
+    prior_notes = [] if selftest else stats_priors(CFG, priors)
+    print("\n".join(prior_notes))
     if selftest:
         matches, notes = sample_matches(), ["selftest"]
     else:
@@ -331,7 +382,7 @@ def main() -> int:
     json.dump(hist, open(P("rating_history.json"), "w", encoding="utf8"), ensure_ascii=False)
     if not selftest:
         json.dump(ROUNDS, open(P("rating_rounds.json"), "w", encoding="utf8"), separators=(",", ":"))
-    if unknown or ko:  # keep them listed on the next run as provisional teams
+    if unknown or ko or prior_notes:  # keep them listed on the next run as provisional teams
         json.dump(priors, open(P("rating_priors.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print("\n".join(notes), f"\nteams={len(teams)} matches={len(log)} unknown={unknown} missing_logos={sorted(vr.MISSING)}", sep="")
     return 0
