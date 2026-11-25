@@ -6,7 +6,9 @@
   "boost1": 2.0,
   "games1": 5,
   "boost2": 1.5,
-  "games2": 10
+  "games2": 10,
+  "round_weight": 0.5,
+  "round_gain": 2.0
  },
  "events": [
   {
