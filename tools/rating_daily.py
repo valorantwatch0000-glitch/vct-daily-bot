@@ -338,7 +338,7 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
 
 def main() -> int:
     selftest = "--selftest" in sys.argv
-    priors = load("rating_priors.json", {})
+    priors = load("tests/rating_priors_selftest.json" if selftest else "rating_priors.json", {})
     ROUNDS.update(load("rating_rounds.json", {}))
     now = dt.datetime.now(dt.timezone.utc)
     ko = CFG.get("kickoff")
