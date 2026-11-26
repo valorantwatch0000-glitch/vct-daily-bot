@@ -523,5 +523,10 @@
   "prior": 10067.9,
   "event": "Oceania QP",
   "source": "players"
+ },
+ "Beşiktaş Esports": {
+  "prior": 9962.2,
+  "event": "Türkiye QP",
+  "source": "players"
  }
 }
