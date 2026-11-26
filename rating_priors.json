@@ -1,9 +1,4 @@
 {
- "LEONS": {
-  "prior": 10112.8,
-  "event": "LATAM North QP",
-  "source": "players"
- },
  "Cloud9": {
   "prior": 10110.0,
   "event": "NA QP",
@@ -610,8 +605,8 @@
   "source": "players"
  },
  "Leones": {
-  "prior": 10000.0,
+  "prior": 10112.8,
   "event": "LATAM North QP",
-  "source": "provisional"
+  "source": "players"
  }
 }
