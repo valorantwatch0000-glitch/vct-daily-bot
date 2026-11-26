@@ -528,5 +528,90 @@
   "prior": 9962.2,
   "event": "Türkiye QP",
   "source": "players"
+ },
+ "UCAM Esports Club": {
+  "prior": 10079.3,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Eintracht Frankfurt": {
+  "prior": 10034.8,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "MIR": {
+  "prior": 10020.4,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Joblife": {
+  "prior": 10044.9,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Natus Vincere Junior": {
+  "prior": 10063.0,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Mandatory": {
+  "prior": 9903.2,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "GIANTX": {
+  "prior": 10079.2,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Enterprise Esports": {
+  "prior": 10095.8,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Aurora Gaming": {
+  "prior": 9963.6,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "F9 EICAR": {
+  "prior": 9926.0,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "xXxMasterProMegaTeamxXx": {
+  "prior": 9906.9,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Pixel Lumina": {
+  "prior": 9928.7,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "CGN Esports": {
+  "prior": 9923.7,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Barça eSports": {
+  "prior": 10094.7,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "WIP Esports": {
+  "prior": 9960.4,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "La Masia": {
+  "prior": 9977.6,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Leones": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
  }
 }
