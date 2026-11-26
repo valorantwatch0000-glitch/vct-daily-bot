@@ -135,9 +135,16 @@ def fetch_matches(cfg: dict) -> tuple[list, list]:
     out, notes = [], []
     for ev in cfg["events"]:
         try:
-            page = vb.fetch_html(vb.event_url(ev["id"]))
-            ms = vb.parse_matches(page, None)
             from bs4 import BeautifulSoup
+            from zoneinfo import ZoneInfo
+            tz = ZoneInfo(os.environ.get("VLR_TZ") or "America/New_York")
+            soup = BeautifulSoup(vb.fetch_html(vb.event_url(ev["id"])), "html.parser")
+            for it in soup.select("a.match-item"):
+                # 開始時刻のない未確定の試合(TBD vs TBD など)で全体が失敗しないよう除く。終了試合には必ず時刻がある
+                if len(it.select(".match-item-vs-team")) >= 2 and vb._start_time(it, tz) is None:
+                    it.decompose()
+            page = str(soup)
+            ms = vb.parse_matches(page, None)
             hrefs = [it.get("href") for it in BeautifulSoup(page, "html.parser").select("a.match-item")
                      if len(it.select(".match-item-vs-team")) >= 2]
         except vb.NoMatches:
