@@ -408,6 +408,18 @@
   "games": 0
  },
  {
+  "team": "Eintracht Frankfurt",
+  "event": "EU QP",
+  "source": "players",
+  "init": 10034.8,
+  "rating": 10493.6,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 1,
+  "games": 3
+ },
+ {
   "team": "Leones",
   "event": "LATAM North QP",
   "source": "players",
@@ -430,6 +442,18 @@
   "mw": 7,
   "ml": 3,
   "games": 4
+ },
+ {
+  "team": "Revenant XSpark",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 9996.8,
+  "rating": 10408.3,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 1,
+  "games": 3
  },
  {
   "team": "Cloud9",
@@ -477,18 +501,6 @@
   "l": 0,
   "mw": 4,
   "ml": 1,
-  "games": 2
- },
- {
-  "team": "Joblife",
-  "event": "EU QP",
-  "source": "players",
-  "init": 10044.9,
-  "rating": 10360.0,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 0,
   "games": 2
  },
  {
@@ -540,6 +552,30 @@
   "games": 2
  },
  {
+  "team": "Kryon Esports",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 10077.4,
+  "rating": 10320.7,
+  "w": 3,
+  "l": 1,
+  "mw": 6,
+  "ml": 3,
+  "games": 4
+ },
+ {
+  "team": "Natus Vincere Junior",
+  "event": "EU QP",
+  "source": "players",
+  "init": 10063.0,
+  "rating": 10318.7,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 3,
+  "games": 3
+ },
+ {
   "team": "2Game Esports",
   "event": "Brazil QP",
   "source": "players",
@@ -574,42 +610,6 @@
   "mw": 5,
   "ml": 2,
   "games": 3
- },
- {
-  "team": "SIGN Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 10025.7,
-  "rating": 10300.9,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 2,
-  "games": 3
- },
- {
-  "team": "GodLike Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 10077.8,
-  "rating": 10287.3,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
- },
- {
-  "team": "Eintracht Frankfurt",
-  "event": "EU QP",
-  "source": "players",
-  "init": 10034.8,
-  "rating": 10286.1,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
  },
  {
   "team": "SÓ TEM VELHO",
@@ -648,6 +648,18 @@
   "games": 2
  },
  {
+  "team": "Joblife",
+  "event": "EU QP",
+  "source": "players",
+  "init": 10044.9,
+  "rating": 10269.4,
+  "w": 2,
+  "l": 1,
+  "mw": 5,
+  "ml": 2,
+  "games": 3
+ },
+ {
   "team": "Galatasaray Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -672,40 +684,16 @@
   "games": 2
  },
  {
-  "team": "Natus Vincere Junior",
+  "team": "Barça eSports",
   "event": "EU QP",
   "source": "players",
-  "init": 10063.0,
-  "rating": 10228.0,
+  "init": 10094.7,
+  "rating": 10221.1,
   "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 2,
-  "games": 2
- },
- {
-  "team": "UCAM Esports Club",
-  "event": "EU QP",
-  "source": "players",
-  "init": 10079.3,
-  "rating": 10225.9,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 2,
-  "games": 2
- },
- {
-  "team": "Revenant XSpark",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 9996.8,
-  "rating": 10225.0,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
+  "l": 1,
+  "mw": 5,
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "9z Globant",
@@ -732,30 +720,6 @@
   "games": 3
  },
  {
-  "team": "Enterprise Esports",
-  "event": "EU QP",
-  "source": "players",
-  "init": 10095.8,
-  "rating": 10199.5,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
-  "ml": 2,
-  "games": 2
- },
- {
-  "team": "Kryon Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 10077.4,
-  "rating": 10189.8,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 3,
-  "games": 3
- },
- {
   "team": "Mafiosos",
   "event": "Brazil QP",
   "source": "players",
@@ -768,16 +732,16 @@
   "games": 3
  },
  {
-  "team": "Barça eSports",
-  "event": "EU QP",
+  "team": "SIGN Esports",
+  "event": "South Asia QP",
   "source": "players",
-  "init": 10094.7,
-  "rating": 10173.4,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
-  "ml": 2,
-  "games": 2
+  "init": 10025.7,
+  "rating": 10170.0,
+  "w": 2,
+  "l": 2,
+  "mw": 5,
+  "ml": 4,
+  "games": 4
  },
  {
   "team": "Wildcard",
@@ -792,16 +756,16 @@
   "games": 3
  },
  {
-  "team": "MIR",
+  "team": "CGN Esports",
   "event": "EU QP",
   "source": "players",
-  "init": 10020.4,
-  "rating": 10135.9,
-  "w": 1,
+  "init": 9923.7,
+  "rating": 10140.1,
+  "w": 2,
   "l": 1,
-  "mw": 3,
-  "ml": 2,
-  "games": 2
+  "mw": 5,
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "QoR",
@@ -813,6 +777,18 @@
   "l": 1,
   "mw": 4,
   "ml": 3,
+  "games": 3
+ },
+ {
+  "team": "Enterprise Esports",
+  "event": "EU QP",
+  "source": "players",
+  "init": 10095.8,
+  "rating": 10117.4,
+  "w": 1,
+  "l": 2,
+  "mw": 4,
+  "ml": 4,
   "games": 3
  },
  {
@@ -838,6 +814,18 @@
   "mw": 2,
   "ml": 2,
   "games": 2
+ },
+ {
+  "team": "GodLike Esports",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 10077.8,
+  "rating": 10104.0,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "Next",
@@ -876,28 +864,28 @@
   "games": 1
  },
  {
-  "team": "CGN Esports",
+  "team": "F9 EICAR",
   "event": "EU QP",
   "source": "players",
-  "init": 9923.7,
-  "rating": 10057.9,
-  "w": 1,
+  "init": 9926.0,
+  "rating": 10076.5,
+  "w": 2,
   "l": 1,
-  "mw": 3,
-  "ml": 2,
-  "games": 2
+  "mw": 5,
+  "ml": 3,
+  "games": 3
  },
  {
-  "team": "GIANTX",
+  "team": "MIR",
   "event": "EU QP",
   "source": "players",
-  "init": 10079.2,
-  "rating": 10033.0,
+  "init": 10020.4,
+  "rating": 10059.3,
   "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 2,
-  "games": 2
+  "l": 2,
+  "mw": 4,
+  "ml": 4,
+  "games": 3
  },
  {
   "team": "Manticore",
@@ -936,6 +924,18 @@
   "games": 3
  },
  {
+  "team": "UCAM Esports Club",
+  "event": "EU QP",
+  "source": "players",
+  "init": 10079.3,
+  "rating": 10018.4,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 4,
+  "games": 3
+ },
+ {
   "team": "PCIFIC Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -944,18 +944,6 @@
   "w": 1,
   "l": 1,
   "mw": 2,
-  "ml": 2,
-  "games": 2
- },
- {
-  "team": "F9 EICAR",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9926.0,
-  "rating": 9999.9,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
   "ml": 2,
   "games": 2
  },
@@ -984,6 +972,18 @@
   "games": 1
  },
  {
+  "team": "WIP Esports",
+  "event": "EU QP",
+  "source": "players",
+  "init": 9960.4,
+  "rating": 9976.9,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 4,
+  "games": 3
+ },
+ {
   "team": "Gamax Esports",
   "event": "MENA QP",
   "source": "players",
@@ -994,6 +994,18 @@
   "mw": 1,
   "ml": 2,
   "games": 1
+ },
+ {
+  "team": "GIANTX",
+  "event": "EU QP",
+  "source": "players",
+  "init": 10079.2,
+  "rating": 9956.8,
+  "w": 1,
+  "l": 2,
+  "mw": 3,
+  "ml": 4,
+  "games": 3
  },
  {
   "team": "Arashi",
@@ -1017,18 +1029,6 @@
   "l": 1,
   "mw": 2,
   "ml": 2,
-  "games": 2
- },
- {
-  "team": "WIP Esports",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9960.4,
-  "rating": 9900.6,
-  "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 3,
   "games": 2
  },
  {
@@ -1080,18 +1080,6 @@
   "games": 3
  },
  {
-  "team": "La Masia",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9977.6,
-  "rating": 9846.2,
-  "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 3,
-  "games": 2
- },
- {
   "team": "FlyQuest",
   "event": "NA QP",
   "source": "players",
@@ -1101,6 +1089,18 @@
   "l": 2,
   "mw": 3,
   "ml": 5,
+  "games": 3
+ },
+ {
+  "team": "Pixel Lumina",
+  "event": "EU QP",
+  "source": "players",
+  "init": 9928.7,
+  "rating": 9830.9,
+  "w": 1,
+  "l": 2,
+  "mw": 2,
+  "ml": 4,
   "games": 3
  },
  {
@@ -1128,16 +1128,16 @@
   "games": 1
  },
  {
-  "team": "Aurora Gaming",
+  "team": "La Masia",
   "event": "EU QP",
   "source": "players",
-  "init": 9963.6,
-  "rating": 9813.0,
-  "w": 0,
+  "init": 9977.6,
+  "rating": 9798.5,
+  "w": 1,
   "l": 2,
-  "mw": 2,
-  "ml": 4,
-  "games": 2
+  "mw": 3,
+  "ml": 5,
+  "games": 3
  },
  {
   "team": "505",
@@ -1246,6 +1246,18 @@
   "mw": 1,
   "ml": 4,
   "games": 2
+ },
+ {
+  "team": "Aurora Gaming",
+  "event": "EU QP",
+  "source": "players",
+  "init": 9963.6,
+  "rating": 9737.6,
+  "w": 0,
+  "l": 3,
+  "mw": 3,
+  "ml": 6,
+  "games": 3
  },
  {
   "team": "Trigger Point Esports",
@@ -1380,16 +1392,16 @@
   "games": 2
  },
  {
-  "team": "Pixel Lumina",
+  "team": "Mandatory",
   "event": "EU QP",
   "source": "players",
-  "init": 9928.7,
-  "rating": 9649.7,
-  "w": 0,
+  "init": 9903.2,
+  "rating": 9646.0,
+  "w": 1,
   "l": 2,
-  "mw": 0,
-  "ml": 4,
-  "games": 2
+  "mw": 2,
+  "ml": 5,
+  "games": 3
  },
  {
   "team": "TIME DO B3M",
@@ -1400,18 +1412,6 @@
   "w": 0,
   "l": 2,
   "mw": 1,
-  "ml": 4,
-  "games": 2
- },
- {
-  "team": "Mandatory",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9903.2,
-  "rating": 9570.6,
-  "w": 0,
-  "l": 2,
-  "mw": 0,
   "ml": 4,
   "games": 2
  },
@@ -1456,11 +1456,11 @@
   "event": "EU QP",
   "source": "players",
   "init": 9906.9,
-  "rating": 9522.4,
+  "rating": 9341.2,
   "w": 0,
-  "l": 2,
+  "l": 3,
   "mw": 0,
-  "ml": 4,
-  "games": 2
+  "ml": 6,
+  "games": 3
  }
 ]
