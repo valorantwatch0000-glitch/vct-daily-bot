@@ -195,7 +195,9 @@ def logo_html(team: str) -> str:
 
         from PIL import Image
 
-        e = vr._find_by_filename(team) or vr._find_by_filename(CFG.get("logo_alias", {}).get(team, ""))
+        vr._find_by_filename("")  # 索引を作る
+        # 前方一致の曖昧マッチは別チームのロゴを拾う(Bonkers→BONK)ため使わず、完全一致+別名だけにする
+        e = vr._INDEX.get(vr._key(team)) or vr._INDEX.get(vr._key(CFG.get("logo_alias", {}).get(team, "")))
         if e:
             im = Image.open(os.path.join(vr.LOGO_DIR, e["file"])).convert("RGBA")
             im.thumbnail((88, 88))
