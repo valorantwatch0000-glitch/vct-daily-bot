@@ -444,6 +444,18 @@
   "games": 2
  },
  {
+  "team": "Bonkers",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 10067.9,
+  "rating": 10403.6,
+  "w": 2,
+  "l": 0,
+  "mw": 4,
+  "ml": 0,
+  "games": 2
+ },
+ {
   "team": "ARG.MIX",
   "event": "LATAM South QP",
   "source": "players",
@@ -636,18 +648,6 @@
   "games": 2
  },
  {
-  "team": "Bonkers",
-  "event": "Oceania QP",
-  "source": "players",
-  "init": 10067.9,
-  "rating": 10260.9,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 0,
-  "games": 1
- },
- {
   "team": "Galatasaray Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -658,18 +658,6 @@
   "mw": 4,
   "ml": 1,
   "games": 2
- },
- {
-  "team": "MeatZn",
-  "event": "Oceania QP",
-  "source": "players",
-  "init": 10103.4,
-  "rating": 10252.2,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 0,
-  "games": 1
  },
  {
   "team": "YFP",
@@ -838,6 +826,18 @@
   "mw": 4,
   "ml": 2,
   "games": 3
+ },
+ {
+  "team": "MeatZn",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 10103.4,
+  "rating": 10109.4,
+  "w": 1,
+  "l": 1,
+  "mw": 2,
+  "ml": 2,
+  "games": 2
  },
  {
   "team": "Next",
