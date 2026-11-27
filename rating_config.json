@@ -14,75 +14,87 @@
   {
    "id": "3179",
    "label": "NA QP",
-   "region": "Americas"
+   "region": "Americas",
+   "weight": 1.0
   },
   {
    "id": "3183",
    "label": "Brazil QP",
-   "region": "Americas"
+   "region": "Americas",
+   "weight": 1.0
   },
   {
    "id": "3184",
    "label": "LATAM North QP",
-   "region": "Americas"
+   "region": "Americas",
+   "weight": 1.0
   },
   {
    "id": "3185",
    "label": "LATAM South QP",
-   "region": "Americas"
+   "region": "Americas",
+   "weight": 1.0
   },
   {
    "id": "3233",
    "label": "EU QP",
    "region": "EMEA",
-   "stats": true
+   "stats": true,
+   "weight": 1.0
   },
   {
    "id": "3177",
    "label": "Türkiye QP",
    "region": "EMEA",
    "stage": "Playoff",
-   "stats": true
+   "stats": true,
+   "weight": 1.0
   },
   {
    "id": "3167",
    "label": "MENA QP",
    "region": "EMEA",
    "stage": "Playoff",
-   "stats": true
+   "stats": true,
+   "weight": 1.0
   },
   {
    "id": "3206",
    "label": "South Asia QP",
    "region": "Pacific",
    "stage": "Swiss|Playoff",
-   "stats": true
+   "stats": true,
+   "weight": 1.0
   },
   {
    "id": "3205",
    "label": "Oceania QP",
    "region": "Pacific",
    "stage": "Playoff",
-   "stats": true
+   "stats": true,
+   "weight": 1.0
   },
   {
    "id": "3210",
    "label": "Japan QP",
    "region": "Pacific",
    "stage": "Playoff",
-   "stats": true
+   "stats": true,
+   "weight": 1.0
   },
   {
    "id": "3211",
    "label": "Korea QP",
    "region": "Pacific",
    "stage": "Playoff",
-   "stats": true
+   "stats": true,
+   "weight": 1.0
   },
   {
    "id": "3207",
    "label": "SEA QP",
-   "region": "Pacific"
+   "region": "Pacific",
+   "weight": 1.0
   }
  ],
  "title": "VCT レート(Closed Qualifier 以降)",
@@ -133,5 +145,11 @@
  "stats_prior": {
   "scale": 2000,
   "shrink": 150
+ },
+ "weight_guide": {
+  "Closed Qualifier": 1.0,
+  "Kickoff・Stage": 1.25,
+  "Masters": 1.5,
+  "Champions": 2.0
  }
 }

@@ -91,8 +91,9 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
         s = final_value(sw, sl, rw, rl, prm)
         e = 1 / (1 + 10 ** (-(w["rating"] - l["rating"]) / prm["div"]))
         km = lambda t: prm["k"] * (prm["boost1"] if t["games"] < prm["games1"] else prm["boost2"] if t["games"] < prm["games2"] else 1.0)  # noqa: E731
-        dw, dl = km(w) * (s - e), km(l) * (s - e)
-        log.append(dict(start=m["start"], ev=m["ev"], w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
+        wt = float(m.get("wt", 1.0))  # 大会の重み(サッカーのEloのK値の大会別係数に相当)
+        dw, dl = wt * km(w) * (s - e), wt * km(l) * (s - e)
+        log.append(dict(start=m["start"], ev=m["ev"] + (f" ×{wt:g}" if wt != 1 else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
         w["rating"] += dw
         l["rating"] -= dl
         w["games"] += 1
@@ -164,7 +165,7 @@ def fetch_matches(cfg: dict) -> tuple[list, list]:
                 rd = fetch_rounds(href, ROUNDS) if href else None
                 if rd and (sum(x[0] > x[1] for x in rd), sum(x[1] > x[0] for x in rd)) != (m.sa, m.sb):
                     rd = None  # map count disagrees with the series score: do not trust the rounds
-                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, rounds=rd))
+                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, rounds=rd, wt=ev.get("weight", 1.0)))
                 n += 1
         notes.append(f"{ev['label']}: 終了 {n} 試合")
     return out, notes
@@ -245,6 +246,9 @@ document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 """
 
 
+GUIDE = " / ".join(f"{k} ×{v:g}" for k, v in CFG.get("weight_guide", {}).items())
+
+
 def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list, unknown: list) -> str:
     order = sorted(teams.values(), key=lambda t: (-t["rating"], t["team"]))
     rank, last = {}, None
@@ -263,7 +267,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
             f'<td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
-            f'<td class="opt">{t["init"]:,.0f}</td><td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
+            f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
     recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
     rl = "".join(
         f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l">{H.escape(x["ev"])}</td>'
@@ -275,12 +279,13 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
-<p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合 ・ 初期値 {PRM['init']:,}(選手のRatingから算出)</p>
+<p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
 <div class="bar"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div>
-<table id="t"><thead><tr><th>順位</th><th class="l">チーム</th><th>レート</th><th>前回比</th><th class="opt">初期値</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<table id="t"><thead><tr><th>順位</th><th class="l">チーム</th><th>レート</th><th>前回比</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 <h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
-<li>初期値は現ロスターの選手のVLR Rating(ラウンド重み付き、地域平均に補正)から算出。QPの統計を使うため、試合結果と一部重なる。</li>
+<li>大会の重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
+<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
 <li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
 <li>前回比は、前日までの最後の更新との差。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
