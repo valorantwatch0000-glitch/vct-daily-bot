@@ -420,6 +420,18 @@
   "games": 2
  },
  {
+  "team": "ELEVATE",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10098.7,
+  "rating": 10428.8,
+  "w": 3,
+  "l": 1,
+  "mw": 7,
+  "ml": 3,
+  "games": 4
+ },
+ {
   "team": "Cloud9",
   "event": "NA QP",
   "source": "players",
@@ -624,18 +636,6 @@
   "games": 2
  },
  {
-  "team": "ELEVATE",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10098.7,
-  "rating": 10266.6,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 3,
-  "games": 3
- },
- {
   "team": "Bonkers",
   "event": "Oceania QP",
   "source": "players",
@@ -670,18 +670,6 @@
   "mw": 2,
   "ml": 0,
   "games": 1
- },
- {
-  "team": "Fluxo W7M",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10048.4,
-  "rating": 10250.7,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
  },
  {
   "team": "YFP",
@@ -862,6 +850,18 @@
   "mw": 6,
   "ml": 5,
   "games": 4
+ },
+ {
+  "team": "Fluxo W7M",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10048.4,
+  "rating": 10088.5,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "No Org No Problem",
