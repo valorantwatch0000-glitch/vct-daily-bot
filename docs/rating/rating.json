@@ -408,6 +408,18 @@
   "games": 0
  },
  {
+  "team": "2Game Esports",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10075.0,
+  "rating": 10497.7,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 1,
+  "games": 3
+ },
+ {
   "team": "Eintracht Frankfurt",
   "event": "EU QP",
   "source": "players",
@@ -489,6 +501,18 @@
   "l": 1,
   "mw": 5,
   "ml": 2,
+  "games": 3
+ },
+ {
+  "team": "Team Solid",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10098.3,
+  "rating": 10380.7,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 3,
   "games": 3
  },
  {
@@ -576,18 +600,6 @@
   "games": 3
  },
  {
-  "team": "2Game Esports",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10075.0,
-  "rating": 10317.8,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
- },
- {
   "team": "EL LEGADO",
   "event": "LATAM South QP",
   "source": "players",
@@ -633,18 +645,6 @@
   "l": 0,
   "mw": 4,
   "ml": 1,
-  "games": 2
- },
- {
-  "team": "Team Solid",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10098.3,
-  "rating": 10269.5,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 2,
   "games": 2
  },
  {
@@ -704,30 +704,6 @@
   "w": 2,
   "l": 1,
   "mw": 5,
-  "ml": 2,
-  "games": 3
- },
- {
-  "team": "BRASIL2002",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10035.7,
-  "rating": 10208.8,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 3,
-  "games": 3
- },
- {
-  "team": "Mafiosos",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10042.3,
-  "rating": 10176.7,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
   "ml": 2,
   "games": 3
  },
@@ -826,6 +802,18 @@
   "mw": 4,
   "ml": 3,
   "games": 3
+ },
+ {
+  "team": "BRASIL2002",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10035.7,
+  "rating": 10097.6,
+  "w": 2,
+  "l": 2,
+  "mw": 6,
+  "ml": 5,
+  "games": 4
  },
  {
   "team": "Next",
@@ -946,6 +934,18 @@
   "mw": 2,
   "ml": 2,
   "games": 2
+ },
+ {
+  "team": "Mafiosos",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10042.3,
+  "rating": 9996.8,
+  "w": 2,
+  "l": 2,
+  "mw": 4,
+  "ml": 4,
+  "games": 4
  },
  {
   "team": "Trigon Titans",
