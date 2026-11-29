@@ -436,12 +436,24 @@
   "event": "LATAM North QP",
   "source": "players",
   "init": 10112.8,
-  "rating": 10430.6,
-  "w": 2,
+  "rating": 10447.4,
+  "w": 3,
   "l": 0,
-  "mw": 4,
-  "ml": 0,
-  "games": 2
+  "mw": 6,
+  "ml": 1,
+  "games": 3
+ },
+ {
+  "team": "FUEGO",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 10072.0,
+  "rating": 10435.0,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 1,
+  "games": 3
  },
  {
   "team": "ELEVATE",
@@ -552,18 +564,6 @@
   "games": 2
  },
  {
-  "team": "Chivas Esports",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 10060.3,
-  "rating": 10359.9,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 2,
-  "games": 3
- },
- {
   "team": "ENVY",
   "event": "NA QP",
   "source": "players",
@@ -648,30 +648,6 @@
   "games": 4
  },
  {
-  "team": "SÓ TEM VELHO",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10087.8,
-  "rating": 10274.5,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 2,
-  "games": 3
- },
- {
-  "team": "FUEGO",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 10072.0,
-  "rating": 10269.5,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
- },
- {
   "team": "Galatasaray Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -708,6 +684,42 @@
   "games": 3
  },
  {
+  "team": "Chivas Esports",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 10060.3,
+  "rating": 10194.3,
+  "w": 2,
+  "l": 2,
+  "mw": 5,
+  "ml": 4,
+  "games": 4
+ },
+ {
+  "team": "Fluxo W7M",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10048.4,
+  "rating": 10184.6,
+  "w": 3,
+  "l": 1,
+  "mw": 6,
+  "ml": 4,
+  "games": 4
+ },
+ {
+  "team": "SÓ TEM VELHO",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10087.8,
+  "rating": 10178.4,
+  "w": 2,
+  "l": 2,
+  "mw": 6,
+  "ml": 4,
+  "games": 4
+ },
+ {
   "team": "SIGN Esports",
   "event": "South Asia QP",
   "source": "players",
@@ -730,6 +742,18 @@
   "mw": 6,
   "ml": 5,
   "games": 4
+ },
+ {
+  "team": "Mafiosos",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10042.3,
+  "rating": 10151.7,
+  "w": 3,
+  "l": 2,
+  "mw": 6,
+  "ml": 4,
+  "games": 5
  },
  {
   "team": "MeatZn",
@@ -804,18 +828,6 @@
   "games": 4
  },
  {
-  "team": "BRASIL2002",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10035.7,
-  "rating": 10097.6,
-  "w": 2,
-  "l": 2,
-  "mw": 6,
-  "ml": 5,
-  "games": 4
- },
- {
   "team": "Next",
   "event": "Brazil QP",
   "source": "players",
@@ -826,18 +838,6 @@
   "mw": 6,
   "ml": 5,
   "games": 4
- },
- {
-  "team": "Fluxo W7M",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10048.4,
-  "rating": 10088.5,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 3,
-  "games": 3
  },
  {
   "team": "No Org No Problem",
@@ -888,18 +888,6 @@
   "games": 3
  },
  {
-  "team": "Contra",
-  "event": "LATAM North QP",
-  "source": "players",
-  "init": 9953.5,
-  "rating": 10030.2,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 3,
-  "games": 3
- },
- {
   "team": "GOC Esports",
   "event": "South Asia QP",
   "source": "players",
@@ -912,6 +900,18 @@
   "games": 3
  },
  {
+  "team": "Contra",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 9953.5,
+  "rating": 10013.4,
+  "w": 2,
+  "l": 2,
+  "mw": 5,
+  "ml": 5,
+  "games": 4
+ },
+ {
   "team": "PCIFIC Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -922,18 +922,6 @@
   "mw": 2,
   "ml": 2,
   "games": 2
- },
- {
-  "team": "Mafiosos",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10042.3,
-  "rating": 9996.8,
-  "w": 2,
-  "l": 2,
-  "mw": 4,
-  "ml": 4,
-  "games": 4
  },
  {
   "team": "Trigon Titans",
@@ -982,6 +970,18 @@
   "mw": 3,
   "ml": 4,
   "games": 3
+ },
+ {
+  "team": "BRASIL2002",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10035.7,
+  "rating": 9942.7,
+  "w": 2,
+  "l": 3,
+  "mw": 6,
+  "ml": 7,
+  "games": 5
  },
  {
   "team": "WIP Esports",
