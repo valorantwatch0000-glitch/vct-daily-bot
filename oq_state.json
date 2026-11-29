@@ -1,16 +1,9 @@
 {
  "_last": {
   "A": "2026-11-29T17:40:13.797252+09:00",
-  "B": "2026-11-29T06:42:02.733111+09:00"
+  "B": "2026-11-30T06:41:09.952698+09:00"
  },
  "_posted": [
-  "3186|vamos|retirees",
-  "3186|vandalizedesports|teamsacred",
-  "3186|vvs|thepracticum",
-  "3186|vvs|trixfluence",
-  "3186|westvirginiauniversity|baboons",
-  "3186|wewiffthose|dreamers",
-  "3186|whimsymaxxers|northhex",
   "3186|whywepeeking|alphapack",
   "3186|whywepeeking|garlicnaan",
   "3186|whywepeeking|howtofish",
@@ -508,6 +501,7 @@
   "3210|crestgamingacademy|ecsesports",
   "3210|crestgamingacademy|oze",
   "3210|crestgamingacademy|vibeforwin",
+  "3210|crestgamingacademy|どこのどいつ",
   "3210|cr創造性開発|osw",
   "3210|cr創造性開発|記念受験",
   "3210|delight|elafi",
@@ -540,6 +534,7 @@
   "3210|holu|八女学inpride",
   "3210|iceplanetfuture|rescuecenter",
   "3210|igzistacademy|nathan",
+  "3210|igzistacademy|qwqhegdgdew",
   "3210|igzistacademy|soleilgaming",
   "3210|igzistacademy|ちゃったーず",
   "3210|insomnia|carryorfeed",
@@ -548,10 +543,12 @@
   "3210|jggap|oze",
   "3210|jggap|teamteshirogi",
   "3210|kadokawafavacademy|kirihanaacademy",
+  "3210|kadokawafavacademy|reauth",
   "3210|kadokawafavacademy|whitefox",
   "3210|kirihanaacademy|delight",
   "3210|kirihanaacademy|nextinnovation",
   "3210|kirihanaacademy|へべれけバニーホップ",
+  "3210|lft|carryorfeed",
   "3210|lft|enjoy",
   "3210|lft|heroes",
   "3210|lft|reiam",
@@ -594,6 +591,7 @@
   "3210|sbg青春バスガイド|faclub",
   "3210|sbg青春バスガイド|helix",
   "3210|scarz|faclub",
+  "3210|scarz|teamz",
   "3210|scarz|ワニワニふれあいランド",
   "3210|scarz|熱血デイヨンッ",
   "3210|setouchisparks|axelianova",
@@ -607,6 +605,7 @@
   "3210|teamlft|qwqhegdgdew",
   "3210|teamseibi|ocshiroshima",
   "3210|teamteshirogi|functionkyoto",
+  "3210|teamz|faclub",
   "3210|teamz|pxlarized",
   "3210|teamz|sbg青春バスガイド",
   "3210|teamz|scarz",
@@ -634,6 +633,7 @@
   "3210|記念受験|acris",
   "3210|記念受験|iceplanetfuture",
   "3210|記念受験|nathan",
+  "3210|雨のち晴れamenochihare|astreva",
   "3210|雨のち晴れ|astreva",
   "3210|雨のち晴れ|八女学inpride",
   "3211|1stgeneration|frankburger",
@@ -827,5 +827,12 @@
   "GOC Esports",
   "Kryon Esports",
   "RANKERS"
+ ],
+ "3211": [
+  "For You",
+  "ToBe Gaming",
+  "Not Outdone Anywhere",
+  "Dplus Esports",
+  "30 Attack"
  ]
 }
