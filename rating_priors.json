@@ -608,5 +608,15 @@
   "prior": 10112.8,
   "event": "LATAM North QP",
   "source": "players"
+ },
+ "Nongshim RedForce": {
+  "prior": 10000.0,
+  "event": "Korea QP",
+  "source": "provisional"
+ },
+ "For You": {
+  "prior": 10000.0,
+  "event": "Korea QP",
+  "source": "provisional"
  }
 }

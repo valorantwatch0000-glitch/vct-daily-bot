@@ -412,12 +412,24 @@
   "event": "Brazil QP",
   "source": "players",
   "init": 10075.0,
-  "rating": 10497.7,
-  "w": 3,
+  "rating": 10632.2,
+  "w": 4,
   "l": 0,
-  "mw": 6,
+  "mw": 8,
   "ml": 1,
-  "games": 3
+  "games": 4
+ },
+ {
+  "team": "ELEVATE",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10098.7,
+  "rating": 10543.9,
+  "w": 4,
+  "l": 1,
+  "mw": 9,
+  "ml": 3,
+  "games": 5
  },
  {
   "team": "Eintracht Frankfurt",
@@ -468,16 +480,16 @@
   "games": 3
  },
  {
-  "team": "ELEVATE",
-  "event": "Brazil QP",
+  "team": "University War",
+  "event": "LATAM South QP",
   "source": "players",
-  "init": 10098.7,
-  "rating": 10428.8,
+  "init": 10077.4,
+  "rating": 10406.5,
   "w": 3,
-  "l": 1,
-  "mw": 7,
-  "ml": 3,
-  "games": 4
+  "l": 0,
+  "mw": 6,
+  "ml": 2,
+  "games": 3
  },
  {
   "team": "Cloud9",
@@ -492,18 +504,6 @@
   "games": 2
  },
  {
-  "team": "ARG.MIX",
-  "event": "LATAM South QP",
-  "source": "players",
-  "init": 10122.6,
-  "rating": 10400.1,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 2,
-  "games": 3
- },
- {
   "team": "Barça eSports",
   "event": "EU QP",
   "source": "players",
@@ -514,18 +514,6 @@
   "mw": 7,
   "ml": 3,
   "games": 4
- },
- {
-  "team": "Team Solid",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10098.3,
-  "rating": 10380.7,
-  "w": 3,
-  "l": 0,
-  "mw": 6,
-  "ml": 3,
-  "games": 3
  },
  {
   "team": "Shopify Rebellion Black",
@@ -576,18 +564,6 @@
   "games": 2
  },
  {
-  "team": "University War",
-  "event": "LATAM South QP",
-  "source": "players",
-  "init": 10077.4,
-  "rating": 10335.1,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
- },
- {
   "team": "Eternal Fire",
   "event": "Türkiye QP",
   "source": "players",
@@ -610,6 +586,18 @@
   "mw": 10,
   "ml": 7,
   "games": 6
+ },
+ {
+  "team": "ARG.MIX",
+  "event": "LATAM South QP",
+  "source": "players",
+  "init": 10122.6,
+  "rating": 10328.7,
+  "w": 2,
+  "l": 2,
+  "mw": 6,
+  "ml": 4,
+  "games": 4
  },
  {
   "team": "Natus Vincere Junior",
@@ -670,6 +658,18 @@
   "mw": 4,
   "ml": 1,
   "games": 2
+ },
+ {
+  "team": "Team Solid",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10098.3,
+  "rating": 10246.2,
+  "w": 3,
+  "l": 1,
+  "mw": 6,
+  "ml": 5,
+  "games": 4
  },
  {
   "team": "YFP",
@@ -804,18 +804,6 @@
   "games": 3
  },
  {
-  "team": "Next",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 9983.4,
-  "rating": 10095.0,
-  "w": 3,
-  "l": 1,
-  "mw": 6,
-  "ml": 5,
-  "games": 4
- },
- {
   "team": "Beşiktaş Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -850,6 +838,18 @@
   "mw": 6,
   "ml": 5,
   "games": 4
+ },
+ {
+  "team": "Nongshim RedForce",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10073.2,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
  },
  {
   "team": "Enterprise Esports",
@@ -960,6 +960,18 @@
   "games": 1
  },
  {
+  "team": "Next",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 9983.4,
+  "rating": 9979.9,
+  "w": 3,
+  "l": 2,
+  "mw": 6,
+  "ml": 7,
+  "games": 5
+ },
+ {
   "team": "Gamax Esports",
   "event": "MENA QP",
   "source": "players",
@@ -1006,6 +1018,18 @@
   "mw": 6,
   "ml": 6,
   "games": 5
+ },
+ {
+  "team": "For You",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9926.8,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
  },
  {
   "team": "Joblife",
