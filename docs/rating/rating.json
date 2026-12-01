@@ -780,18 +780,6 @@
   "games": 3
  },
  {
-  "team": "Not Outdone Anywhere",
-  "event": "Korea QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10139.6,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 0,
-  "games": 1
- },
- {
   "team": "QoR",
   "event": "NA QP",
   "source": "players",
@@ -809,6 +797,18 @@
   "source": "provisional",
   "init": 10000.0,
   "rating": 10128.4,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
+  "team": "Not Outdone Anywhere",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9978.7,
+  "rating": 10120.3,
   "w": 1,
   "l": 0,
   "mw": 2,
@@ -1108,7 +1108,7 @@
   "event": "Korea QP",
   "source": "provisional",
   "init": 10000.0,
-  "rating": 9860.4,
+  "rating": 9858.4,
   "w": 0,
   "l": 1,
   "mw": 0,
