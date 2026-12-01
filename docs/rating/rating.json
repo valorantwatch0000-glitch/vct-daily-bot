@@ -804,18 +804,6 @@
   "games": 1
  },
  {
-  "team": "Not Outdone Anywhere",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9978.7,
-  "rating": 10120.3,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 0,
-  "games": 1
- },
- {
   "team": "counterfeit",
   "event": "NA QP",
   "source": "players",
@@ -934,6 +922,18 @@
   "mw": 5,
   "ml": 5,
   "games": 4
+ },
+ {
+  "team": "Not Outdone Anywhere",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9978.7,
+  "rating": 10013.0,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 2,
+  "games": 2
  },
  {
   "team": "Beşiktaş Esports",
@@ -1068,6 +1068,18 @@
   "games": 4
  },
  {
+  "team": "Nongshim RedForce",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9687.6,
+  "rating": 9903.4,
+  "w": 2,
+  "l": 0,
+  "mw": 4,
+  "ml": 2,
+  "games": 2
+ },
+ {
   "team": "Finishers",
   "event": "Oceania QP",
   "source": "players",
@@ -1161,18 +1173,6 @@
   "l": 1,
   "mw": 1,
   "ml": 2,
-  "games": 1
- },
- {
-  "team": "Nongshim RedForce",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9687.6,
-  "rating": 9796.1,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
   "games": 1
  },
  {
