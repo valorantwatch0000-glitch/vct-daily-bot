@@ -301,10 +301,10 @@ def player_page_stat(pid: str, cache: dict):
     res = None
     try:
         soup = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/player/{pid}/?timespan=90d"), "html.parser")
-        for tb in soup.select("table.wf-table"):
+        for tb in soup.select("table.st-table"):
             hd = [th.get_text(" ", strip=True).lower() for th in tb.select("thead th")]
-            if "rnd" in hd and "rating" in hd:
-                ir, ig = hd.index("rnd"), hd.index("rating")
+            if "rnd" in hd and "r" in hd:
+                ir, ig = hd.index("rnd"), hd.index("r")
                 tot = wsum = 0.0
                 for tr in tb.select("tbody tr"):
                     td = [c.get_text(" ", strip=True) for c in tr.select("td")]
