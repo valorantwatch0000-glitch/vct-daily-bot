@@ -615,6 +615,16 @@
   "source": "provisional"
  },
  "For You": {
+  "prior": 10075.1,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "ToBe Gaming": {
+  "prior": 10000.0,
+  "event": "Korea QP",
+  "source": "provisional"
+ },
+ "Not Outdone Anywhere": {
   "prior": 10000.0,
   "event": "Korea QP",
   "source": "provisional"

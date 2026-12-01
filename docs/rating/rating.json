@@ -780,6 +780,18 @@
   "games": 3
  },
  {
+  "team": "Not Outdone Anywhere",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10139.6,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
   "team": "QoR",
   "event": "NA QP",
   "source": "players",
@@ -804,16 +816,16 @@
   "games": 3
  },
  {
-  "team": "Beşiktaş Esports",
+  "team": "PCIFIC Esports",
   "event": "Türkiye QP",
   "source": "players",
-  "init": 9962.2,
-  "rating": 10090.9,
-  "w": 1,
+  "init": 10001.2,
+  "rating": 10103.3,
+  "w": 2,
   "l": 1,
-  "mw": 3,
-  "ml": 2,
-  "games": 2
+  "mw": 4,
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "No Org No Problem",
@@ -821,6 +833,18 @@
   "source": "players",
   "init": 10010.6,
   "rating": 10082.3,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
+ },
+ {
+  "team": "Nongshim RedForce",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10080.1,
   "w": 1,
   "l": 0,
   "mw": 2,
@@ -838,18 +862,6 @@
   "mw": 6,
   "ml": 5,
   "games": 4
- },
- {
-  "team": "Nongshim RedForce",
-  "event": "Korea QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10073.2,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1
  },
  {
   "team": "Enterprise Esports",
@@ -924,28 +936,28 @@
   "games": 4
  },
  {
-  "team": "PCIFIC Esports",
-  "event": "Türkiye QP",
+  "team": "For You",
+  "event": "Korea QP",
   "source": "players",
-  "init": 10001.2,
-  "rating": 10005.0,
-  "w": 1,
+  "init": 10075.1,
+  "rating": 9995.0,
+  "w": 0,
   "l": 1,
-  "mw": 2,
+  "mw": 1,
   "ml": 2,
-  "games": 2
+  "games": 1
  },
  {
-  "team": "Trigon Titans",
+  "team": "Beşiktaş Esports",
   "event": "Türkiye QP",
   "source": "players",
-  "init": 9952.4,
-  "rating": 9986.0,
+  "init": 9962.2,
+  "rating": 9992.6,
   "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 2,
-  "games": 2
+  "l": 2,
+  "mw": 4,
+  "ml": 4,
+  "games": 3
  },
  {
   "team": "Mix My Miks",
@@ -970,6 +982,18 @@
   "mw": 6,
   "ml": 7,
   "games": 5
+ },
+ {
+  "team": "Fire Flux Esports",
+  "event": "Türkiye QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9975.5,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 4,
+  "games": 3
  },
  {
   "team": "Gamax Esports",
@@ -1020,18 +1044,6 @@
   "games": 5
  },
  {
-  "team": "For You",
-  "event": "Korea QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9926.8,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
- },
- {
   "team": "Joblife",
   "event": "EU QP",
   "source": "players",
@@ -1068,6 +1080,18 @@
   "games": 3
  },
  {
+  "team": "Trigon Titans",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 9952.4,
+  "rating": 9892.8,
+  "w": 1,
+  "l": 2,
+  "mw": 3,
+  "ml": 4,
+  "games": 3
+ },
+ {
   "team": "Stallions Esports",
   "event": "MENA QP",
   "source": "players",
@@ -1080,18 +1104,6 @@
   "games": 1
  },
  {
-  "team": "Fire Flux Esports",
-  "event": "Türkiye QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9882.3,
-  "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 3,
-  "games": 2
- },
- {
   "team": "Winthrop University",
   "event": "NA QP",
   "source": "players",
@@ -1102,6 +1114,18 @@
   "mw": 2,
   "ml": 4,
   "games": 3
+ },
+ {
+  "team": "ToBe Gaming",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9860.4,
+  "w": 0,
+  "l": 1,
+  "mw": 0,
+  "ml": 2,
+  "games": 1
  },
  {
   "team": "STREAMER ARENA",
