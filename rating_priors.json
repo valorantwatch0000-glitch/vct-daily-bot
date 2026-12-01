@@ -628,5 +628,25 @@
   "prior": 10000.0,
   "event": "Korea QP",
   "source": "provisional"
+ },
+ "30 Attack": {
+  "prior": 10066.5,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "Dplus Esports": {
+  "prior": 9916.5,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "VARREL": {
+  "prior": 10000.0,
+  "event": "Korea QP",
+  "source": "provisional"
+ },
+ "KIWOOM DRX": {
+  "prior": 10000.0,
+  "event": "Korea QP",
+  "source": "provisional"
  }
 }

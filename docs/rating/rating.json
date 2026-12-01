@@ -804,6 +804,18 @@
   "games": 3
  },
  {
+  "team": "KIWOOM DRX",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10128.4,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 0,
+  "games": 1
+ },
+ {
   "team": "counterfeit",
   "event": "NA QP",
   "source": "players",
@@ -845,6 +857,18 @@
   "source": "provisional",
   "init": 10000.0,
   "rating": 10080.1,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
+ },
+ {
+  "team": "VARREL",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 10075.0,
   "w": 1,
   "l": 0,
   "mw": 2,
@@ -1032,6 +1056,18 @@
   "games": 5
  },
  {
+  "team": "30 Attack",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 10066.5,
+  "rating": 9938.1,
+  "w": 0,
+  "l": 1,
+  "mw": 0,
+  "ml": 2,
+  "games": 1
+ },
+ {
   "team": "Mandatory",
   "event": "EU QP",
   "source": "players",
@@ -1138,6 +1174,18 @@
   "mw": 3,
   "ml": 5,
   "games": 3
+ },
+ {
+  "team": "Dplus Esports",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9916.5,
+  "rating": 9841.5,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
  },
  {
   "team": "FlyQuest",
