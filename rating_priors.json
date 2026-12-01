@@ -305,9 +305,9 @@
   "source": "players"
  },
  "Fire Flux Esports": {
-  "prior": 10000.0,
+  "prior": 9690.0,
   "event": "Türkiye QP",
-  "source": "provisional"
+  "source": "players"
  },
  "Trigon Titans": {
   "prior": 9952.4,
@@ -610,9 +610,9 @@
   "source": "players"
  },
  "Nongshim RedForce": {
-  "prior": 10000.0,
+  "prior": 9687.6,
   "event": "Korea QP",
-  "source": "provisional"
+  "source": "players"
  },
  "For You": {
   "prior": 10075.1,
@@ -640,9 +640,9 @@
   "source": "players"
  },
  "VARREL": {
-  "prior": 10000.0,
+  "prior": 9658.7,
   "event": "Korea QP",
-  "source": "provisional"
+  "source": "players"
  },
  "KIWOOM DRX": {
   "prior": 10000.0,

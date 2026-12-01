@@ -564,18 +564,6 @@
   "games": 2
  },
  {
-  "team": "Eternal Fire",
-  "event": "Türkiye QP",
-  "source": "players",
-  "init": 10023.3,
-  "rating": 10331.9,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 0,
-  "games": 2
- },
- {
   "team": "Kryon Esports",
   "event": "South Asia QP",
   "source": "players",
@@ -586,6 +574,18 @@
   "mw": 10,
   "ml": 7,
   "games": 6
+ },
+ {
+  "team": "Eternal Fire",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 10023.3,
+  "rating": 10329.3,
+  "w": 2,
+  "l": 0,
+  "mw": 4,
+  "ml": 0,
+  "games": 2
  },
  {
   "team": "ARG.MIX",
@@ -852,30 +852,6 @@
   "games": 1
  },
  {
-  "team": "Nongshim RedForce",
-  "event": "Korea QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10080.1,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1
- },
- {
-  "team": "VARREL",
-  "event": "Korea QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10075.0,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1
- },
- {
   "team": "UCAM Esports Club",
   "event": "EU QP",
   "source": "players",
@@ -960,18 +936,6 @@
   "games": 4
  },
  {
-  "team": "For You",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 10075.1,
-  "rating": 9995.0,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
- },
- {
   "team": "Beşiktaş Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -1008,23 +972,23 @@
   "games": 5
  },
  {
-  "team": "Fire Flux Esports",
-  "event": "Türkiye QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 9975.5,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 4,
-  "games": 3
- },
- {
   "team": "Gamax Esports",
   "event": "MENA QP",
   "source": "players",
   "init": 10041.0,
   "rating": 9973.5,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "For You",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 10075.1,
+  "rating": 9966.6,
   "w": 0,
   "l": 1,
   "mw": 1,
@@ -1116,18 +1080,6 @@
   "games": 3
  },
  {
-  "team": "Trigon Titans",
-  "event": "Türkiye QP",
-  "source": "players",
-  "init": 9952.4,
-  "rating": 9892.8,
-  "w": 1,
-  "l": 2,
-  "mw": 3,
-  "ml": 4,
-  "games": 3
- },
- {
   "team": "Stallions Esports",
   "event": "MENA QP",
   "source": "players",
@@ -1176,16 +1128,16 @@
   "games": 3
  },
  {
-  "team": "Dplus Esports",
-  "event": "Korea QP",
+  "team": "Trigon Titans",
+  "event": "Türkiye QP",
   "source": "players",
-  "init": 9916.5,
-  "rating": 9841.5,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
+  "init": 9952.4,
+  "rating": 9846.1,
+  "w": 1,
+  "l": 2,
+  "mw": 3,
+  "ml": 4,
+  "games": 3
  },
  {
   "team": "FlyQuest",
@@ -1198,6 +1150,30 @@
   "mw": 3,
   "ml": 5,
   "games": 3
+ },
+ {
+  "team": "Dplus Esports",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9916.5,
+  "rating": 9810.3,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
+  "team": "Nongshim RedForce",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9687.6,
+  "rating": 9796.1,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
  },
  {
   "team": "WIP Esports",
@@ -1272,16 +1248,16 @@
   "games": 3
  },
  {
-  "team": "Misa Esports",
-  "event": "Türkiye QP",
+  "team": "VARREL",
+  "event": "Korea QP",
   "source": "players",
-  "init": 9986.9,
-  "rating": 9762.4,
-  "w": 0,
-  "l": 2,
-  "mw": 1,
-  "ml": 4,
-  "games": 2
+  "init": 9658.7,
+  "rating": 9764.9,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
  },
  {
   "team": "TRAMITE",
@@ -1332,6 +1308,18 @@
   "games": 2
  },
  {
+  "team": "Fire Flux Esports",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 9690.0,
+  "rating": 9740.6,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 4,
+  "games": 3
+ },
+ {
   "team": "Aurora Gaming",
   "event": "EU QP",
   "source": "players",
@@ -1342,6 +1330,18 @@
   "mw": 3,
   "ml": 6,
   "games": 3
+ },
+ {
+  "team": "Misa Esports",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 9986.9,
+  "rating": 9736.7,
+  "w": 0,
+  "l": 2,
+  "mw": 1,
+  "ml": 4,
+  "games": 2
  },
  {
   "team": "Trigger Point Esports",
