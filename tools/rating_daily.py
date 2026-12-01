@@ -28,6 +28,7 @@ P = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
 CFG = json.load(open(P("rating_config.json"), encoding="utf8"))
 PRM = CFG["params"]
 ROUNDS: dict = {}
+PCACHE: dict = {}
 
 
 def load(name, default):
@@ -292,6 +293,35 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <li>前回比は、前日までの最後の更新との差。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
 
+def player_page_stat(pid: str, cache: dict):
+    """選手個人ページ(直近90日)の Rating 2.0 とラウンド数 (R, rounds)。イベント統計に載らない招待チーム用。"""
+    if pid in cache:
+        return cache[pid]
+    from bs4 import BeautifulSoup
+    res = None
+    try:
+        soup = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/player/{pid}/?timespan=90d"), "html.parser")
+        for tb in soup.select("table.wf-table"):
+            hd = [th.get_text(" ", strip=True).lower() for th in tb.select("thead th")]
+            if "rnd" in hd and "rating" in hd:
+                ir, ig = hd.index("rnd"), hd.index("rating")
+                tot = wsum = 0.0
+                for tr in tb.select("tbody tr"):
+                    td = [c.get_text(" ", strip=True) for c in tr.select("td")]
+                    try:
+                        n, r = int(td[ir]), float(td[ig])
+                    except (ValueError, IndexError):
+                        continue
+                    tot, wsum = tot + n, wsum + n * r
+                if tot > 0:
+                    res = (wsum / tot, int(tot))
+                break
+    except Exception as e:  # noqa: BLE001
+        print("WARN player", pid, e)
+    cache[pid] = res
+    return res
+
+
 def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     """選手統計(VLR event stats の Rating 2.0)から、暫定/未登録チームの初期値を作る。
     チーム値 = 全体平均との差 x scale。選手Rを rounds で重み付けし、shrink ラウンド分だけ平均へ寄せる。"""
@@ -325,6 +355,12 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                 team = " ".join(name.get_text().split())
                 ids = [x["href"].split("/")[2] for x in card.select("a.event-team-players-item")]
                 got = [stat[i] for i in ids if i in stat]
+                if not got and ids and nkey(team) in only:
+                    # 招待枠などでイベント統計にまだ載っていないチーム: 選手個人ページの直近90日で代用(ラウンドは上限300)
+                    pc = [player_page_stat(i, PCACHE) for i in ids]
+                    got = [(r, min(n, 300)) for r, n in (x for x in pc if x)]
+                    if got:
+                        notes.append(f"{ev['label']}: {team} は選手個人ページ(90日)で代用")
                 rn = sum(n for _, n in got)
                 if not got:
                     continue
