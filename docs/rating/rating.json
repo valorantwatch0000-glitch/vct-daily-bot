@@ -468,6 +468,18 @@
   "games": 4
  },
  {
+  "team": "Eternal Fire",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 10023.3,
+  "rating": 10469.5,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 0,
+  "games": 3
+ },
+ {
   "team": "Leones",
   "event": "LATAM North QP",
   "source": "players",
@@ -485,6 +497,18 @@
   "source": "players",
   "init": 10072.0,
   "rating": 10435.0,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 1,
+  "games": 3
+ },
+ {
+  "team": "Galatasaray Esports",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 10035.4,
+  "rating": 10426.3,
   "w": 3,
   "l": 0,
   "mw": 6,
@@ -576,18 +600,6 @@
   "games": 6
  },
  {
-  "team": "Eternal Fire",
-  "event": "Türkiye QP",
-  "source": "players",
-  "init": 10023.3,
-  "rating": 10329.3,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 0,
-  "games": 2
- },
- {
   "team": "ARG.MIX",
   "event": "LATAM South QP",
   "source": "players",
@@ -634,18 +646,6 @@
   "mw": 8,
   "ml": 5,
   "games": 5
- },
- {
-  "team": "Galatasaray Esports",
-  "event": "Türkiye QP",
-  "source": "players",
-  "init": 10035.4,
-  "rating": 10260.3,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
  },
  {
   "team": "counterfeit",
@@ -792,18 +792,6 @@
   "games": 4
  },
  {
-  "team": "PCIFIC Esports",
-  "event": "Türkiye QP",
-  "source": "players",
-  "init": 10001.2,
-  "rating": 10103.3,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 3,
-  "games": 3
- },
- {
   "team": "Wildcard",
   "event": "NA QP",
   "source": "players",
@@ -852,6 +840,18 @@
   "games": 5
  },
  {
+  "team": "30 Attack",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 10066.5,
+  "rating": 10058.4,
+  "w": 1,
+  "l": 1,
+  "mw": 2,
+  "ml": 2,
+  "games": 2
+ },
+ {
   "team": "F9 EICAR",
   "event": "EU QP",
   "source": "players",
@@ -886,6 +886,18 @@
   "mw": 4,
   "ml": 4,
   "games": 3
+ },
+ {
+  "team": "Murash Gaming",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9946.9,
+  "rating": 10026.1,
+  "w": 1,
+  "l": 0,
+  "mw": 2,
+  "ml": 1,
+  "games": 1
  },
  {
   "team": "GOC Esports",
@@ -996,6 +1008,18 @@
   "games": 1
  },
  {
+  "team": "PCIFIC Esports",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 10001.2,
+  "rating": 9963.1,
+  "w": 2,
+  "l": 2,
+  "mw": 4,
+  "ml": 5,
+  "games": 4
+ },
+ {
   "team": "KIWOOM DRX",
   "event": "Korea QP",
   "source": "provisional",
@@ -1030,18 +1054,6 @@
   "mw": 6,
   "ml": 7,
   "games": 5
- },
- {
-  "team": "30 Attack",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 10066.5,
-  "rating": 9938.1,
-  "w": 0,
-  "l": 1,
-  "mw": 0,
-  "ml": 2,
-  "games": 1
  },
  {
   "team": "VARREL",
@@ -1116,6 +1128,18 @@
   "games": 3
  },
  {
+  "team": "DetonatioN FocusMe",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9964.2,
+  "rating": 9885.0,
+  "w": 0,
+  "l": 1,
+  "mw": 1,
+  "ml": 2,
+  "games": 1
+ },
+ {
   "team": "Stallions Esports",
   "event": "MENA QP",
   "source": "players",
@@ -1174,18 +1198,6 @@
   "mw": 3,
   "ml": 5,
   "games": 3
- },
- {
-  "team": "Dplus Esports",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9916.5,
-  "rating": 9810.3,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
  },
  {
   "team": "amenochihare",
@@ -1332,18 +1344,6 @@
   "games": 2
  },
  {
-  "team": "Fire Flux Esports",
-  "event": "Türkiye QP",
-  "source": "players",
-  "init": 9690.0,
-  "rating": 9740.6,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 4,
-  "games": 3
- },
- {
   "team": "Aurora Gaming",
   "event": "EU QP",
   "source": "players",
@@ -1452,6 +1452,18 @@
   "games": 2
  },
  {
+  "team": "Dplus Esports",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9916.5,
+  "rating": 9689.9,
+  "w": 0,
+  "l": 2,
+  "mw": 1,
+  "ml": 4,
+  "games": 2
+ },
+ {
   "team": "MALAJUNTA",
   "event": "LATAM South QP",
   "source": "players",
@@ -1534,6 +1546,18 @@
   "mw": 0,
   "ml": 4,
   "games": 2
+ },
+ {
+  "team": "Fire Flux Esports",
+  "event": "Türkiye QP",
+  "source": "players",
+  "init": 9690.0,
+  "rating": 9574.6,
+  "w": 2,
+  "l": 2,
+  "mw": 4,
+  "ml": 6,
+  "games": 4
  },
  {
   "team": "Old School Kr3w",
