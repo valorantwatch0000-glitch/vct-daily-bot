@@ -379,6 +379,87 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     return notes
 
 
+def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
+    """Kickoff 直接参加チーム: 発表済みロスターの選手の2026年VCT成績(Rating 2.0)から初期値を作る。
+    選手Rを全選手の平均へ shrink ラウンド分だけ寄せ、チーム値 = init + (チームR - 全体平均) x scale。
+    最後に、チーム値の平均が「QP全勝相当(base)」になるようそろえる(成績の取れないチームは base)。"""
+    import statistics
+    from bs4 import BeautifulSoup
+    ko, sp = cfg["kickoff"], cfg.get("stats_prior", {"scale": 2000, "shrink": 150})
+    notes = []
+    pool = {}  # player id -> [sum(R*n), n]
+    for eid in ko.get("events", []):
+        try:
+            st = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/event/stats/{eid}/"), "html.parser")
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"Kickoff: 2026統計 {eid} 取得失敗 ({type(e).__name__})")
+            continue
+        for tr in st.select("table.st-table tbody tr"):
+            a, r_td, n_td = tr.select_one("a[href^='/player/']"), tr.select_one('td[data-col="rating"]'), tr.select_one('td[data-col="rnd"]')
+            if not (a and r_td and n_td):
+                continue
+            try:
+                r, n = float(r_td.get_text(strip=True)), int(n_td.get_text(strip=True))
+            except ValueError:
+                continue
+            acc = pool.setdefault(a["href"].split("/")[2], [0.0, 0])
+            acc[0], acc[1] = acc[0] + r * n, acc[1] + n
+    stat = {i: (w / n, n) for i, (w, n) in pool.items() if n > 0}
+    if not stat:
+        return notes + ["Kickoff: 2026選手統計なし(全チーム QP全勝相当)"]
+    mean = sum(r * n for r, n in stat.values()) / sum(n for _, n in stat.values())
+    links = {}
+    for eid in list(ko.get("events", [])) + list(ko.get("link_events", [])):  # 2026イベントのチーム一覧からチームページを引く
+        try:
+            eh = BeautifulSoup(vb.fetch_html(vb.event_url(eid).replace("/matches", "")), "html.parser")
+            for a in eh.select("a.event-team-name"):
+                if a.get("href", "").startswith("/team/"):
+                    links.setdefault(nkey(" ".join(a.get_text().split())), a["href"])
+        except Exception:  # noqa: BLE001
+            continue
+    for reg in ["north-america", "europe", "brazil", "asia-pacific", "japan", "china", "mena", "oceania", "latin-america", "korea"]:
+        try:
+            rk = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/rankings/{reg}"), "html.parser")
+            for a in rk.select("a.rank-item-team"):
+                nm = re.split(r"\s+#\w+", " ".join(a.get_text(" ", strip=True).split()))[0]
+                links.setdefault(nkey(nm), a["href"])
+        except Exception:  # noqa: BLE001
+            continue
+    vals = {}
+    for team in ko["teams"]:
+        href = links.get(nkey(team))
+        if not href:
+            notes.append(f"Kickoff: {team} VLRチームページ不明(QP全勝相当)")
+            continue
+        try:
+            tp = BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + href), "html.parser")
+        except Exception:  # noqa: BLE001
+            continue
+        ids = []
+        for it in tp.select("div.team-roster-item"):
+            txt = it.get_text(" ", strip=True).lower()
+            if set(txt.split()) & {"sub", "coach", "manager", "analyst", "inactive"}:
+                continue
+            a = it.select_one("a[href^='/player/']")
+            if a:
+                ids.append(a["href"].split("/")[2])
+        got = [stat[i] for i in ids[:5] if i in stat]
+        if not got:
+            notes.append(f"Kickoff: {team} 2026統計なし(ロスター{len(ids)}人, QP全勝相当)")
+            continue
+        adj = [((r * n + mean * sp["shrink"]) / (n + sp["shrink"]), n) for r, n in got]
+        tr_ = sum(a * n for a, n in adj) / sum(n for _, n in adj)
+        vals[team] = (cfg["params"]["init"] + (tr_ - mean) * sp["scale"], len(got), sum(n for _, n in got))
+    if vals:
+        shift = base - statistics.mean(v[0] for v in vals.values())
+        have = {nkey(t): t for t in priors}
+        for team, (v, k, rn) in vals.items():
+            key = have.get(nkey(team), team)
+            priors[key] = {"prior": round(v + shift, 1), "event": "Kickoff直接(2026選手成績)", "source": "kickoff"}
+            notes.append(f"Kickoff: {team} 初期値 {round(v + shift, 1)} (選手{k}/5人, {rn}R)")
+    return notes
+
+
 def main() -> int:
     selftest = "--selftest" in sys.argv
     priors = load("tests/rating_priors_selftest.json" if selftest else "rating_priors.json", {})
@@ -395,6 +476,8 @@ def main() -> int:
             old = have.get(nkey(name))
             if old is None or priors[old].get("source") == "provisional":
                 priors[old or name] = {"prior": round(r, 1), "event": "Kickoff直接", "source": "kickoff"}
+        if ko.get("events"):
+            print("\n".join(kickoff_player_priors(CFG, priors, r)))
     if selftest:
         matches, notes = sample_matches(), ["selftest"]
         prior_notes = []
