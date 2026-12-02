@@ -409,6 +409,14 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
         return notes + ["Kickoff: 2026選手統計なし(全チーム QP全勝相当)"]
     mean = sum(r * n for r, n in stat.values()) / sum(n for _, n in stat.values())
     links = {}
+    for eid in list(ko.get("events", [])) + list(ko.get("link_events", [])):  # 2026イベントのチーム一覧からチームページを引く
+        try:
+            eh = BeautifulSoup(vb.fetch_html(vb.event_url(eid).replace("/matches", "")), "html.parser")
+            for a in eh.select("a.event-team-name"):
+                if a.get("href", "").startswith("/team/"):
+                    links.setdefault(nkey(" ".join(a.get_text().split())), a["href"])
+        except Exception:  # noqa: BLE001
+            continue
     for reg in ["north-america", "europe", "brazil", "asia-pacific", "japan", "china", "mena", "oceania", "latin-america", "korea"]:
         try:
             rk = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/rankings/{reg}"), "html.parser")
@@ -437,7 +445,7 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
                 ids.append(a["href"].split("/")[2])
         got = [stat[i] for i in ids[:5] if i in stat]
         if not got:
-            notes.append(f"Kickoff: {team} 2026統計なし(QP全勝相当)")
+            notes.append(f"Kickoff: {team} 2026統計なし(ロスター{len(ids)}人, QP全勝相当)")
             continue
         adj = [((r * n + mean * sp["shrink"]) / (n + sp["shrink"]), n) for r, n in got]
         tr_ = sum(a * n for a, n in adj) / sum(n for _, n in adj)
