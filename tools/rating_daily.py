@@ -444,8 +444,8 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
             if a:
                 ids.append(a["href"].split("/")[2])
         got = [stat[i] for i in ids[:5] if i in stat]
-        if not got:
-            notes.append(f"Kickoff: {team} 2026統計なし(ロスター{len(ids)}人, QP全勝相当)")
+        if len(ids) < 5 or len(got) < 5:  # 5人そろっていないチームは反映しない(QP全勝相当のまま)
+            notes.append(f"Kickoff: {team} 選手{len(got)}/{min(len(ids), 5) if ids else 0}人のため反映せず(QP全勝相当)")
             continue
         adj = [((r * n + mean * sp["shrink"]) / (n + sp["shrink"]), n) for r, n in got]
         tr_ = sum(a * n for a, n in adj) / sum(n for _, n in adj)
@@ -474,7 +474,7 @@ def main() -> int:
         have = {nkey(t): t for t in priors}
         for name in ko["teams"]:
             old = have.get(nkey(name))
-            if old is None or priors[old].get("source") == "provisional":
+            if old is None or priors[old].get("source") in ("provisional", "kickoff"):  # kickoff は毎回作り直す
                 priors[old or name] = {"prior": round(r, 1), "event": "Kickoff直接", "source": "kickoff"}
         if ko.get("events"):
             print("\n".join(kickoff_player_priors(CFG, priors, r)))
