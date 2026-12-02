@@ -8,39 +8,45 @@
   "boost2": 1.5,
   "games2": 10,
   "round_weight": 0.5,
-  "round_gain": 2.0
+  "round_gain": 2.0,
+  "elim_loss_factor": 0.5
  },
  "events": [
   {
    "id": "3179",
    "label": "NA QP",
    "region": "Americas",
-   "tier": "A"
+   "tier": "A",
+   "swiss_out": 2
   },
   {
    "id": "3183",
    "label": "Brazil QP",
    "region": "Americas",
-   "tier": "A"
+   "tier": "A",
+   "swiss_out": 2
   },
   {
    "id": "3184",
    "label": "LATAM North QP",
    "region": "Americas",
-   "tier": "A"
+   "tier": "A",
+   "swiss_out": 2
   },
   {
    "id": "3185",
    "label": "LATAM South QP",
    "region": "Americas",
-   "tier": "A"
+   "tier": "A",
+   "swiss_out": 2
   },
   {
    "id": "3233",
    "label": "EU QP",
    "region": "EMEA",
    "stats": true,
-   "tier": "A"
+   "tier": "A",
+   "swiss_out": 3
   },
   {
    "id": "3177",

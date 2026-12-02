@@ -94,7 +94,9 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
         km = lambda t: prm["k"] * (prm["boost1"] if t["games"] < prm["games1"] else prm["boost2"] if t["games"] < prm["games2"] else 1.0)  # noqa: E731
         wt = float(m.get("wt", 1.0))  # 大会の重み(サッカーのEloのK値の大会別係数に相当)
         dw, dl = wt * km(w) * (s - e), wt * km(l) * (s - e)
-        log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
+        if m.get("elim"):  # 敗退戦の負けは減点を少なくする(サッカーのFIFAランキングは敗退戦の負けを減点しない)
+            dl *= float(prm.get("elim_loss_factor", 1.0))
+        log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else "") + (" 敗退戦" if m.get("elim") else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
         w["rating"] += dw
         l["rating"] -= dl
         w["games"] += 1
@@ -139,6 +141,20 @@ def tier_weight(ev: dict) -> float:
     return float(t["weight"]) if t else float(ev.get("weight", 1.0))
 
 
+def is_elim(stage: str, ev: dict) -> bool:
+    """負けた側が敗退する試合か。下ブラケット・決勝・単独トーナメント、スイスで規定の敗数に達する試合。"""
+    st = stage or ""
+    if re.search(r"Lower|Grand Final", st, re.I):
+        return True
+    if re.search(r"Upper", st, re.I):
+        return False
+    sm = re.search(r"\((\d+)-(\d+)\)", st)
+    if sm and re.search(r"Swiss", st, re.I):
+        out = ev.get("swiss_out")
+        return bool(out) and int(sm.group(2)) + 1 >= int(out)
+    return bool(re.search(r"Quarterfinals|Semifinals|Finals?\b|Round of \d+", st, re.I)) and not sm
+
+
 def fetch_matches(cfg: dict) -> tuple[list, list]:
     out, notes = [], []
     for ev in cfg["events"]:
@@ -172,7 +188,7 @@ def fetch_matches(cfg: dict) -> tuple[list, list]:
                 rd = fetch_rounds(href, ROUNDS) if href else None
                 if rd and (sum(x[0] > x[1] for x in rd), sum(x[1] > x[0] for x in rd)) != (m.sa, m.sb):
                     rd = None  # map count disagrees with the series score: do not trust the rounds
-                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, rounds=rd, wt=tier_weight(ev), tier=ev.get("tier", "")))
+                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, rounds=rd, wt=tier_weight(ev), tier=ev.get("tier", ""), elim=is_elim(m.stage, ev)))
                 n += 1
         notes.append(f"{ev['label']}: 終了 {n} 試合")
     return out, notes
@@ -308,7 +324,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
-<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
+<li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
 <li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
 <li>順位の変動・ポイントの増減は、前日までの最後の更新との比較(FIFAランキングと同じ見方)。NEW は前回の表に無かったチーム。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
