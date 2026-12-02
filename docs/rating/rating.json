@@ -516,6 +516,18 @@
   "games": 3
  },
  {
+  "team": "ENVY",
+  "event": "NA QP",
+  "source": "players",
+  "init": 10130.2,
+  "rating": 10389.7,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 2,
+  "games": 3
+ },
+ {
   "team": "Barça eSports",
   "event": "EU QP",
   "source": "players",
@@ -526,18 +538,6 @@
   "mw": 7,
   "ml": 3,
   "games": 4
- },
- {
-  "team": "Shopify Rebellion Black",
-  "event": "NA QP",
-  "source": "players",
-  "init": 10140.6,
-  "rating": 10377.5,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
  },
  {
   "team": "9z Globant",
@@ -562,18 +562,6 @@
   "mw": 6,
   "ml": 3,
   "games": 3
- },
- {
-  "team": "ENVY",
-  "event": "NA QP",
-  "source": "players",
-  "init": 10130.2,
-  "rating": 10335.5,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
  },
  {
   "team": "Kryon Esports",
@@ -660,6 +648,18 @@
   "games": 2
  },
  {
+  "team": "counterfeit",
+  "event": "NA QP",
+  "source": "players",
+  "init": 9979.2,
+  "rating": 10259.1,
+  "w": 3,
+  "l": 1,
+  "mw": 6,
+  "ml": 2,
+  "games": 4
+ },
+ {
   "team": "Team Solid",
   "event": "Brazil QP",
   "source": "players",
@@ -670,6 +670,18 @@
   "mw": 6,
   "ml": 5,
   "games": 4
+ },
+ {
+  "team": "Shopify Rebellion Black",
+  "event": "NA QP",
+  "source": "players",
+  "init": 10140.6,
+  "rating": 10231.0,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "MeatZn",
@@ -756,18 +768,6 @@
   "games": 5
  },
  {
-  "team": "Wildcard",
-  "event": "NA QP",
-  "source": "players",
-  "init": 10028.7,
-  "rating": 10140.8,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 3,
-  "games": 3
- },
- {
   "team": "Oafs",
   "event": "NA QP",
   "source": "players",
@@ -792,18 +792,6 @@
   "games": 1
  },
  {
-  "team": "counterfeit",
-  "event": "NA QP",
-  "source": "players",
-  "init": 9979.2,
-  "rating": 10112.6,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 2,
-  "games": 3
- },
- {
   "team": "PCIFIC Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -814,6 +802,18 @@
   "mw": 4,
   "ml": 3,
   "games": 3
+ },
+ {
+  "team": "Wildcard",
+  "event": "NA QP",
+  "source": "players",
+  "init": 10028.7,
+  "rating": 10086.6,
+  "w": 2,
+  "l": 2,
+  "mw": 6,
+  "ml": 5,
+  "games": 4
  },
  {
   "team": "No Org No Problem",
