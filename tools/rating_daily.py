@@ -234,11 +234,11 @@ td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:c
 .lg,.ph{width:44px;height:44px;border-radius:10px;background:#26303b;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .lg img{max-width:36px;max-height:36px;object-fit:contain}
 .ph{font-weight:900;color:#7c8696}.ph span{font-size:14px!important}
-.rt{font-size:20px;font-weight:900}.up{color:#4cc98a}.dn{color:#ff6b78}.fl{color:#a3adb8}
+.rt{font-size:20px;font-weight:900}.mv{font-weight:800;font-size:13px}.up{color:#4cc98a}.dn{color:#ff6b78}.fl{color:#a3adb8}
 .prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
 .note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
 h2{font-size:17px;margin:28px 0 8px}
-tr.hid{display:none}
+tr.hid{display:none}#t tbody tr:nth-child(1) td.rk{color:#ffd700}#t tbody tr:nth-child(2) td.rk{color:#c9d1d9}#t tbody tr:nth-child(3) td.rk{color:#cd7f32}
 @media (max-width:640px){td.opt,th.opt{display:none}.rt{font-size:17px}.lg,.ph{width:36px;height:36px}.lg img{max-width:30px;max-height:30px}}
 """
 JS = """
@@ -260,14 +260,28 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         rank[t["team"]] = rank[last] if last is not None and r == round(teams[last]["rating"], 1) else i
         last = t["team"]
     events = list(dict.fromkeys(t["event"] for t in order))
+    prank, lastp = {}, None  # 前回の順位(FIFAランキングのように順位の上下を出す)
+    for i, (tn, pv) in enumerate(sorted(prev.items(), key=lambda kv: (-kv[1], kv[0])), 1):
+        prank[tn] = prank[lastp] if lastp is not None and round(pv, 1) == round(prev[lastp], 1) else i
+        lastp = tn
     rows = []
     for t in order:
+        pr = prank.get(t["team"])
+        mv = rank[t["team"]]
+        if not prev:
+            mc, ms = "fl", "–"
+        elif pr is None:
+            mc, ms = "up", "NEW"
+        elif pr == mv:
+            mc, ms = "fl", "–"
+        else:
+            mc, ms = ("up", f"▲{pr - mv}") if pr > mv else ("dn", f"▼{mv - pr}")
         d = t["rating"] - prev[t["team"]] if t["team"] in prev else None
         dc = "fl" if d is None or abs(d) < 0.5 else "up" if d > 0 else "dn"
         ds = "–" if d is None else ("±0" if abs(d) < 0.5 else f"{'▲' if d > 0 else '▼'}{abs(d):,.0f}")
         prov = '<span class="prov">暫定</span>' if t["source"] == "provisional" else ""
         rows.append(
-            f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td>'
+            f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
             f'<td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
@@ -284,13 +298,13 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
 <div class="bar"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div>
-<table id="t"><thead><tr><th>順位</th><th class="l">チーム</th><th>レート</th><th>前回比</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 <h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
 <li>大会の重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
 <li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
-<li>前回比は、前日までの最後の更新との差。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
+<li>順位の変動・ポイントの増減は、前日までの最後の更新との比較(FIFAランキングと同じ見方)。NEW は前回の表に無かったチーム。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
 
 def player_page_stat(pid: str, cache: dict, span: str = "90d"):
