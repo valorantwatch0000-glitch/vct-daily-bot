@@ -780,18 +780,6 @@
   "games": 4
  },
  {
-  "team": "KIWOOM DRX",
-  "event": "Korea QP",
-  "source": "provisional",
-  "init": 10000.0,
-  "rating": 10128.4,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 0,
-  "games": 1
- },
- {
   "team": "PCIFIC Esports",
   "event": "Türkiye QP",
   "source": "players",
@@ -996,6 +984,18 @@
   "games": 1
  },
  {
+  "team": "KIWOOM DRX",
+  "event": "Korea QP",
+  "source": "provisional",
+  "init": 10000.0,
+  "rating": 9955.6,
+  "w": 1,
+  "l": 1,
+  "mw": 2,
+  "ml": 2,
+  "games": 2
+ },
+ {
   "team": "Arashi",
   "event": "Brazil QP",
   "source": "players",
@@ -1030,6 +1030,18 @@
   "mw": 0,
   "ml": 2,
   "games": 1
+ },
+ {
+  "team": "VARREL",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9658.7,
+  "rating": 9937.7,
+  "w": 2,
+  "l": 0,
+  "mw": 4,
+  "ml": 1,
+  "games": 2
  },
  {
   "team": "Mandatory",
@@ -1246,18 +1258,6 @@
   "mw": 3,
   "ml": 5,
   "games": 3
- },
- {
-  "team": "VARREL",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9658.7,
-  "rating": 9764.9,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1
  },
  {
   "team": "TRAMITE",
