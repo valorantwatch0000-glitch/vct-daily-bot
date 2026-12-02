@@ -15,32 +15,32 @@
    "id": "3179",
    "label": "NA QP",
    "region": "Americas",
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3183",
    "label": "Brazil QP",
    "region": "Americas",
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3184",
    "label": "LATAM North QP",
    "region": "Americas",
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3185",
    "label": "LATAM South QP",
    "region": "Americas",
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3233",
    "label": "EU QP",
    "region": "EMEA",
    "stats": true,
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3177",
@@ -48,7 +48,7 @@
    "region": "EMEA",
    "stage": "Playoff",
    "stats": true,
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3167",
@@ -56,7 +56,7 @@
    "region": "EMEA",
    "stage": "Playoff",
    "stats": true,
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3206",
@@ -64,7 +64,7 @@
    "region": "Pacific",
    "stage": "Swiss|Playoff",
    "stats": true,
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3205",
@@ -72,7 +72,7 @@
    "region": "Pacific",
    "stage": "Playoff",
    "stats": true,
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3210",
@@ -80,7 +80,7 @@
    "region": "Pacific",
    "stage": "Playoff",
    "stats": true,
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3211",
@@ -88,13 +88,13 @@
    "region": "Pacific",
    "stage": "Playoff",
    "stats": true,
-   "weight": 1.0
+   "tier": "A"
   },
   {
    "id": "3207",
    "label": "SEA QP",
    "region": "Pacific",
-   "weight": 1.0
+   "tier": "A"
   }
  ],
  "title": "VCT レート(Closed Qualifier 以降)",
@@ -174,10 +174,26 @@
   "scale": 2000,
   "shrink": 150
  },
- "weight_guide": {
-  "Closed Qualifier": 1.0,
-  "Kickoff・Stage": 1.25,
-  "Masters": 1.5,
-  "Champions": 2.0
+ "tiers": {
+  "S+": {
+   "weight": 2.0,
+   "name": "Masters・Champions"
+  },
+  "S": {
+   "weight": 1.5,
+   "name": "Cups"
+  },
+  "A": {
+   "weight": 1.0,
+   "name": "QP"
+  },
+  "B": {
+   "weight": 0.75,
+   "name": "CQ"
+  },
+  "C": {
+   "weight": 0.5,
+   "name": "OQ"
+  }
  }
 }
