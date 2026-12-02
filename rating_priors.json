@@ -315,7 +315,7 @@
   "source": "players"
  },
  "100 Thieves": {
-  "prior": 10964.4,
+  "prior": 10964.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -350,7 +350,7 @@
   "source": "kickoff"
  },
  "LEVIATÁN": {
-  "prior": 11046.5,
+  "prior": 11046.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -405,17 +405,17 @@
   "source": "kickoff"
  },
  "Fnatic": {
-  "prior": 10970.5,
+  "prior": 10970.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gentle Mates": {
-  "prior": 10917.5,
+  "prior": 10917.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Karmine Corp": {
-  "prior": 10890.5,
+  "prior": 10890.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -430,22 +430,22 @@
   "source": "kickoff"
  },
  "Team Vitality": {
-  "prior": 10889.9,
+  "prior": 10889.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "BBL Esports": {
-  "prior": 10889.9,
-  "event": "Kickoff直接",
+  "prior": 10821.3,
+  "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "FUT Esports": {
-  "prior": 10942.1,
+  "prior": 10941.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Paper Rex": {
-  "prior": 11014.8,
+  "prior": 11014.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -465,7 +465,7 @@
   "source": "kickoff"
  },
  "Gen.G": {
-  "prior": 10966.2,
+  "prior": 10965.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
