@@ -443,7 +443,14 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
             a = it.select_one("a[href^='/player/']")
             if a:
                 ids.append(a["href"].split("/")[2])
-        got = [stat[i] for i in ids[:5] if i in stat]
+        got = []
+        for i in ids[:5]:
+            if i in stat:
+                got.append(stat[i])
+            else:  # 2026年のVCT大会に出ていない選手: 個人ページの直近90日で代用(ラウンドは上限300)
+                x = player_page_stat(i, PCACHE)
+                if x:
+                    got.append((x[0], min(x[1], 300)))
         if not got:
             notes.append(f"Kickoff: {team} 2026統計なし(ロスター{len(ids)}人, QP全勝相当)")
             continue
