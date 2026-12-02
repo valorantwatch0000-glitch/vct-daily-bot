@@ -444,16 +444,20 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
             if a:
                 ids.append(a["href"].split("/")[2])
         got = [stat[i] for i in ids[:5] if i in stat]
-        if len(ids) < 5 or len(got) < 5:  # 5人そろっていないチームは反映しない(QP全勝相当のまま)
-            notes.append(f"Kickoff: {team} 選手{len(got)}/{min(len(ids), 5) if ids else 0}人のため反映せず(QP全勝相当)")
+        if not got:
+            notes.append(f"Kickoff: {team} 2026統計なし(ロスター{len(ids)}人, QP全勝相当)")
             continue
         adj = [((r * n + mean * sp["shrink"]) / (n + sp["shrink"]), n) for r, n in got]
         tr_ = sum(a * n for a, n in adj) / sum(n for _, n in adj)
-        vals[team] = (cfg["params"]["init"] + (tr_ - mean) * sp["scale"], len(got), sum(n for _, n in got))
+        vals[team] = (cfg["params"]["init"] + (tr_ - mean) * sp["scale"], len(got), sum(n for _, n in got), len(ids) >= 5 and len(got) == 5)
     if vals:
+        # 平均のそろえ方は成績が取れた全チームで計算し、反映するのは5人そろったチームだけ
         shift = base - statistics.mean(v[0] for v in vals.values())
         have = {nkey(t): t for t in priors}
-        for team, (v, k, rn) in vals.items():
+        for team, (v, k, rn, full) in vals.items():
+            if not full:
+                notes.append(f"Kickoff: {team} 選手{k}/5人のため反映せず(QP全勝相当)")
+                continue
             key = have.get(nkey(team), team)
             priors[key] = {"prior": round(v + shift, 1), "event": "Kickoff直接(2026選手成績)", "source": "kickoff"}
             notes.append(f"Kickoff: {team} 初期値 {round(v + shift, 1)} (選手{k}/5人, {rn}R)")
