@@ -7,6 +7,8 @@ on:
     branches: [rating-daily]   # test runs while the feature branch is open
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: rating-daily
   cancel-in-progress: false
@@ -33,3 +35,22 @@ jobs:
           name: rating-page
           path: docs/rating/
           if-no-files-found: ignore
+      - name: Pages artifact (public repo only)
+        if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/rating
+  deploy:
+    # リポジトリを公開にすると自動で動く。非公開の間はスキップされる。
+    needs: rating
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - id: deployment
+        uses: actions/deploy-pages@v4
