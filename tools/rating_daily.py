@@ -293,14 +293,15 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <li>前回比は、前日までの最後の更新との差。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
 
-def player_page_stat(pid: str, cache: dict):
+def player_page_stat(pid: str, cache: dict, span: str = "90d"):
     """選手個人ページ(直近90日)の Rating 2.0 とラウンド数 (R, rounds)。イベント統計に載らない招待チーム用。"""
-    if pid in cache:
-        return cache[pid]
+    ck = pid if span == "90d" else f"{pid}:{span}"
+    if ck in cache:
+        return cache[ck]
     from bs4 import BeautifulSoup
     res = None
     try:
-        soup = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/player/{pid}/?timespan=90d"), "html.parser")
+        soup = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/player/{pid}/?timespan={span}"), "html.parser")
         for tb in soup.select("table.st-table"):
             hd = [th.get_text(" ", strip=True).lower() for th in tb.select("thead th")]
             if "rnd" in hd and "r" in hd:
@@ -318,7 +319,7 @@ def player_page_stat(pid: str, cache: dict):
                 break
     except Exception as e:  # noqa: BLE001
         print("WARN player", pid, e)
-    cache[pid] = res
+    cache[ck] = res
     return res
 
 
@@ -443,7 +444,14 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
             a = it.select_one("a[href^='/player/']")
             if a:
                 ids.append(a["href"].split("/")[2])
-        got = [stat[i] for i in ids[:5] if i in stat]
+        got = []
+        for i in ids[:5]:
+            if i in stat:
+                got.append(stat[i])
+            else:  # 2026年のVCT大会に出ていない選手: 個人ページの直近90日(無ければ通算)で代用(ラウンドは上限300)
+                x = player_page_stat(i, PCACHE) or player_page_stat(i, PCACHE, "all")  # 直近90日が無ければ通算
+                if x:
+                    got.append((x[0], min(x[1], 300)))
         if not got:
             notes.append(f"Kickoff: {team} 2026統計なし(ロスター{len(ids)}人, QP全勝相当)")
             continue
