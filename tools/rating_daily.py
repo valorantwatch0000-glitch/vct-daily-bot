@@ -359,12 +359,24 @@ def player_page_stat(pid: str, cache: dict, span: str = "90d"):
     return res
 
 
+def roster_ids(tp) -> list:
+    """チームページの現役ロスターの選手ID(控え・コーチ・Inactive などは除く)。"""
+    ids = []
+    for it in tp.select("div.team-roster-item"):
+        if set(it.get_text(" ", strip=True).lower().split()) & {"sub", "coach", "manager", "analyst", "inactive"}:
+            continue
+        a = it.select_one("a[href^='/player/']")
+        if a:
+            ids.append(a["href"].split("/")[2])
+    return ids
+
+
 def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     """選手統計(VLR event stats の Rating 2.0)から、暫定/未登録チームの初期値を作る。
     チーム値 = 全体平均との差 x scale。選手Rを rounds で重み付けし、shrink ラウンド分だけ平均へ寄せる。"""
     from bs4 import BeautifulSoup
     sp = cfg.get("stats_prior", {"scale": 2000, "shrink": 150})
-    notes, have = [], {nkey(t): t for t in priors}
+    notes, have, seen = [], {nkey(t): t for t in priors}, set()
     for ev in cfg["events"]:
         if not ev.get("stats"):
             continue
@@ -391,13 +403,27 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                     continue
                 team = " ".join(name.get_text().split())
                 ids = [x["href"].split("/")[2] for x in card.select("a.event-team-players-item")]
+                seen.add(nkey(team))
+                if len(ids) < 5 and nkey(team) in only and (name.get("href") or "").startswith("/team/"):
+                    try:  # イベントの出場メンバー欄が5人に満たない: チームページの現役ロスターを使う
+                        tids = roster_ids(BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + name["href"]), "html.parser"))
+                        if len(tids) >= len(ids):
+                            ids = tids
+                    except Exception:  # noqa: BLE001
+                        pass
                 got = [stat[i] for i in ids if i in stat]
-                if not got and ids and nkey(team) in only:
-                    # 招待枠などでイベント統計にまだ載っていないチーム: 選手個人ページの直近90日で代用(ラウンドは上限300)
-                    pc = [player_page_stat(i, PCACHE) for i in ids]
-                    got = [(r, min(n, 300)) for r, n in (x for x in pc if x)]
-                    if got:
-                        notes.append(f"{ev['label']}: {team} は選手個人ページ(90日)で代用")
+                if len(got) < len(ids) and ids and nkey(team) in only:
+                    # イベント統計に載っていない選手: 個人ページの直近90日、無ければ通算で代用(ラウンドは上限300)
+                    used = 0
+                    for i in ids:
+                        if i in stat:
+                            continue
+                        x = player_page_stat(i, PCACHE) or player_page_stat(i, PCACHE, "all")
+                        if x:
+                            got.append((x[0], min(x[1], 300)))
+                            used += 1
+                    if used:
+                        notes.append(f"{ev['label']}: {team} は選手{used}人を個人ページで代用")
                 rn = sum(n for _, n in got)
                 if not got:
                     continue
@@ -413,6 +439,10 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                     notes.append(f"{ev['label']}: {team} 初期値 {val} (選手{len(got)}/{len(ids)}人, {rn}R)")
         except Exception as e:  # noqa: BLE001
             notes.append(f"{ev['label']}: 選手統計の取得失敗 ({type(e).__name__}: {str(e)[:80]})")
+    for t in sorted(only):
+        o = have.get(t)
+        if (o is None or priors[o].get("source") == "provisional") and t not in seen:
+            notes.append(f"暫定のまま: {o or t} はイベントのチーム一覧に見つからない(名前の表記違いの可能性)")
     return notes
 
 
