@@ -404,7 +404,9 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                 team = " ".join(name.get_text().split())
                 ids = [x["href"].split("/")[2] for x in card.select("a.event-team-players-item")]
                 seen.add(nkey(team))
-                if len(ids) < 5 and nkey(team) in only and (name.get("href") or "").startswith("/team/"):
+                o0 = have.get(nkey(team))
+                need = o0 is None or priors[o0].get("source") == "provisional"  # 既に初期値のあるチームは再計算しない
+                if need and len(ids) < 5 and nkey(team) in only and (name.get("href") or "").startswith("/team/"):
                     try:  # イベントの出場メンバー欄が5人に満たない: チームページの現役ロスターを使う
                         tids = roster_ids(BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + name["href"]), "html.parser"))
                         if len(tids) >= len(ids):
@@ -412,7 +414,7 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                     except Exception:  # noqa: BLE001
                         pass
                 got = [stat[i] for i in ids if i in stat]
-                if len(got) < len(ids) and ids and nkey(team) in only:
+                if need and len(got) < len(ids) and ids and nkey(team) in only:
                     # イベント統計に載っていない選手: 個人ページの直近90日、無ければ通算で代用(ラウンドは上限300)
                     used = 0
                     for i in ids:
