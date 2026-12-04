@@ -624,6 +624,18 @@
   "games": 6
  },
  {
+  "team": "Not Outdone Anywhere",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9978.7,
+  "rating": 10320.7,
+  "w": 3,
+  "l": 1,
+  "mw": 7,
+  "ml": 2,
+  "games": 4
+ },
+ {
   "team": "Eternal Fire",
   "event": "Türkiye QP",
   "source": "players",
@@ -766,18 +778,6 @@
   "mw": 8,
   "ml": 5,
   "games": 6
- },
- {
-  "team": "Not Outdone Anywhere",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9978.7,
-  "rating": 10159.0,
-  "w": 2,
-  "l": 1,
-  "mw": 5,
-  "ml": 2,
-  "games": 3
  },
  {
   "team": "F9 EICAR",
@@ -984,6 +984,18 @@
   "games": 6
  },
  {
+  "team": "Nongshim RedForce",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9687.6,
+  "rating": 9999.2,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 3,
+  "games": 3
+ },
+ {
   "team": "Wildcard",
   "event": "NA QP",
   "source": "players",
@@ -1006,6 +1018,18 @@
   "mw": 4,
   "ml": 4,
   "games": 3
+ },
+ {
+  "team": "FENNEL",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9973.8,
+  "rating": 9991.0,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 3,
+  "games": 2
  },
  {
   "team": "Mix My Miks",
@@ -1128,18 +1152,6 @@
   "games": 1
  },
  {
-  "team": "VARREL",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9658.7,
-  "rating": 9916.8,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2
- },
- {
   "team": "STREAMER ARENA",
   "event": "LATAM North QP",
   "source": "players",
@@ -1150,30 +1162,6 @@
   "mw": 3,
   "ml": 5,
   "games": 3
- },
- {
-  "team": "FENNEL",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9973.8,
-  "rating": 9903.3,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
- },
- {
-  "team": "Nongshim RedForce",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9687.6,
-  "rating": 9902.0,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 2,
-  "games": 2
  },
  {
   "team": "FlyQuest",
@@ -1320,16 +1308,16 @@
   "games": 3
  },
  {
-  "team": "LFT",
-  "event": "Japan QP",
+  "team": "VARREL",
+  "event": "Korea QP",
   "source": "players",
-  "init": 9934.7,
-  "rating": 9830.0,
-  "w": 0,
+  "init": 9658.7,
+  "rating": 9819.5,
+  "w": 2,
   "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1
+  "mw": 5,
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "RANKERS",
@@ -1342,18 +1330,6 @@
   "mw": 1,
   "ml": 4,
   "games": 2
- },
- {
-  "team": "KIWOOM DRX",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9746.0,
-  "rating": 9816.8,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 3,
-  "games": 3
  },
  {
   "team": "Trigger Point Esports",
@@ -1388,6 +1364,18 @@
   "w": 0,
   "l": 2,
   "mw": 0,
+  "ml": 4,
+  "games": 2
+ },
+ {
+  "team": "LFT",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9934.7,
+  "rating": 9786.2,
+  "w": 0,
+  "l": 2,
+  "mw": 2,
   "ml": 4,
   "games": 2
  },
@@ -1522,6 +1510,18 @@
   "mw": 1,
   "ml": 4,
   "games": 2
+ },
+ {
+  "team": "KIWOOM DRX",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9746.0,
+  "rating": 9736.0,
+  "w": 2,
+  "l": 2,
+  "mw": 4,
+  "ml": 5,
+  "games": 4
  },
  {
   "team": "TIME DO B3M",
