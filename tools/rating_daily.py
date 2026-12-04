@@ -207,6 +207,60 @@ def sample_matches() -> list:
 _LOGO_CACHE: dict = {}
 
 
+def auto_name(team: str) -> str:
+    return re.sub(r"[^0-9A-Za-z_-]+", "_", team).strip("_") or "team"
+
+
+def has_board_logo(team: str) -> bool:
+    vr._find_by_filename("")
+    return bool(vr._INDEX.get(vr._key(team)) or vr._INDEX.get(vr._key(CFG.get("logo_alias", {}).get(team, ""))))
+
+
+def fetch_auto_logos(team_names: list) -> list:
+    """ロゴボードに無いチームのロゴを VLR のチームページから取得して logos_auto/ に保存する(毎日の更新で自動)。"""
+    import io
+
+    import requests
+    from bs4 import BeautifulSoup
+    from PIL import Image
+
+    notes, todo = [], [t for t in team_names if not has_board_logo(t) and not os.path.exists(P("logos_auto", auto_name(t) + ".png"))]
+    if not todo:
+        return notes
+    links = {}
+    srcs = [vb.event_url(ev["id"]).replace("/matches", "") for ev in CFG["events"]]
+    srcs += [vb.event_url(e).replace("/matches", "") for e in CFG.get("kickoff", {}).get("events", [])]
+    for u in srcs:
+        try:
+            for a in BeautifulSoup(vb.fetch_html(u), "html.parser").select("a.event-team-name"):
+                if a.get("href", "").startswith("/team/"):
+                    links.setdefault(nkey(" ".join(a.get_text().split())), a["href"])
+        except Exception:  # noqa: BLE001
+            continue
+    os.makedirs(P("logos_auto"), exist_ok=True)
+    for t in todo:
+        href = links.get(nkey(t))
+        if not href:
+            notes.append(f"自動ロゴ: {t} のチームページが見つからない")
+            continue
+        try:
+            sp = BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + href), "html.parser")
+            img = sp.select_one(".team-header img") or sp.select_one("div.wf-avatar img")
+            src = (img or {}).get("src", "") if img else ""
+            if not src or "tmp/vlr" in src:  # VLR の既定(ロゴ無し)画像は使わない
+                notes.append(f"自動ロゴ: {t} はVLRにもロゴ無し")
+                continue
+            if src.startswith("//"):
+                src = "https:" + src
+            im = Image.open(io.BytesIO(requests.get(src, timeout=30).content)).convert("RGBA")
+            im.thumbnail((256, 256))
+            im.save(P("logos_auto", auto_name(t) + ".png"), "PNG", optimize=True)
+            notes.append(f"自動ロゴ: {t} を VLR から取得")
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"自動ロゴ: {t} 取得失敗 ({type(e).__name__})")
+    return notes
+
+
 def logo_html(team: str) -> str:
     """Small inline logo (max 88px, so the page stays light). Falls back to the bot's initials circle."""
     if team in _LOGO_CACHE:
@@ -230,6 +284,22 @@ def logo_html(team: str) -> str:
             out = f'<div class="lg"><img alt="" src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}" style="{glow}"></div>'
     except Exception:
         out = None
+    if out is None:  # ロゴボードに無いチームは、VLR から自動取得したロゴ(logos_auto/)を使う
+        try:
+            import base64
+            import io
+
+            from PIL import Image
+
+            fp = P("logos_auto", auto_name(team) + ".png")
+            if os.path.exists(fp):
+                im = Image.open(fp).convert("RGBA")
+                im.thumbnail((88, 88))
+                buf = io.BytesIO()
+                im.save(buf, "PNG", optimize=True)
+                out = f'<div class="lg"><img alt="" src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}"></div>'
+        except Exception:
+            out = None
     if out is None:
         out = vr._logo_html(team, {})
     _LOGO_CACHE[team] = out
@@ -581,6 +651,7 @@ def main() -> int:
     today = now.astimezone(JST).date().isoformat()
     before = [d for d in sorted(hist) if d < today]
     prev = hist[before[-1]] if before else {}
+    notes += fetch_auto_logos(list(teams))
     page = build_page(teams, log, prev, now, notes, unknown)
     os.makedirs(P("docs", "rating"), exist_ok=True)
     open(P("docs", "rating", "index.html"), "w", encoding="utf8").write(page)
@@ -600,7 +671,7 @@ def main() -> int:
         json.dump(ROUNDS, open(P("rating_rounds.json"), "w", encoding="utf8"), separators=(",", ":"))
     if unknown or ko or prior_notes:  # keep them listed on the next run as provisional teams
         json.dump(priors, open(P("rating_priors.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
-    print("\n".join(notes), f"\nteams={len(teams)} matches={len(log)} unknown={unknown} missing_logos={sorted(vr.MISSING)}", sep="")
+    print("\n".join(notes), f"\nteams={len(teams)} matches={len(log)} unknown={unknown} missing_logos={sorted(t for t in vr.MISSING if not os.path.exists(P('logos_auto', auto_name(t) + '.png')))}", sep="")
     return 0
 
 
