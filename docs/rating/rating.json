@@ -39,8 +39,8 @@
   "team": "G2 Esports",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10981.9,
-  "rating": 10981.9,
+  "init": 10982.0,
+  "rating": 10982.0,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -123,8 +123,8 @@
   "team": "Crazy Raccoon",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10923.5,
-  "rating": 10923.5,
+  "init": 10923.6,
+  "rating": 10923.6,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -147,8 +147,8 @@
   "team": "Bilibili Gaming",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10895.0,
-  "rating": 10895.0,
+  "init": 10894.6,
+  "rating": 10894.6,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -315,8 +315,8 @@
   "team": "Nova Esports",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10861.2,
-  "rating": 10861.2,
+  "init": 10861.3,
+  "rating": 10861.3,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -528,18 +528,6 @@
   "games": 6
  },
  {
-  "team": "CGN Esports",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9923.7,
-  "rating": 10445.4,
-  "w": 4,
-  "l": 1,
-  "mw": 9,
-  "ml": 3,
-  "games": 5
- },
- {
   "team": "Eternal Fire",
   "event": "Türkiye QP",
   "source": "players",
@@ -550,6 +538,18 @@
   "mw": 9,
   "ml": 3,
   "games": 5
+ },
+ {
+  "team": "CGN Esports",
+  "event": "EU QP",
+  "source": "players",
+  "init": 9923.7,
+  "rating": 10414.8,
+  "w": 4,
+  "l": 2,
+  "mw": 11,
+  "ml": 6,
+  "games": 6
  },
  {
   "team": "Eintracht Frankfurt",
@@ -780,6 +780,18 @@
   "games": 5
  },
  {
+  "team": "Mandatory",
+  "event": "EU QP",
+  "source": "players",
+  "init": 9903.2,
+  "rating": 10132.3,
+  "w": 5,
+  "l": 2,
+  "mw": 11,
+  "ml": 8,
+  "games": 7
+ },
+ {
   "team": "Enterprise Esports",
   "event": "EU QP",
   "source": "players",
@@ -864,18 +876,6 @@
   "games": 7
  },
  {
-  "team": "Mandatory",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9903.2,
-  "rating": 10071.1,
-  "w": 4,
-  "l": 2,
-  "mw": 8,
-  "ml": 6,
-  "games": 6
- },
- {
   "team": "GodLike Esports",
   "event": "South Asia QP",
   "source": "players",
@@ -898,18 +898,6 @@
   "mw": 7,
   "ml": 8,
   "games": 6
- },
- {
-  "team": "SCARZ",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9959.5,
-  "rating": 10030.0,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1
  },
  {
   "team": "VARREL",
@@ -1116,6 +1104,18 @@
   "games": 3
  },
  {
+  "team": "SCARZ",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9959.5,
+  "rating": 9951.0,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 3,
+  "games": 2
+ },
+ {
   "team": "Winthrop University",
   "event": "NA QP",
   "source": "players",
@@ -1138,6 +1138,18 @@
   "mw": 4,
   "ml": 6,
   "games": 4
+ },
+ {
+  "team": "QT DIG∞",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9748.8,
+  "rating": 9932.4,
+  "w": 2,
+  "l": 0,
+  "mw": 4,
+  "ml": 2,
+  "games": 2
  },
  {
   "team": "Finishers",
@@ -1246,18 +1258,6 @@
   "mw": 2,
   "ml": 4,
   "games": 3
- },
- {
-  "team": "QT DIG∞",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9748.8,
-  "rating": 9853.5,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1
  },
  {
   "team": "Trigon Titans",
