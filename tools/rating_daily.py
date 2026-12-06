@@ -59,12 +59,59 @@ def series_result(sw: int, sl: int) -> float:
     return 0.5 + 0.5 * (sw - sl) / sw
 
 
-def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None):
+def league_strength(cfg: dict) -> tuple[dict, list]:
+    """2026年の国際大会(Masters・Champions)で、地域(Americas/EMEA/Pacific/China)の代表が地域をまたいで戦った結果から、
+    地域ごとの強さ(Elo。平均0)を出す。チームの地域は、2026年の各リーグのイベントページ(タイトルの地域名)に載るチーム一覧から引く。"""
+    from bs4 import BeautifulSoup
+    rs = cfg.get("region_strength")
+    if not rs:
+        return {}, []
+    notes, team_reg = [], {}
+    for eid in list(cfg.get("kickoff", {}).get("events", [])) + list(cfg.get("kickoff", {}).get("link_events", [])):
+        if eid in rs["events"]:
+            continue
+        try:
+            eh = BeautifulSoup(vb.fetch_html(vb.event_url(eid).replace("/matches", "")), "html.parser")
+            title = (eh.title.get_text() if eh.title else "") + " " + " ".join(h.get_text(" ") for h in eh.select("h1"))
+            m = re.search(r"\b(Americas|EMEA|China|Pacific)\b", title)
+            if not m:
+                continue
+            for a in eh.select("a.event-team-name"):
+                team_reg.setdefault(nkey(" ".join(a.get_text().split())), m.group(1))
+        except Exception:  # noqa: BLE001
+            continue
+    evs = [dict(id=str(i), label=f"intl {i}", stage=None, tier="S+") for i in rs["events"]]
+    ms, mn = fetch_matches(dict(CFG, events=evs))
+    notes += mn
+    R = {"Americas": 0.0, "EMEA": 0.0, "Pacific": 0.0, "China": 0.0}
+    n = skipped = 0
+    for m in sorted(ms, key=lambda x: x["start"]):
+        if m["sa"] == m["sb"]:
+            continue
+        w, l, sw, sl = (m["a"], m["b"], m["sa"], m["sb"]) if m["sa"] > m["sb"] else (m["b"], m["a"], m["sb"], m["sa"])
+        rw, rl = team_reg.get(nkey(w)), team_reg.get(nkey(l))
+        if not rw or not rl:
+            skipped += 1
+            continue
+        if rw == rl:
+            continue
+        e = 1 / (1 + 10 ** (-(R[rw] - R[rl]) / PRM["div"]))
+        d = float(rs.get("k", 40)) * (final_value(sw, sl, None, None, PRM) - e)
+        R[rw] += d
+        R[rl] -= d
+        n += 1
+    mean = sum(R.values()) / len(R)
+    R = {k: v - mean for k, v in R.items()}
+    notes.append(f"地域の強さ(国際大会 地域間{n}試合, 地域不明{skipped}試合): " + ", ".join(f"{k} {v:+.0f}" for k, v in sorted(R.items(), key=lambda kv: -kv[1])))
+    return R, notes
+
+
+def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None, base_off=None):
     """matches: dicts(ev, start, a, b, sa, sb), finished only. Returns (teams, log, unknown)."""
     alias = {nkey(t): t for t in priors}
     teams, unknown, log = {}, [], []
     rg = region_of or {}  # nkey(team) -> 地域。地域をまたぐ試合の結果は、その地域の全チームの補正値に反映する
-    off, share = {}, float(prm.get("region_share", 0.0))
+    off, share = dict(base_off or {}), float(prm.get("region_share", 0.0))
 
     def team(name, ev):
         c = alias.get(nkey(name))
@@ -689,7 +736,17 @@ def main() -> int:
         for reg, names in CFG.get("kickoff_regions", {}).items():
             for t in names:
                 region_of[nkey(t)] = reg
-    teams, log, unknown = replay(matches, priors, PRM, region_of)
+    base_off = {}
+    if not selftest and CFG.get("region_strength"):
+        strength, sn = league_strength(CFG)
+        notes += sn
+        for e in CFG["events"]:  # 予選のグループ(NA QP など)は、所属するリーグ地域の強さから始める
+            if e.get("region") in strength:
+                base_off[e["label"]] = strength[e["region"]]
+        for reg in CFG.get("kickoff_regions", {}):
+            if reg in strength:
+                base_off[reg] = strength[reg]
+    teams, log, unknown = replay(matches, priors, PRM, region_of, base_off)
     if getattr(replay, "region_offsets", None):
         notes.append("地域補正: " + ", ".join(f"{k} {v:+.1f}" for k, v in sorted(replay.region_offsets.items())))
     shift = 0.0
