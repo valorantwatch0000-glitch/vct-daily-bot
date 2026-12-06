@@ -682,7 +682,7 @@ def main() -> int:
         print("\n".join(prior_notes))
     region_of = {}
     if not selftest:
-        ev_region = {e["label"]: e.get("region") for e in CFG["events"]}
+        ev_region = {e["label"]: e["label"] for e in CFG["events"]}  # 予選ごと(NA QP, Brazil QP, ...)を1つの「地域」として扱う
         for t, v in priors.items():
             if ev_region.get(v.get("event")):
                 region_of[nkey(t)] = ev_region[v["event"]]
