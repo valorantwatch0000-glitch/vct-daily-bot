@@ -9,7 +9,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "LEVIATÁN",
@@ -21,7 +23,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Paper Rex",
@@ -33,7 +37,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "G2 Esports",
@@ -45,7 +51,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "All Gamers",
@@ -57,7 +65,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "Fnatic",
@@ -69,7 +79,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Gen.G",
@@ -81,7 +93,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "100 Thieves",
@@ -93,7 +107,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "T1",
@@ -105,7 +121,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "FUT Esports",
@@ -117,7 +135,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Crazy Raccoon",
@@ -129,7 +149,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Gentle Mates",
@@ -141,7 +163,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Bilibili Gaming",
@@ -153,7 +177,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "JD Gaming",
@@ -165,7 +191,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "MIBR",
@@ -177,7 +205,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "KRÜ Esports",
@@ -189,7 +219,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "EDward Gaming",
@@ -201,7 +233,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "TYLOO",
@@ -213,7 +247,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "Xi Lai Gaming",
@@ -225,7 +261,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "Team Heretics",
@@ -237,7 +275,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Team Liquid",
@@ -249,7 +289,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Rex Regum Qeon",
@@ -261,7 +303,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "GAM Esports",
@@ -273,7 +317,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Karmine Corp",
@@ -285,7 +331,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "LOUD",
@@ -297,7 +345,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Team Vitality",
@@ -309,7 +359,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Nova Esports",
@@ -321,7 +373,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "NRG",
@@ -333,7 +387,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Dragon Ranger Gaming",
@@ -345,7 +401,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "FULL SENSE",
@@ -357,7 +415,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "BBL Esports",
@@ -369,7 +429,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Trace Esports",
@@ -381,7 +443,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "ZETA DIVISION",
@@ -393,7 +457,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Weibo Gaming",
@@ -405,7 +471,9 @@
   "l": 0,
   "mw": 0,
   "ml": 0,
-  "games": 0
+  "games": 0,
+  "region": "China",
+  "region_adj": 0.0
  },
  {
   "team": "2Game Esports",
@@ -417,7 +485,9 @@
   "l": 0,
   "mw": 10,
   "ml": 2,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Leones",
@@ -429,7 +499,9 @@
   "l": 0,
   "mw": 8,
   "ml": 1,
-  "games": 4
+  "games": 4,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Galatasaray Esports",
@@ -441,7 +513,9 @@
   "l": 0,
   "mw": 8,
   "ml": 1,
-  "games": 4
+  "games": 4,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "YFP",
@@ -453,7 +527,9 @@
   "l": 0,
   "mw": 11,
   "ml": 4,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "ENVY",
@@ -465,7 +541,9 @@
   "l": 2,
   "mw": 12,
   "ml": 8,
-  "games": 6
+  "games": 6,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Barça eSports",
@@ -477,7 +555,9 @@
   "l": 1,
   "mw": 12,
   "ml": 3,
-  "games": 6
+  "games": 6,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Shopify Rebellion Black",
@@ -489,7 +569,9 @@
   "l": 1,
   "mw": 13,
   "ml": 5,
-  "games": 7
+  "games": 7,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "ELEVATE",
@@ -501,7 +583,9 @@
   "l": 2,
   "mw": 13,
   "ml": 7,
-  "games": 7
+  "games": 7,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Revenant XSpark",
@@ -513,7 +597,9 @@
   "l": 0,
   "mw": 9,
   "ml": 2,
-  "games": 4
+  "games": 4,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Eintracht Frankfurt",
@@ -525,7 +611,9 @@
   "l": 1,
   "mw": 6,
   "ml": 3,
-  "games": 4
+  "games": 4,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Cloud9",
@@ -537,7 +625,9 @@
   "l": 2,
   "mw": 7,
   "ml": 4,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Eternal Fire",
@@ -549,7 +639,9 @@
   "l": 1,
   "mw": 9,
   "ml": 3,
-  "games": 5
+  "games": 5,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "9z Globant",
@@ -561,7 +653,9 @@
   "l": 1,
   "mw": 9,
   "ml": 2,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Bonkers",
@@ -573,7 +667,9 @@
   "l": 1,
   "mw": 6,
   "ml": 3,
-  "games": 3
+  "games": 3,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "CGN Esports",
@@ -585,7 +681,9 @@
   "l": 2,
   "mw": 11,
   "ml": 6,
-  "games": 6
+  "games": 6,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "EL LEGADO",
@@ -597,7 +695,9 @@
   "l": 1,
   "mw": 9,
   "ml": 3,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Team Solid",
@@ -609,7 +709,9 @@
   "l": 2,
   "mw": 8,
   "ml": 7,
-  "games": 6
+  "games": 6,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "FUEGO",
@@ -621,7 +723,9 @@
   "l": 1,
   "mw": 9,
   "ml": 4,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Nongshim RedForce",
@@ -633,7 +737,9 @@
   "l": 0,
   "mw": 6,
   "ml": 3,
-  "games": 3
+  "games": 3,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Natus Vincere Junior",
@@ -645,7 +751,9 @@
   "l": 1,
   "mw": 7,
   "ml": 5,
-  "games": 4
+  "games": 4,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Murash Gaming",
@@ -657,7 +765,9 @@
   "l": 0,
   "mw": 4,
   "ml": 1,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "SÓ TEM VELHO",
@@ -669,7 +779,9 @@
   "l": 2,
   "mw": 6,
   "ml": 4,
-  "games": 4
+  "games": 4,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "VARREL",
@@ -681,7 +793,9 @@
   "l": 1,
   "mw": 8,
   "ml": 3,
-  "games": 4
+  "games": 4,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Kryon Esports",
@@ -693,7 +807,9 @@
   "l": 2,
   "mw": 10,
   "ml": 7,
-  "games": 6
+  "games": 6,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "University War",
@@ -705,7 +821,9 @@
   "l": 2,
   "mw": 6,
   "ml": 7,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "SIGN Esports",
@@ -717,7 +835,9 @@
   "l": 2,
   "mw": 5,
   "ml": 4,
-  "games": 4
+  "games": 4,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "ARG.MIX",
@@ -729,7 +849,9 @@
   "l": 3,
   "mw": 6,
   "ml": 6,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "MIR",
@@ -741,7 +863,9 @@
   "l": 3,
   "mw": 8,
   "ml": 7,
-  "games": 6
+  "games": 6,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Oafs",
@@ -753,7 +877,9 @@
   "l": 3,
   "mw": 9,
   "ml": 7,
-  "games": 7
+  "games": 7,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Not Outdone Anywhere",
@@ -765,7 +891,9 @@
   "l": 2,
   "mw": 7,
   "ml": 5,
-  "games": 5
+  "games": 5,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Mafiosos",
@@ -777,7 +905,9 @@
   "l": 3,
   "mw": 12,
   "ml": 8,
-  "games": 8
+  "games": 8,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Enterprise Esports",
@@ -789,7 +919,9 @@
   "l": 3,
   "mw": 7,
   "ml": 7,
-  "games": 5
+  "games": 5,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Manticore",
@@ -801,7 +933,9 @@
   "l": 2,
   "mw": 4,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "GodLike Esports",
@@ -813,7 +947,9 @@
   "l": 2,
   "mw": 5,
   "ml": 6,
-  "games": 4
+  "games": 4,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "No Org No Problem",
@@ -825,7 +961,9 @@
   "l": 0,
   "mw": 2,
   "ml": 1,
-  "games": 1
+  "games": 1,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Fluxo W7M",
@@ -837,7 +975,9 @@
   "l": 2,
   "mw": 6,
   "ml": 6,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Contra",
@@ -849,7 +989,9 @@
   "l": 3,
   "mw": 8,
   "ml": 8,
-  "games": 6
+  "games": 6,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "UCAM Esports Club",
@@ -861,7 +1003,9 @@
   "l": 2,
   "mw": 6,
   "ml": 7,
-  "games": 5
+  "games": 5,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Joblife",
@@ -873,7 +1017,9 @@
   "l": 3,
   "mw": 5,
   "ml": 6,
-  "games": 5
+  "games": 5,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Gamax Esports",
@@ -885,7 +1031,9 @@
   "l": 1,
   "mw": 1,
   "ml": 2,
-  "games": 1
+  "games": 1,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "PCIFIC Esports",
@@ -897,7 +1045,9 @@
   "l": 3,
   "mw": 7,
   "ml": 8,
-  "games": 6
+  "games": 6,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "REJECT",
@@ -909,7 +1059,9 @@
   "l": 1,
   "mw": 2,
   "ml": 2,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Beşiktaş Esports",
@@ -921,7 +1073,9 @@
   "l": 2,
   "mw": 4,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "GOC Esports",
@@ -933,7 +1087,9 @@
   "l": 2,
   "mw": 3,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "MeatZn",
@@ -945,7 +1101,9 @@
   "l": 1,
   "mw": 7,
   "ml": 5,
-  "games": 4
+  "games": 4,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "F9 EICAR",
@@ -957,7 +1115,9 @@
   "l": 3,
   "mw": 9,
   "ml": 9,
-  "games": 7
+  "games": 7,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Mix My Miks",
@@ -969,7 +1129,9 @@
   "l": 0,
   "mw": 2,
   "ml": 1,
-  "games": 1
+  "games": 1,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "SCARZ",
@@ -981,7 +1143,9 @@
   "l": 1,
   "mw": 3,
   "ml": 3,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "BRASIL2002",
@@ -993,7 +1157,9 @@
   "l": 3,
   "mw": 6,
   "ml": 7,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Winthrop University",
@@ -1005,7 +1171,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "FENNEL",
@@ -1017,7 +1185,9 @@
   "l": 1,
   "mw": 3,
   "ml": 3,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Chivas Esports",
@@ -1029,7 +1199,9 @@
   "l": 3,
   "mw": 5,
   "ml": 6,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "GIANTX",
@@ -1041,7 +1213,9 @@
   "l": 3,
   "mw": 4,
   "ml": 6,
-  "games": 4
+  "games": 4,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "QT DIG∞",
@@ -1053,7 +1227,9 @@
   "l": 0,
   "mw": 4,
   "ml": 2,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Stallions Esports",
@@ -1065,7 +1241,9 @@
   "l": 1,
   "mw": 1,
   "ml": 2,
-  "games": 1
+  "games": 1,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Wildcard",
@@ -1077,7 +1255,9 @@
   "l": 3,
   "mw": 6,
   "ml": 7,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Next",
@@ -1089,7 +1269,9 @@
   "l": 3,
   "mw": 7,
   "ml": 9,
-  "games": 6
+  "games": 6,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "FlyQuest",
@@ -1101,7 +1283,9 @@
   "l": 2,
   "mw": 3,
   "ml": 5,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Arashi",
@@ -1113,7 +1297,9 @@
   "l": 2,
   "mw": 3,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "counterfeit",
@@ -1125,7 +1311,9 @@
   "l": 3,
   "mw": 6,
   "ml": 6,
-  "games": 6
+  "games": 6,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "505",
@@ -1137,7 +1325,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Mandatory",
@@ -1149,7 +1339,9 @@
   "l": 2,
   "mw": 11,
   "ml": 8,
-  "games": 7
+  "games": 7,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "STREAMER ARENA",
@@ -1161,7 +1353,9 @@
   "l": 2,
   "mw": 3,
   "ml": 5,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Maryville University",
@@ -1173,7 +1367,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "WIP Esports",
@@ -1185,7 +1381,9 @@
   "l": 3,
   "mw": 5,
   "ml": 8,
-  "games": 5
+  "games": 5,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "QoR",
@@ -1197,7 +1395,9 @@
   "l": 3,
   "mw": 5,
   "ml": 7,
-  "games": 5
+  "games": 5,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Trigon Titans",
@@ -1209,7 +1409,9 @@
   "l": 2,
   "mw": 3,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "TRAMITE",
@@ -1221,7 +1423,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "DetonatioN FocusMe",
@@ -1233,7 +1437,9 @@
   "l": 1,
   "mw": 3,
   "ml": 3,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "ARRANCA DREAMS",
@@ -1245,7 +1451,9 @@
   "l": 2,
   "mw": 3,
   "ml": 5,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "RANKERS",
@@ -1257,7 +1465,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Trigger Point Esports",
@@ -1269,7 +1479,9 @@
   "l": 2,
   "mw": 2,
   "ml": 5,
-  "games": 3
+  "games": 3,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "LFT",
@@ -1281,7 +1493,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Masterclass",
@@ -1293,7 +1507,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "For You",
@@ -1305,7 +1521,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "ZEXAR ESPORTS",
@@ -1317,7 +1535,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Dplus Esports",
@@ -1329,7 +1549,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Aurora Gaming",
@@ -1341,7 +1563,9 @@
   "l": 3,
   "mw": 3,
   "ml": 6,
-  "games": 3
+  "games": 3,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "MALAJUNTA",
@@ -1353,7 +1577,9 @@
   "l": 2,
   "mw": 0,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "GANGUE",
@@ -1365,7 +1591,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Master Bank",
@@ -1377,7 +1605,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "30 Attack",
@@ -1389,7 +1619,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "ToBe Gaming",
@@ -1401,7 +1633,9 @@
   "l": 2,
   "mw": 3,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "SaD Esports",
@@ -1413,7 +1647,9 @@
   "l": 2,
   "mw": 2,
   "ml": 5,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Yellow Dragon Gaming",
@@ -1425,7 +1661,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "KIWOOM DRX",
@@ -1437,7 +1675,9 @@
   "l": 2,
   "mw": 4,
   "ml": 5,
-  "games": 4
+  "games": 4,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Squirtle Rangers",
@@ -1449,7 +1689,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Finishers",
@@ -1461,7 +1703,9 @@
   "l": 2,
   "mw": 3,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Misa Esports",
@@ -1473,7 +1717,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "fracasados ny",
@@ -1485,7 +1731,9 @@
   "l": 2,
   "mw": 2,
   "ml": 4,
-  "games": 3
+  "games": 3,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Pixel Lumina",
@@ -1497,7 +1745,9 @@
   "l": 3,
   "mw": 3,
   "ml": 6,
-  "games": 4
+  "games": 4,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "TIME DO B3M",
@@ -1509,7 +1759,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Xora Esports",
@@ -1521,7 +1773,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "Shopify Rebellion Gold",
@@ -1533,7 +1787,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "La Masia",
@@ -1545,7 +1801,9 @@
   "l": 3,
   "mw": 3,
   "ml": 7,
-  "games": 4
+  "games": 4,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Piranhas do Caribe",
@@ -1557,7 +1815,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "TROOPERS",
@@ -1569,7 +1829,9 @@
   "l": 2,
   "mw": 0,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "amenochihare",
@@ -1581,7 +1843,9 @@
   "l": 2,
   "mw": 1,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Pacific",
+  "region_adj": 0.0
  },
  {
   "team": "Old School Kr3w",
@@ -1593,7 +1857,9 @@
   "l": 2,
   "mw": 0,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "KRÜ BLAZE",
@@ -1605,7 +1871,9 @@
   "l": 2,
   "mw": 0,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "0 intelecto",
@@ -1617,7 +1885,9 @@
   "l": 2,
   "mw": 0,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "Americas",
+  "region_adj": 0.0
  },
  {
   "team": "team apanthe",
@@ -1629,7 +1899,9 @@
   "l": 2,
   "mw": 0,
   "ml": 4,
-  "games": 2
+  "games": 2,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "Fire Flux Esports",
@@ -1641,7 +1913,9 @@
   "l": 3,
   "mw": 4,
   "ml": 8,
-  "games": 5
+  "games": 5,
+  "region": "EMEA",
+  "region_adj": 0.0
  },
  {
   "team": "xXxMasterProMegaTeamxXx",
@@ -1653,6 +1927,8 @@
   "l": 3,
   "mw": 0,
   "ml": 6,
-  "games": 3
+  "games": 3,
+  "region": "EMEA",
+  "region_adj": 0.0
  }
 ]
