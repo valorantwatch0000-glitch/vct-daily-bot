@@ -507,12 +507,14 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                             ids = tids
                     except Exception:  # noqa: BLE001
                         pass
-                got = [(*stat[i], mean) for i in ids if i in stat]
+                # 2026年VCT(トップ大会)で十分な試合数のある選手はその成績を優先(予選の弱い相手との成績で過小/過大評価しないため)
+                got = [((p26[i][0], min(p26[i][1], 600), m26) if (i in p26 and m26 is not None and p26[i][1] >= 200) else (*stat[i], mean)) for i in ids if i in stat or (i in p26 and m26 is not None and p26[i][1] >= 200)]
+                ids_have = {i for i in ids if i in stat or (i in p26 and m26 is not None and p26[i][1] >= 200)}
                 if need and len(got) < len(ids) and ids and nkey(team) in only:
                     # イベント統計に載っていない選手: 2026年VCTイベントの成績(その平均を基準)、無ければ個人ページの直近90日→通算(ラウンドは上限300)
                     used = 0
                     for i in ids:
-                        if i in stat:
+                        if i in ids_have:
                             continue
                         if i in p26 and m26 is not None:
                             got.append((p26[i][0], min(p26[i][1], 600), m26))
