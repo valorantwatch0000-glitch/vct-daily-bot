@@ -486,7 +486,7 @@
   "mw": 10,
   "ml": 2,
   "games": 5,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -500,7 +500,7 @@
   "mw": 8,
   "ml": 1,
   "games": 4,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -514,7 +514,7 @@
   "mw": 8,
   "ml": 1,
   "games": 4,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -528,7 +528,7 @@
   "mw": 11,
   "ml": 4,
   "games": 5,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -542,7 +542,7 @@
   "mw": 12,
   "ml": 8,
   "games": 6,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -556,7 +556,7 @@
   "mw": 12,
   "ml": 3,
   "games": 6,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -570,7 +570,7 @@
   "mw": 13,
   "ml": 5,
   "games": 7,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -584,7 +584,7 @@
   "mw": 13,
   "ml": 7,
   "games": 7,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -598,7 +598,7 @@
   "mw": 9,
   "ml": 2,
   "games": 4,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -612,7 +612,7 @@
   "mw": 6,
   "ml": 3,
   "games": 4,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -626,7 +626,7 @@
   "mw": 7,
   "ml": 4,
   "games": 5,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -640,7 +640,7 @@
   "mw": 9,
   "ml": 3,
   "games": 5,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -654,7 +654,7 @@
   "mw": 9,
   "ml": 2,
   "games": 5,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -668,7 +668,7 @@
   "mw": 6,
   "ml": 3,
   "games": 3,
-  "region": "Pacific",
+  "region": "Oceania QP",
   "region_adj": 0.0
  },
  {
@@ -682,7 +682,7 @@
   "mw": 11,
   "ml": 6,
   "games": 6,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -696,7 +696,7 @@
   "mw": 9,
   "ml": 3,
   "games": 5,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -710,7 +710,7 @@
   "mw": 8,
   "ml": 7,
   "games": 6,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -724,7 +724,7 @@
   "mw": 9,
   "ml": 4,
   "games": 5,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -738,7 +738,7 @@
   "mw": 6,
   "ml": 3,
   "games": 3,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -752,7 +752,7 @@
   "mw": 7,
   "ml": 5,
   "games": 4,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -766,7 +766,7 @@
   "mw": 4,
   "ml": 1,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -780,7 +780,7 @@
   "mw": 6,
   "ml": 4,
   "games": 4,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -794,7 +794,7 @@
   "mw": 8,
   "ml": 3,
   "games": 4,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -808,7 +808,7 @@
   "mw": 10,
   "ml": 7,
   "games": 6,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -822,7 +822,7 @@
   "mw": 6,
   "ml": 7,
   "games": 5,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -836,7 +836,7 @@
   "mw": 5,
   "ml": 4,
   "games": 4,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -850,7 +850,7 @@
   "mw": 6,
   "ml": 6,
   "games": 5,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -864,7 +864,7 @@
   "mw": 8,
   "ml": 7,
   "games": 6,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -878,7 +878,7 @@
   "mw": 9,
   "ml": 7,
   "games": 7,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -892,7 +892,7 @@
   "mw": 7,
   "ml": 5,
   "games": 5,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -906,7 +906,7 @@
   "mw": 12,
   "ml": 8,
   "games": 8,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -920,7 +920,7 @@
   "mw": 7,
   "ml": 7,
   "games": 5,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -934,7 +934,7 @@
   "mw": 4,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -948,7 +948,7 @@
   "mw": 5,
   "ml": 6,
   "games": 4,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -962,7 +962,7 @@
   "mw": 2,
   "ml": 1,
   "games": 1,
-  "region": "EMEA",
+  "region": "MENA QP",
   "region_adj": 0.0
  },
  {
@@ -976,7 +976,7 @@
   "mw": 6,
   "ml": 6,
   "games": 5,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -990,7 +990,7 @@
   "mw": 8,
   "ml": 8,
   "games": 6,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -1004,7 +1004,7 @@
   "mw": 6,
   "ml": 7,
   "games": 5,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1018,7 +1018,7 @@
   "mw": 5,
   "ml": 6,
   "games": 5,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1032,7 +1032,7 @@
   "mw": 1,
   "ml": 2,
   "games": 1,
-  "region": "EMEA",
+  "region": "MENA QP",
   "region_adj": 0.0
  },
  {
@@ -1046,7 +1046,7 @@
   "mw": 7,
   "ml": 8,
   "games": 6,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -1060,7 +1060,7 @@
   "mw": 2,
   "ml": 2,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -1074,7 +1074,7 @@
   "mw": 4,
   "ml": 4,
   "games": 3,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -1088,7 +1088,7 @@
   "mw": 3,
   "ml": 4,
   "games": 3,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -1102,7 +1102,7 @@
   "mw": 7,
   "ml": 5,
   "games": 4,
-  "region": "Pacific",
+  "region": "Oceania QP",
   "region_adj": 0.0
  },
  {
@@ -1116,7 +1116,7 @@
   "mw": 9,
   "ml": 9,
   "games": 7,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1130,7 +1130,7 @@
   "mw": 2,
   "ml": 1,
   "games": 1,
-  "region": "EMEA",
+  "region": "MENA QP",
   "region_adj": 0.0
  },
  {
@@ -1144,7 +1144,7 @@
   "mw": 3,
   "ml": 3,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -1158,7 +1158,7 @@
   "mw": 6,
   "ml": 7,
   "games": 5,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1172,7 +1172,7 @@
   "mw": 2,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1186,7 +1186,7 @@
   "mw": 3,
   "ml": 3,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -1200,7 +1200,7 @@
   "mw": 5,
   "ml": 6,
   "games": 5,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -1214,7 +1214,7 @@
   "mw": 4,
   "ml": 6,
   "games": 4,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1228,7 +1228,7 @@
   "mw": 4,
   "ml": 2,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -1242,7 +1242,7 @@
   "mw": 1,
   "ml": 2,
   "games": 1,
-  "region": "EMEA",
+  "region": "MENA QP",
   "region_adj": 0.0
  },
  {
@@ -1256,7 +1256,7 @@
   "mw": 6,
   "ml": 7,
   "games": 5,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1270,7 +1270,7 @@
   "mw": 7,
   "ml": 9,
   "games": 6,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1284,7 +1284,7 @@
   "mw": 3,
   "ml": 5,
   "games": 3,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1298,7 +1298,7 @@
   "mw": 3,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1312,7 +1312,7 @@
   "mw": 6,
   "ml": 6,
   "games": 6,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1326,7 +1326,7 @@
   "mw": 2,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -1340,7 +1340,7 @@
   "mw": 11,
   "ml": 8,
   "games": 7,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1354,7 +1354,7 @@
   "mw": 3,
   "ml": 5,
   "games": 3,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -1368,7 +1368,7 @@
   "mw": 2,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1382,7 +1382,7 @@
   "mw": 5,
   "ml": 8,
   "games": 5,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1396,7 +1396,7 @@
   "mw": 5,
   "ml": 7,
   "games": 5,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1410,7 +1410,7 @@
   "mw": 3,
   "ml": 4,
   "games": 3,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -1424,7 +1424,7 @@
   "mw": 2,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -1438,7 +1438,7 @@
   "mw": 3,
   "ml": 3,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -1452,7 +1452,7 @@
   "mw": 3,
   "ml": 5,
   "games": 3,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1466,7 +1466,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -1480,7 +1480,7 @@
   "mw": 2,
   "ml": 5,
   "games": 3,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -1494,7 +1494,7 @@
   "mw": 2,
   "ml": 4,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -1508,7 +1508,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1522,7 +1522,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -1536,7 +1536,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Pacific",
+  "region": "South Asia QP",
   "region_adj": 0.0
  },
  {
@@ -1550,7 +1550,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -1564,7 +1564,7 @@
   "mw": 3,
   "ml": 6,
   "games": 3,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1578,7 +1578,7 @@
   "mw": 0,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -1592,7 +1592,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1606,7 +1606,7 @@
   "mw": 2,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1620,7 +1620,7 @@
   "mw": 2,
   "ml": 4,
   "games": 3,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -1634,7 +1634,7 @@
   "mw": 3,
   "ml": 4,
   "games": 3,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -1648,7 +1648,7 @@
   "mw": 2,
   "ml": 5,
   "games": 3,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1662,7 +1662,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1676,7 +1676,7 @@
   "mw": 4,
   "ml": 5,
   "games": 4,
-  "region": "Pacific",
+  "region": "Korea QP",
   "region_adj": 0.0
  },
  {
@@ -1690,7 +1690,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -1704,7 +1704,7 @@
   "mw": 3,
   "ml": 4,
   "games": 3,
-  "region": "Pacific",
+  "region": "Oceania QP",
   "region_adj": 0.0
  },
  {
@@ -1718,7 +1718,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -1732,7 +1732,7 @@
   "mw": 2,
   "ml": 4,
   "games": 3,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -1746,7 +1746,7 @@
   "mw": 3,
   "ml": 6,
   "games": 4,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1760,7 +1760,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1774,7 +1774,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1788,7 +1788,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "NA QP",
   "region_adj": 0.0
  },
  {
@@ -1802,7 +1802,7 @@
   "mw": 3,
   "ml": 7,
   "games": 4,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  },
  {
@@ -1816,7 +1816,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1830,7 +1830,7 @@
   "mw": 0,
   "ml": 4,
   "games": 2,
-  "region": "Pacific",
+  "region": "Oceania QP",
   "region_adj": 0.0
  },
  {
@@ -1844,7 +1844,7 @@
   "mw": 1,
   "ml": 4,
   "games": 2,
-  "region": "Pacific",
+  "region": "Japan QP",
   "region_adj": 0.0
  },
  {
@@ -1858,7 +1858,7 @@
   "mw": 0,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "LATAM North QP",
   "region_adj": 0.0
  },
  {
@@ -1872,7 +1872,7 @@
   "mw": 0,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "LATAM South QP",
   "region_adj": 0.0
  },
  {
@@ -1886,7 +1886,7 @@
   "mw": 0,
   "ml": 4,
   "games": 2,
-  "region": "Americas",
+  "region": "Brazil QP",
   "region_adj": 0.0
  },
  {
@@ -1900,7 +1900,7 @@
   "mw": 0,
   "ml": 4,
   "games": 2,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -1914,7 +1914,7 @@
   "mw": 4,
   "ml": 8,
   "games": 5,
-  "region": "EMEA",
+  "region": "Türkiye QP",
   "region_adj": 0.0
  },
  {
@@ -1928,7 +1928,7 @@
   "mw": 0,
   "ml": 6,
   "games": 3,
-  "region": "EMEA",
+  "region": "EU QP",
   "region_adj": 0.0
  }
 ]
