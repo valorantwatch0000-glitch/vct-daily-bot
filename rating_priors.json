@@ -499,21 +499,6 @@
   "event": "Türkiye QP",
   "source": "players"
  },
- "MeatZn": {
-  "prior": 10103.4,
-  "event": "Oceania QP",
-  "source": "players"
- },
- "TROOPERS": {
-  "prior": 10069.5,
-  "event": "Oceania QP",
-  "source": "players"
- },
- "Finishers": {
-  "prior": 9941.3,
-  "event": "Oceania QP",
-  "source": "players"
- },
  "Bonkers": {
   "prior": 10067.9,
   "event": "Oceania QP",
@@ -609,28 +594,8 @@
   "event": "LATAM North QP",
   "source": "players"
  },
- "Nongshim RedForce": {
-  "prior": 9687.6,
-  "event": "Korea QP",
-  "source": "players"
- },
- "For You": {
-  "prior": 10075.1,
-  "event": "Korea QP",
-  "source": "players"
- },
- "ToBe Gaming": {
-  "prior": 9823.3,
-  "event": "Korea QP",
-  "source": "players"
- },
  "Not Outdone Anywhere": {
   "prior": 9978.7,
-  "event": "Korea QP",
-  "source": "players"
- },
- "30 Attack": {
-  "prior": 10066.5,
   "event": "Korea QP",
   "source": "players"
  },
@@ -639,28 +604,8 @@
   "event": "Korea QP",
   "source": "players"
  },
- "VARREL": {
-  "prior": 9658.7,
-  "event": "Korea QP",
-  "source": "players"
- },
- "KIWOOM DRX": {
-  "prior": 9746.0,
-  "event": "Korea QP",
-  "source": "players"
- },
  "REJECT": {
   "prior": 10105.6,
-  "event": "Japan QP",
-  "source": "players"
- },
- "amenochihare": {
-  "prior": 9937.6,
-  "event": "Japan QP",
-  "source": "players"
- },
- "DetonatioN FocusMe": {
-  "prior": 9964.2,
   "event": "Japan QP",
   "source": "players"
  },
