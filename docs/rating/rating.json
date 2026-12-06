@@ -492,6 +492,30 @@
   "games": 5
  },
  {
+  "team": "ELEVATE",
+  "event": "Brazil QP",
+  "source": "players",
+  "init": 10098.7,
+  "rating": 10508.3,
+  "w": 5,
+  "l": 2,
+  "mw": 13,
+  "ml": 7,
+  "games": 7
+ },
+ {
+  "team": "EL LEGADO",
+  "event": "LATAM South QP",
+  "source": "players",
+  "init": 10027.0,
+  "rating": 10498.9,
+  "w": 4,
+  "l": 1,
+  "mw": 9,
+  "ml": 3,
+  "games": 5
+ },
+ {
   "team": "9z Globant",
   "event": "LATAM South QP",
   "source": "players",
@@ -514,18 +538,6 @@
   "mw": 9,
   "ml": 2,
   "games": 4
- },
- {
-  "team": "ELEVATE",
-  "event": "Brazil QP",
-  "source": "players",
-  "init": 10098.7,
-  "rating": 10492.3,
-  "w": 4,
-  "l": 2,
-  "mw": 10,
-  "ml": 5,
-  "games": 6
  },
  {
   "team": "Eternal Fire",
@@ -588,30 +600,6 @@
   "games": 5
  },
  {
-  "team": "Bonkers",
-  "event": "Oceania QP",
-  "source": "players",
-  "init": 10067.9,
-  "rating": 10374.1,
-  "w": 2,
-  "l": 1,
-  "mw": 6,
-  "ml": 3,
-  "games": 3
- },
- {
-  "team": "EL LEGADO",
-  "event": "LATAM South QP",
-  "source": "players",
-  "init": 10027.0,
-  "rating": 10364.8,
-  "w": 3,
-  "l": 1,
-  "mw": 6,
-  "ml": 3,
-  "games": 4
- },
- {
   "team": "Kryon Esports",
   "event": "South Asia QP",
   "source": "players",
@@ -624,28 +612,64 @@
   "games": 6
  },
  {
+  "team": "FUEGO",
+  "event": "LATAM North QP",
+  "source": "players",
+  "init": 10072.0,
+  "rating": 10350.0,
+  "w": 4,
+  "l": 1,
+  "mw": 9,
+  "ml": 4,
+  "games": 5
+ },
+ {
+  "team": "Bonkers",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 10067.9,
+  "rating": 10336.4,
+  "w": 2,
+  "l": 1,
+  "mw": 6,
+  "ml": 3,
+  "games": 3
+ },
+ {
+  "team": "VARREL",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 10041.1,
+  "rating": 10308.8,
+  "w": 3,
+  "l": 1,
+  "mw": 8,
+  "ml": 3,
+  "games": 4
+ },
+ {
   "team": "Mafiosos",
   "event": "Brazil QP",
   "source": "players",
   "init": 10042.3,
-  "rating": 10297.0,
+  "rating": 10289.0,
   "w": 5,
-  "l": 2,
-  "mw": 10,
-  "ml": 5,
-  "games": 7
+  "l": 3,
+  "mw": 12,
+  "ml": 8,
+  "games": 8
  },
  {
-  "team": "University War",
-  "event": "LATAM South QP",
+  "team": "Nongshim RedForce",
+  "event": "Korea QP",
   "source": "players",
-  "init": 10077.4,
-  "rating": 10267.7,
+  "init": 10029.4,
+  "rating": 10273.5,
   "w": 3,
-  "l": 1,
+  "l": 0,
   "mw": 6,
-  "ml": 4,
-  "games": 4
+  "ml": 3,
+  "games": 3
  },
  {
   "team": "Natus Vincere Junior",
@@ -676,7 +700,7 @@
   "event": "Japan QP",
   "source": "players",
   "init": 9946.9,
-  "rating": 10258.3,
+  "rating": 10248.8,
   "w": 2,
   "l": 0,
   "mw": 4,
@@ -684,16 +708,16 @@
   "games": 2
  },
  {
-  "team": "FUEGO",
-  "event": "LATAM North QP",
+  "team": "Not Outdone Anywhere",
+  "event": "Korea QP",
   "source": "players",
-  "init": 10072.0,
-  "rating": 10243.3,
+  "init": 9978.7,
+  "rating": 10248.4,
   "w": 3,
-  "l": 1,
-  "mw": 6,
-  "ml": 3,
-  "games": 4
+  "l": 2,
+  "mw": 7,
+  "ml": 5,
+  "games": 5
  },
  {
   "team": "SIGN Esports",
@@ -744,40 +768,28 @@
   "games": 6
  },
  {
-  "team": "Not Outdone Anywhere",
-  "event": "Korea QP",
+  "team": "University War",
+  "event": "LATAM South QP",
   "source": "players",
-  "init": 9978.7,
-  "rating": 10219.4,
+  "init": 10077.4,
+  "rating": 10200.6,
   "w": 3,
   "l": 2,
-  "mw": 7,
-  "ml": 5,
+  "mw": 6,
+  "ml": 7,
   "games": 5
- },
- {
-  "team": "MeatZn",
-  "event": "Oceania QP",
-  "source": "players",
-  "init": 10103.4,
-  "rating": 10206.1,
-  "w": 3,
-  "l": 1,
-  "mw": 7,
-  "ml": 5,
-  "games": 4
  },
  {
   "team": "Contra",
   "event": "LATAM North QP",
   "source": "players",
   "init": 9953.5,
-  "rating": 10200.4,
+  "rating": 10160.4,
   "w": 3,
-  "l": 2,
-  "mw": 7,
-  "ml": 5,
-  "games": 5
+  "l": 3,
+  "mw": 8,
+  "ml": 8,
+  "games": 6
  },
  {
   "team": "Mandatory",
@@ -900,15 +912,15 @@
   "games": 6
  },
  {
-  "team": "VARREL",
-  "event": "Korea QP",
+  "team": "MeatZn",
+  "event": "Oceania QP",
   "source": "players",
-  "init": 9658.7,
-  "rating": 10022.1,
+  "init": 9883.8,
+  "rating": 10037.7,
   "w": 3,
   "l": 1,
-  "mw": 8,
-  "ml": 3,
+  "mw": 7,
+  "ml": 5,
   "games": 4
  },
  {
@@ -960,18 +972,6 @@
   "games": 1
  },
  {
-  "team": "REJECT",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 10105.6,
-  "rating": 10003.2,
-  "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 2,
-  "games": 2
- },
- {
   "team": "counterfeit",
   "event": "NA QP",
   "source": "players",
@@ -984,18 +984,6 @@
   "games": 6
  },
  {
-  "team": "Nongshim RedForce",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9687.6,
-  "rating": 9999.2,
-  "w": 3,
-  "l": 0,
-  "mw": 6,
-  "ml": 3,
-  "games": 3
- },
- {
   "team": "Wildcard",
   "event": "NA QP",
   "source": "players",
@@ -1006,6 +994,18 @@
   "mw": 6,
   "ml": 7,
   "games": 5
+ },
+ {
+  "team": "REJECT",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 10105.6,
+  "rating": 9992.8,
+  "w": 1,
+  "l": 1,
+  "mw": 2,
+  "ml": 2,
+  "games": 2
  },
  {
   "team": "Beşiktaş Esports",
@@ -1056,18 +1056,6 @@
   "games": 3
  },
  {
-  "team": "DetonatioN FocusMe",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9964.2,
-  "rating": 9977.1,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
-  "ml": 3,
-  "games": 2
- },
- {
   "team": "QoR",
   "event": "NA QP",
   "source": "players",
@@ -1090,18 +1078,6 @@
   "mw": 7,
   "ml": 9,
   "games": 6
- },
- {
-  "team": "30 Attack",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 10066.5,
-  "rating": 9957.0,
-  "w": 1,
-  "l": 2,
-  "mw": 2,
-  "ml": 4,
-  "games": 3
  },
  {
   "team": "SCARZ",
@@ -1152,18 +1128,6 @@
   "games": 2
  },
  {
-  "team": "Finishers",
-  "event": "Oceania QP",
-  "source": "players",
-  "init": 9941.3,
-  "rating": 9921.0,
-  "w": 1,
-  "l": 2,
-  "mw": 3,
-  "ml": 4,
-  "games": 3
- },
- {
   "team": "Stallions Esports",
   "event": "MENA QP",
   "source": "players",
@@ -1200,6 +1164,18 @@
   "games": 3
  },
  {
+  "team": "DetonatioN FocusMe",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9862.1,
+  "rating": 9883.3,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 3,
+  "games": 2
+ },
+ {
   "team": "505",
   "event": "LATAM North QP",
   "source": "players",
@@ -1210,18 +1186,6 @@
   "mw": 2,
   "ml": 4,
   "games": 3
- },
- {
-  "team": "For You",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 10075.1,
-  "rating": 9879.7,
-  "w": 0,
-  "l": 2,
-  "mw": 1,
-  "ml": 4,
-  "games": 2
  },
  {
   "team": "Maryville University",
@@ -1296,11 +1260,23 @@
   "games": 3
  },
  {
+  "team": "fracasados ny",
+  "event": "LATAM South QP",
+  "source": "players",
+  "init": 9884.6,
+  "rating": 9833.7,
+  "w": 1,
+  "l": 2,
+  "mw": 2,
+  "ml": 4,
+  "games": 3
+ },
+ {
   "team": "ToBe Gaming",
   "event": "Korea QP",
   "source": "players",
-  "init": 9823.3,
-  "rating": 9836.1,
+  "init": 9824.7,
+  "rating": 9830.7,
   "w": 1,
   "l": 2,
   "mw": 3,
@@ -1308,11 +1284,11 @@
   "games": 3
  },
  {
-  "team": "fracasados ny",
-  "event": "LATAM South QP",
+  "team": "30 Attack",
+  "event": "Korea QP",
   "source": "players",
-  "init": 9884.6,
-  "rating": 9833.7,
+  "init": 9894.5,
+  "rating": 9829.4,
   "w": 1,
   "l": 2,
   "mw": 2,
@@ -1330,6 +1306,18 @@
   "mw": 1,
   "ml": 4,
   "games": 2
+ },
+ {
+  "team": "Finishers",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 9851.6,
+  "rating": 9812.9,
+  "w": 1,
+  "l": 2,
+  "mw": 3,
+  "ml": 4,
+  "games": 3
  },
  {
   "team": "Trigger Point Esports",
@@ -1354,18 +1342,6 @@
   "mw": 3,
   "ml": 6,
   "games": 4
- },
- {
-  "team": "TROOPERS",
-  "event": "Oceania QP",
-  "source": "players",
-  "init": 10069.5,
-  "rating": 9802.8,
-  "w": 0,
-  "l": 2,
-  "mw": 0,
-  "ml": 4,
-  "games": 2
  },
  {
   "team": "LFT",
@@ -1404,11 +1380,47 @@
   "games": 2
  },
  {
+  "team": "KIWOOM DRX",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9791.2,
+  "rating": 9783.5,
+  "w": 2,
+  "l": 2,
+  "mw": 4,
+  "ml": 5,
+  "games": 4
+ },
+ {
+  "team": "For You",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9927.3,
+  "rating": 9781.4,
+  "w": 0,
+  "l": 2,
+  "mw": 1,
+  "ml": 4,
+  "games": 2
+ },
+ {
   "team": "ZEXAR ESPORTS",
   "event": "South Asia QP",
   "source": "players",
   "init": 10013.6,
   "rating": 9779.8,
+  "w": 0,
+  "l": 2,
+  "mw": 1,
+  "ml": 4,
+  "games": 2
+ },
+ {
+  "team": "Dplus Esports",
+  "event": "Korea QP",
+  "source": "players",
+  "init": 9916.5,
+  "rating": 9775.5,
   "w": 0,
   "l": 2,
   "mw": 1,
@@ -1452,35 +1464,11 @@
   "games": 2
  },
  {
-  "team": "amenochihare",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9937.6,
-  "rating": 9761.7,
-  "w": 0,
-  "l": 2,
-  "mw": 1,
-  "ml": 4,
-  "games": 2
- },
- {
   "team": "Yellow Dragon Gaming",
   "event": "NA QP",
   "source": "players",
   "init": 9907.9,
   "rating": 9750.2,
-  "w": 0,
-  "l": 2,
-  "mw": 1,
-  "ml": 4,
-  "games": 2
- },
- {
-  "team": "Dplus Esports",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9916.5,
-  "rating": 9749.0,
   "w": 0,
   "l": 2,
   "mw": 1,
@@ -1510,18 +1498,6 @@
   "mw": 1,
   "ml": 4,
   "games": 2
- },
- {
-  "team": "KIWOOM DRX",
-  "event": "Korea QP",
-  "source": "players",
-  "init": 9746.0,
-  "rating": 9736.0,
-  "w": 2,
-  "l": 2,
-  "mw": 4,
-  "ml": 5,
-  "games": 4
  },
  {
   "team": "TIME DO B3M",
@@ -1577,6 +1553,30 @@
   "source": "players",
   "init": 9890.8,
   "rating": 9678.9,
+  "w": 0,
+  "l": 2,
+  "mw": 1,
+  "ml": 4,
+  "games": 2
+ },
+ {
+  "team": "TROOPERS",
+  "event": "Oceania QP",
+  "source": "players",
+  "init": 9927.0,
+  "rating": 9674.7,
+  "w": 0,
+  "l": 2,
+  "mw": 0,
+  "ml": 4,
+  "games": 2
+ },
+ {
+  "team": "amenochihare",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9822.4,
+  "rating": 9657.6,
   "w": 0,
   "l": 2,
   "mw": 1,

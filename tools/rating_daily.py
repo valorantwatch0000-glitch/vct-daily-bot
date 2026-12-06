@@ -441,12 +441,36 @@ def roster_ids(tp) -> list:
     return ids
 
 
+def pool_2026(cfg: dict) -> dict:
+    """2026年のVCTイベント(kickoff.events)の選手成績を合算: player id -> (Rating, rounds)。"""
+    from bs4 import BeautifulSoup
+    pool = {}
+    for eid in cfg.get("kickoff", {}).get("events", []):
+        try:
+            st = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/event/stats/{eid}/"), "html.parser")
+        except Exception:  # noqa: BLE001
+            continue
+        for tr in st.select("table.st-table tbody tr"):
+            a, r_td, n_td = tr.select_one("a[href^='/player/']"), tr.select_one('td[data-col="rating"]'), tr.select_one('td[data-col="rnd"]')
+            if not (a and r_td and n_td):
+                continue
+            try:
+                r, n = float(r_td.get_text(strip=True)), int(n_td.get_text(strip=True))
+            except ValueError:
+                continue
+            acc = pool.setdefault(a["href"].split("/")[2], [0.0, 0])
+            acc[0], acc[1] = acc[0] + r * n, acc[1] + n
+    return {i: (w / n, n) for i, (w, n) in pool.items() if n > 0}
+
+
 def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     """選手統計(VLR event stats の Rating 2.0)から、暫定/未登録チームの初期値を作る。
     チーム値 = 全体平均との差 x scale。選手Rを rounds で重み付けし、shrink ラウンド分だけ平均へ寄せる。"""
     from bs4 import BeautifulSoup
     sp = cfg.get("stats_prior", {"scale": 2000, "shrink": 150})
     notes, have, seen = [], {nkey(t): t for t in priors}, set()
+    p26 = pool_2026(cfg)
+    m26 = (sum(r * n for r, n in p26.values()) / sum(n for _, n in p26.values())) if p26 else None
     for ev in cfg["events"]:
         if not ev.get("stats"):
             continue
@@ -483,25 +507,31 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                             ids = tids
                     except Exception:  # noqa: BLE001
                         pass
-                got = [stat[i] for i in ids if i in stat]
+                # 2026年VCT(トップ大会)で十分な試合数のある選手はその成績を優先(予選の弱い相手との成績で過小/過大評価しないため)
+                got = [((p26[i][0], min(p26[i][1], 600), m26) if (i in p26 and m26 is not None and p26[i][1] >= 200) else (*stat[i], mean)) for i in ids if i in stat or (i in p26 and m26 is not None and p26[i][1] >= 200)]
+                ids_have = {i for i in ids if i in stat or (i in p26 and m26 is not None and p26[i][1] >= 200)}
                 if need and len(got) < len(ids) and ids and nkey(team) in only:
-                    # イベント統計に載っていない選手: 個人ページの直近90日、無ければ通算で代用(ラウンドは上限300)
+                    # イベント統計に載っていない選手: 2026年VCTイベントの成績(その平均を基準)、無ければ個人ページの直近90日→通算(ラウンドは上限300)
                     used = 0
                     for i in ids:
-                        if i in stat:
+                        if i in ids_have:
+                            continue
+                        if i in p26 and m26 is not None:
+                            got.append((p26[i][0], min(p26[i][1], 600), m26))
+                            used += 1
                             continue
                         x = player_page_stat(i, PCACHE) or player_page_stat(i, PCACHE, "all")
                         if x:
-                            got.append((x[0], min(x[1], 300)))
+                            got.append((x[0], min(x[1], 300), mean))
                             used += 1
                     if used:
-                        notes.append(f"{ev['label']}: {team} は選手{used}人を個人ページで代用")
-                rn = sum(n for _, n in got)
+                        notes.append(f"{ev['label']}: {team} は選手{used}人を2026VCT成績/個人ページで代用")
+                rn = sum(n for _, n, _ in got)
                 if not got:
                     continue
-                adj = [((r * n + mean * sp["shrink"]) / (n + sp["shrink"]), n) for r, n in got]
+                adj = [((r * n + m * sp["shrink"]) / (n + sp["shrink"]) - m, n) for r, n, m in got]
                 tr_ = sum(a * n for a, n in adj) / sum(n for _, n in adj)
-                val = round(cfg["params"]["init"] + (tr_ - mean) * sp["scale"], 1)
+                val = round(cfg["params"]["init"] + tr_ * sp["scale"], 1)
                 if nkey(team) not in only:
                     continue  # 試合に出ていないチーム(オープン予選など)は表に入れない
                 old = have.get(nkey(team))
