@@ -248,5 +248,13 @@
    "FULL SENSE",
    "GAM Esports"
   ]
+ },
+ "region_strength": {
+  "events": [
+   2760,
+   2765,
+   2766
+  ],
+  "k": 40
  }
 }
