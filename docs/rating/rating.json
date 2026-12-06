@@ -980,6 +980,20 @@
   "region_adj": 135.7
  },
  {
+  "team": "REJECT",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9850.6,
+  "rating": 9817.3,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 2,
+  "games": 3,
+  "region": "Japan QP",
+  "region_adj": 11.8
+ },
+ {
   "team": "BRASIL2002",
   "event": "Brazil QP",
   "source": "players",
@@ -1064,6 +1078,20 @@
   "region_adj": 31.9
  },
  {
+  "team": "SCARZ",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9704.5,
+  "rating": 9787.7,
+  "w": 2,
+  "l": 1,
+  "mw": 5,
+  "ml": 3,
+  "games": 3,
+  "region": "Japan QP",
+  "region_adj": 11.8
+ },
+ {
   "team": "Chivas Esports",
   "event": "LATAM North QP",
   "source": "players",
@@ -1146,20 +1174,6 @@
   "games": 1,
   "region": "MENA QP",
   "region_adj": 1.1
- },
- {
-  "team": "REJECT",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9850.6,
-  "rating": 9749.5,
-  "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 2,
-  "games": 2,
-  "region": "Japan QP",
-  "region_adj": 11.8
  },
  {
   "team": "F9 EICAR",
@@ -1302,34 +1316,6 @@
   "region_adj": 31.9
  },
  {
-  "team": "SCARZ",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9704.5,
-  "rating": 9707.7,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
-  "ml": 3,
-  "games": 2,
-  "region": "Japan QP",
-  "region_adj": 11.8
- },
- {
-  "team": "FENNEL",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9718.8,
-  "rating": 9703.9,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
-  "ml": 3,
-  "games": 2,
-  "region": "Japan QP",
-  "region_adj": 11.8
- },
- {
   "team": "STREAMER ARENA",
   "event": "LATAM North QP",
   "source": "players",
@@ -1442,6 +1428,20 @@
   "region_adj": 31.9
  },
  {
+  "team": "FENNEL",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9718.8,
+  "rating": 9636.1,
+  "w": 1,
+  "l": 2,
+  "mw": 3,
+  "ml": 5,
+  "games": 3,
+  "region": "Japan QP",
+  "region_adj": 11.8
+ },
+ {
   "team": "WIP Esports",
   "event": "EU QP",
   "source": "players",
@@ -1524,20 +1524,6 @@
   "games": 3,
   "region": "LATAM South QP",
   "region_adj": 130.9
- },
- {
-  "team": "DetonatioN FocusMe",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9607.1,
-  "rating": 9594.5,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
-  "ml": 3,
-  "games": 2,
-  "region": "Japan QP",
-  "region_adj": 11.8
  },
  {
   "team": "Xora Esports",
@@ -1776,6 +1762,20 @@
   "games": 2,
   "region": "LATAM South QP",
   "region_adj": 130.9
+ },
+ {
+  "team": "DetonatioN FocusMe",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9607.1,
+  "rating": 9514.5,
+  "w": 1,
+  "l": 2,
+  "mw": 3,
+  "ml": 5,
+  "games": 3,
+  "region": "Japan QP",
+  "region_adj": 11.8
  },
  {
   "team": "Finishers",
