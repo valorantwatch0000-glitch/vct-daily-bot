@@ -96,6 +96,7 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
         dw, dl = wt * km(w) * (s - e), wt * km(l) * (s - e)
         if m.get("elim"):  # 敗退戦の負けは減点を少なくする(サッカーのFIFAランキングは敗退戦の負けを減点しない)
             dl *= float(prm.get("elim_loss_factor", 1.0))
+            dw *= float(prm.get("elim_gain_factor", 1.0))  # 勝者の加点も同じ割合にして、増減の合計が偏らないようにする
         log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else "") + (" 敗退戦" if m.get("elim") else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
         w["rating"] += dw
         l["rating"] -= dl
@@ -666,6 +667,13 @@ def main() -> int:
         prior_notes = stats_priors(CFG, priors, {nkey(x) for m in matches for x in (m["a"], m["b"])})
         print("\n".join(prior_notes))
     teams, log, unknown = replay(matches, priors)
+    shift = 0.0
+    if not selftest and PRM.get("normalize_mean") and teams:  # 全チームの平均を常に基準値(10000)にそろえる
+        shift = float(PRM["init"]) - sum(t["rating"] for t in teams.values()) / len(teams)
+        for t in teams.values():
+            t["rating"] += shift
+            t["init"] += shift
+        notes.append(f"平均を {PRM['init']} にそろえる補正: {shift:+.1f}")
     if selftest:
         exp = json.load(open(P("tests", "rating_expected.json"), encoding="utf8"))
         bad = [(t, round(teams[t]["rating"], 1), v) for t, v in exp.items() if abs(teams[t]["rating"] - v) > 0.6]
@@ -681,6 +689,9 @@ def main() -> int:
     today = now.astimezone(JST).date().isoformat()
     before = [d for d in sorted(hist) if d < today]
     prev = hist[before[-1]] if before else {}
+    if prev and PRM.get("normalize_mean"):  # 過去の履歴も同じ基準(平均=基準値)にそろえて、順位変動・増減を比べられるようにする
+        pm = sum(prev.values()) / len(prev)
+        prev = {k: v + float(PRM["init"]) - pm for k, v in prev.items()}
     notes += fetch_auto_logos(list(teams))
     page = build_page(teams, log, prev, now, notes, unknown)
     os.makedirs(P("docs", "rating"), exist_ok=True)

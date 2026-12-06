@@ -9,7 +9,9 @@
   "games2": 10,
   "round_weight": 0.5,
   "round_gain": 2.0,
-  "elim_loss_factor": 0.5
+  "elim_loss_factor": 0.5,
+  "elim_gain_factor": 0.5,
+  "normalize_mean": true
  },
  "events": [
   {
