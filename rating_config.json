@@ -11,7 +11,8 @@
   "round_gain": 2.0,
   "elim_loss_factor": 0.5,
   "elim_gain_factor": 0.5,
-  "normalize_mean": true
+  "normalize_mean": true,
+  "region_share": 0.3
  },
  "events": [
   {
@@ -203,5 +204,49 @@
    "weight": 0.5,
    "name": "OQ"
   }
+ },
+ "kickoff_regions": {
+  "Americas": [
+   "100 Thieves",
+   "G2 Esports",
+   "NRG",
+   "Sentinels",
+   "LOUD",
+   "MIBR",
+   "KRÜ Esports",
+   "LEVIATÁN"
+  ],
+  "China": [
+   "All Gamers",
+   "Bilibili Gaming",
+   "EDward Gaming",
+   "JD Gaming",
+   "Trace Esports",
+   "TYLOO",
+   "Weibo Gaming",
+   "Xi Lai Gaming",
+   "Dragon Ranger Gaming",
+   "Nova Esports"
+  ],
+  "EMEA": [
+   "Fnatic",
+   "Gentle Mates",
+   "Karmine Corp",
+   "Team Heretics",
+   "Team Liquid",
+   "Team Vitality",
+   "BBL Esports",
+   "FUT Esports"
+  ],
+  "Pacific": [
+   "Paper Rex",
+   "Rex Regum Qeon",
+   "Crazy Raccoon",
+   "ZETA DIVISION",
+   "Gen.G",
+   "T1",
+   "FULL SENSE",
+   "GAM Esports"
+  ]
  }
 }

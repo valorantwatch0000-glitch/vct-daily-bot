@@ -59,10 +59,12 @@ def series_result(sw: int, sl: int) -> float:
     return 0.5 + 0.5 * (sw - sl) / sw
 
 
-def replay(matches: list, priors: dict, prm: dict = PRM):
+def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None):
     """matches: dicts(ev, start, a, b, sa, sb), finished only. Returns (teams, log, unknown)."""
     alias = {nkey(t): t for t in priors}
     teams, unknown, log = {}, [], []
+    rg = region_of or {}  # nkey(team) -> 地域。地域をまたぐ試合の結果は、その地域の全チームの補正値に反映する
+    off, share = {}, float(prm.get("region_share", 0.0))
 
     def team(name, ev):
         c = alias.get(nkey(name))
@@ -90,7 +92,10 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
             ia = 0 if w is a else 1
             rw, rl = sum(x[ia] for x in rd), sum(x[1 - ia] for x in rd)
         s = final_value(sw, sl, rw, rl, prm)
-        e = 1 / (1 + 10 ** (-(w["rating"] - l["rating"]) / prm["div"]))
+        rwn, rln = rg.get(nkey(w["team"])), rg.get(nkey(l["team"]))
+        cross = bool(share and rwn and rln and rwn != rln)
+        ow, ol = (off.get(rwn, 0.0), off.get(rln, 0.0)) if cross else (0.0, 0.0)
+        e = 1 / (1 + 10 ** (-((w["rating"] + ow) - (l["rating"] + ol)) / prm["div"]))
         km = lambda t: prm["k"] * (prm["boost1"] if t["games"] < prm["games1"] else prm["boost2"] if t["games"] < prm["games2"] else 1.0)  # noqa: E731
         wt = float(m.get("wt", 1.0))  # 大会の重み(サッカーのEloのK値の大会別係数に相当)
         dw, dl = wt * km(w) * (s - e), wt * km(l) * (s - e)
@@ -98,6 +103,10 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
             dl *= float(prm.get("elim_loss_factor", 1.0))
             dw *= float(prm.get("elim_gain_factor", 1.0))  # 勝者の加点も同じ割合にして、増減の合計が偏らないようにする
         log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else "") + (" 敗退戦" if m.get("elim") else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
+        if cross:  # 加点・減点の一部(region_share)は両チームの地域全体の補正へ、残りをそのチームへ
+            off[rwn] = off.get(rwn, 0.0) + share * dw
+            off[rln] = off.get(rln, 0.0) - share * dl
+            dw, dl = dw * (1 - share), dl * (1 - share)
         w["rating"] += dw
         l["rating"] -= dl
         w["games"] += 1
@@ -108,6 +117,11 @@ def replay(matches: list, priors: dict, prm: dict = PRM):
         w["ml"] += sl
         l["mw"] += sl
         l["ml"] += sw
+    for t in teams.values():  # 表示するレート = チーム自身の値 + 所属地域の補正
+        t["region"] = rg.get(nkey(t["team"]), "")
+        t["region_adj"] = off.get(t["region"], 0.0)
+        t["rating"] += t["region_adj"]
+    replay.region_offsets = off
     return teams, log, unknown
 
 
@@ -666,7 +680,18 @@ def main() -> int:
         matches, notes = fetch_matches(CFG)
         prior_notes = stats_priors(CFG, priors, {nkey(x) for m in matches for x in (m["a"], m["b"])})
         print("\n".join(prior_notes))
-    teams, log, unknown = replay(matches, priors)
+    region_of = {}
+    if not selftest:
+        ev_region = {e["label"]: e.get("region") for e in CFG["events"]}
+        for t, v in priors.items():
+            if ev_region.get(v.get("event")):
+                region_of[nkey(t)] = ev_region[v["event"]]
+        for reg, names in CFG.get("kickoff_regions", {}).items():
+            for t in names:
+                region_of[nkey(t)] = reg
+    teams, log, unknown = replay(matches, priors, PRM, region_of)
+    if getattr(replay, "region_offsets", None):
+        notes.append("地域補正: " + ", ".join(f"{k} {v:+.1f}" for k, v in sorted(replay.region_offsets.items())))
     shift = 0.0
     if not selftest and PRM.get("normalize_mean") and teams:  # 全チームの平均を常に基準値(10000)にそろえる
         shift = float(PRM["init"]) - sum(t["rating"] for t in teams.values()) / len(teams)
