@@ -59,51 +59,114 @@ def series_result(sw: int, sl: int) -> float:
     return 0.5 + 0.5 * (sw - sl) / sw
 
 
-def league_strength(cfg: dict) -> tuple[dict, list]:
-    """2026年の国際大会(Masters・Champions)で、地域(Americas/EMEA/Pacific/China)の代表が地域をまたいで戦った結果から、
-    地域ごとの強さ(Elo。平均0)を出す。チームの地域は、2026年の各リーグのイベントページ(タイトルの地域名)に載るチーム一覧から引く。"""
+COUNTRY_GROUP = {
+    "NA QP": ["United States", "Canada"],
+    "Brazil QP": ["Brazil"],
+    "LATAM North QP": ["Mexico", "Colombia", "Costa Rica", "Guatemala", "Panama", "Dominican Republic", "Puerto Rico", "Venezuela", "El Salvador", "Honduras", "Nicaragua", "Cuba", "Jamaica"],
+    "LATAM South QP": ["Argentina", "Chile", "Peru", "Uruguay", "Bolivia", "Paraguay", "Ecuador"],
+    "Türkiye QP": ["Türkiye", "Turkey"],
+    "MENA QP": ["Saudi Arabia", "United Arab Emirates", "Egypt", "Jordan", "Kuwait", "Qatar", "Morocco", "Tunisia", "Algeria", "Iraq", "Lebanon", "Bahrain", "Oman", "Libya", "Palestine", "Syria"],
+    "Korea QP": ["South Korea", "Korea, Republic of", "Korea"],
+    "Japan QP": ["Japan"],
+    "Oceania QP": ["Australia", "New Zealand"],
+    "South Asia QP": ["India", "Pakistan", "Bangladesh", "Nepal", "Sri Lanka", "Bhutan", "Maldives"],
+    "SEA QP": ["Singapore", "Indonesia", "Thailand", "Philippines", "Vietnam", "Malaysia", "Hong Kong", "Taiwan", "Cambodia", "Myanmar", "Laos", "Brunei", "Macau"],
+    "China": ["China"],
+}
+EUROPE = ["Europe", "United Kingdom", "France", "Germany", "Spain", "Italy", "Poland", "Sweden", "Denmark", "Norway", "Finland", "Netherlands", "Belgium", "Portugal", "Russia", "Ukraine", "Czechia", "Czech Republic", "Romania", "Bulgaria", "Serbia", "Greece", "Croatia", "Hungary", "Austria", "Switzerland", "Ireland", "Estonia", "Latvia", "Lithuania", "Slovakia", "Slovenia", "Israel", "Kazakhstan", "Georgia", "Armenia", "Azerbaijan", "Iceland", "Belarus", "Bosnia and Herzegovina", "North Macedonia", "Albania", "Montenegro", "Cyprus", "Malta", "Luxembourg", "Moldova", "Kosovo"]
+LEAGUE_OF_GROUP = {"NA QP": "Americas", "Brazil QP": "Americas", "LATAM North QP": "Americas", "LATAM South QP": "Americas",
+                   "EU QP": "EMEA", "Türkiye QP": "EMEA", "MENA QP": "EMEA", "Korea QP": "Pacific", "Japan QP": "Pacific",
+                   "Oceania QP": "Pacific", "South Asia QP": "Pacific", "SEA QP": "Pacific", "China": "China"}
+
+
+def country_group(country: str) -> str:
+    c = (country or "").strip()
+    for g, names in COUNTRY_GROUP.items():
+        if c in names:
+            return g
+    return "EU QP" if c in EUROPE else ""
+
+
+def league_strength(cfg: dict) -> tuple[dict, dict, dict, list]:
+    """2026年の国際大会(Masters・Champions)で、地域をまたいで戦った結果から地域の強さを出す。
+    2段階: リーグ地域(Americas/EMEA/Pacific/China)と、より細かい地域(NA・Brazil・Korea など = 予選ごとの単位。チームの国で決める)。
+    チームの強さ = リーグ地域 + 細かい地域。リーグが違う試合は両方に半分ずつ、同じリーグ内で細かい地域が違う試合は細かい地域に反映する。
+    返り値: (リーグの強さ, 細かい地域の強さ, チーム→細かい地域, メモ)"""
     from bs4 import BeautifulSoup
     rs = cfg.get("region_strength")
     if not rs:
-        return {}, []
-    notes, team_reg = [], {}
+        return {}, {}, {}, []
+    notes, team_reg, links = [], {}, {}
     for eid in list(cfg.get("kickoff", {}).get("events", [])) + list(cfg.get("kickoff", {}).get("link_events", [])):
-        if eid in rs["events"]:
-            continue
         try:
             eh = BeautifulSoup(vb.fetch_html(vb.event_url(eid).replace("/matches", "")), "html.parser")
+            for a in eh.select("a.event-team-name"):
+                if a.get("href", "").startswith("/team/"):
+                    links.setdefault(nkey(" ".join(a.get_text().split())), a["href"])
+            if eid in rs["events"]:
+                continue
             title = (eh.title.get_text() if eh.title else "") + " " + " ".join(h.get_text(" ") for h in eh.select("h1"))
             m = re.search(r"\b(Americas|EMEA|China|Pacific)\b", title)
-            if not m:
-                continue
-            for a in eh.select("a.event-team-name"):
-                team_reg.setdefault(nkey(" ".join(a.get_text().split())), m.group(1))
+            if m:
+                for a in eh.select("a.event-team-name"):
+                    team_reg.setdefault(nkey(" ".join(a.get_text().split())), m.group(1))
         except Exception:  # noqa: BLE001
             continue
+    ccache = load("rating_team_country.json", {})
+
+    def group_of(team: str) -> str:
+        k = nkey(team)
+        if k not in ccache and k in links:
+            try:
+                sp = BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + links[k]), "html.parser")
+                el = sp.select_one(".team-header-country")
+                ccache[k] = " ".join(el.get_text().split()) if el else ""
+            except Exception:  # noqa: BLE001
+                pass
+        return country_group(ccache.get(k, ""))
+
     evs = [dict(id=str(i), label=f"intl {i}", stage=None, tier="S+") for i in rs["events"]]
     ms, mn = fetch_matches(dict(CFG, events=evs))
     notes += mn
-    R = {"Americas": 0.0, "EMEA": 0.0, "Pacific": 0.0, "China": 0.0}
-    n = skipped = 0
+    RL = {"Americas": 0.0, "EMEA": 0.0, "Pacific": 0.0, "China": 0.0}
+    RS = {g: 0.0 for g in COUNTRY_GROUP}
+    RS["EU QP"] = 0.0
+    nl = ns = skipped = 0
     for m in sorted(ms, key=lambda x: x["start"]):
         if m["sa"] == m["sb"]:
             continue
         w, l, sw, sl = (m["a"], m["b"], m["sa"], m["sb"]) if m["sa"] > m["sb"] else (m["b"], m["a"], m["sb"], m["sa"])
-        rw, rl = team_reg.get(nkey(w)), team_reg.get(nkey(l))
-        if not rw or not rl:
+        gw, gl = group_of(w), group_of(l)
+        lw, ll = LEAGUE_OF_GROUP.get(gw) or team_reg.get(nkey(w)), LEAGUE_OF_GROUP.get(gl) or team_reg.get(nkey(l))
+        if not (gw and gl and lw and ll):
             skipped += 1
             continue
-        if rw == rl:
+        if gw == gl:
             continue
-        e = 1 / (1 + 10 ** (-(R[rw] - R[rl]) / PRM["div"]))
+        e = 1 / (1 + 10 ** (-((RL[lw] + RS[gw]) - (RL[ll] + RS[gl])) / PRM["div"]))
         d = float(rs.get("k", 40)) * (final_value(sw, sl, None, None, PRM) - e)
-        R[rw] += d
-        R[rl] -= d
-        n += 1
-    mean = sum(R.values()) / len(R)
-    R = {k: v - mean for k, v in R.items()}
-    notes.append(f"地域の強さ(国際大会 地域間{n}試合, 地域不明{skipped}試合): " + ", ".join(f"{k} {v:+.0f}" for k, v in sorted(R.items(), key=lambda kv: -kv[1])))
-    return R, notes
+        if lw != ll:
+            RL[lw] += d / 2
+            RL[ll] -= d / 2
+            RS[gw] += d / 2
+            RS[gl] -= d / 2
+            nl += 1
+        else:
+            RS[gw] += d
+            RS[gl] -= d
+            ns += 1
+    json.dump(ccache, open(P("rating_team_country.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    ml = sum(RL.values()) / len(RL)
+    RL = {k: v - ml for k, v in RL.items()}
+    for lg in RL:  # 細かい地域の値は、同じリーグ内の平均が0になるようにそろえる(リーグ全体の強さはリーグ側が持つ)
+        gs = [g for g, l_ in LEAGUE_OF_GROUP.items() if l_ == lg]
+        mm = sum(RS[g] for g in gs) / len(gs)
+        for g in gs:
+            RS[g] -= mm
+    notes.append(f"地域の強さ(国際大会 地域間{nl}試合+同リーグ内{ns}試合, 不明{skipped}試合): リーグ " + ", ".join(f"{k} {v:+.0f}" for k, v in sorted(RL.items(), key=lambda kv: -kv[1])))
+    notes.append("細かい地域: " + ", ".join(f"{k} {v:+.0f}" for k, v in sorted(RS.items(), key=lambda kv: -kv[1])))
+    team_group = {k: country_group(v) for k, v in ccache.items() if country_group(v)}
+    return RL, RS, team_group, notes
 
 
 def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None, base_off=None):
@@ -738,14 +801,16 @@ def main() -> int:
                 region_of[nkey(t)] = reg
     base_off = {}
     if not selftest and CFG.get("region_strength"):
-        strength, sn = league_strength(CFG)
+        RL, RS, team_group, sn = league_strength(CFG)
         notes += sn
-        for e in CFG["events"]:  # 予選のグループ(NA QP など)は、所属するリーグ地域の強さから始める
-            if e.get("region") in strength:
-                base_off[e["label"]] = strength[e["region"]]
-        for reg in CFG.get("kickoff_regions", {}):
-            if reg in strength:
-                base_off[reg] = strength[reg]
+        for t in priors:  # Kickoff直接などのチームも、国で決めた細かい地域のグループに入れる
+            k = nkey(t)
+            if region_of.get(k) in (None, "Americas", "EMEA", "Pacific", "China") and team_group.get(k):
+                region_of[k] = team_group[k]
+        for g, lg in LEAGUE_OF_GROUP.items():
+            base_off[g] = RL.get(lg, 0.0) + RS.get(g, 0.0)
+        for lg in RL:  # 国が分からないチームは、リーグ全体の値
+            base_off.setdefault(lg, RL[lg])
     teams, log, unknown = replay(matches, priors, PRM, region_of, base_off)
     if getattr(replay, "region_offsets", None):
         notes.append("地域補正: " + ", ".join(f"{k} {v:+.1f}" for k, v in sorted(replay.region_offsets.items())))
