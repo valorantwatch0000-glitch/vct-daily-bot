@@ -281,6 +281,7 @@ def is_elim(stage: str, ev: dict) -> bool:
 
 
 UPCOMING: list = []
+ALLM: list = []  # 全試合(TBD含む)。ブラケット後半の予想用
 
 
 def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
@@ -311,6 +312,7 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
         for idx, m in enumerate(ms):
             if sf and not sf.search(m.stage or ""):
                 continue  # 例: オープン予選のステージを除外し、Closed Qualifier 相当だけ数える
+            ALLM.append(dict(ev=ev["label"], stage=m.stage or "", a=m.a, b=m.b, start=m.start, done=bool(m.done), live=bool(m.live), sa=m.sa, sb=m.sb))
             if not m.done and not m.live and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):  # これからの試合(勝率予想用)
                 UPCOMING.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or ""))
             if only_upcoming:
@@ -526,12 +528,78 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         seen_u.add(ka)
         pa = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / PRM["div"]))
         upc.append(dict(u, pa=pa))
+    # Lower Final / Grand Final は、直前まで対戦カードが決まらない。親の試合の2チームの平均レートで予想する
+    def pool_avg(pool):
+        rs = [teams[x]["rating"] for x in pool if x in teams]
+        return (sum(rs) / len(rs)) if rs else None
+
+    def known(x):
+        return x if x and not vb.is_tbd(x) and x in teams else None
+
+    by_ev: dict = {}
+    for m in ALLM:
+        by_ev.setdefault(m["ev"], []).append(m)
+    for evn, ms_ in by_ev.items():
+        def find(pat, excl=None):
+            c = [m for m in ms_ if re.search(pat, m["stage"], re.I) and not (excl and re.search(excl, m["stage"], re.I))]
+            return sorted(c, key=lambda m: m["start"])
+        uf = (find(r"Upper (Final|Finals)") or [None])[-1]
+        lrs = find(r"Lower (Round|Semi)", r"Final")
+        lf = (find(r"Lower Final") or [None])[-1]
+        gf = (find(r"Grand Final") or [None])[-1]
+
+        def teams_of(m):
+            return [x for x in (m["a"], m["b"]) if known(x)] if m else []
+
+        def pending(m):
+            return bool(m) and not m["done"] and not m["live"]
+
+        g_uf = teams_of(uf) if pending(uf) else []
+        lr = next((m for m in reversed(lrs) if lf is None or m["start"] <= lf["start"]), None)
+        g_lr = teams_of(lr) if pending(lr) else []
+        derived = []
+        if pending(lf) and (not known(lf["a"]) or not known(lf["b"])):
+            sa, sb = ([lf["a"]] if known(lf["a"]) else None), ([lf["b"]] if known(lf["b"]) else None)
+            if sa is None and sb is None:
+                sa, sb = g_uf, g_lr
+            elif sa is None or sb is None:
+                grp = g_uf if g_uf and not g_lr else g_lr if g_lr and not g_uf else []
+                if sa is None:
+                    sa = grp
+                else:
+                    sb = grp
+            derived.append((lf, sa, sb, "Upper Final敗者" if g_uf else "", "Lower勝者" if g_lr else ""))
+        if pending(gf) and (not known(gf["a"]) or not known(gf["b"])):
+            lf_pool = (teams_of(lf) + g_uf + g_lr) if pending(lf) else []
+            sa, sb = ([gf["a"]] if known(gf["a"]) else None), ([gf["b"]] if known(gf["b"]) else None)
+            if sa is None and sb is None:
+                sa, sb = (g_uf if pending(uf) else []), lf_pool
+            elif sa is None or sb is None:
+                grp = lf_pool if pending(lf) else g_uf
+                if sa is None:
+                    sa = grp
+                else:
+                    sb = grp
+            derived.append((gf, sa, sb, "Upper Final勝者", "Lower Final勝者"))
+        for m, sa, sb, la, lb in derived:
+            ra, rb = (pool_avg(sa) if sa else None), (pool_avg(sb) if sb else None)
+            if ra is None or rb is None or m["start"] < now_utc - dt.timedelta(hours=1):
+                continue
+
+            def lab(side, tag):
+                if len(side) == 1:
+                    return side[0]
+                return f'{tag}(候補{len(side)}チームの平均: {" / ".join(side)})'
+
+            pa = 1 / (1 + 10 ** (-(ra - rb) / PRM["div"]))
+            upc.append(dict(ev=evn, start=m["start"], a=lab(sa, la or "未定"), b=lab(sb, lb or "未定"), stage=m["stage"] + "・平均レートで予想", pa=pa, fake=True))
+    upc.sort(key=lambda x: x["start"])
     upc = upc[:40]
     ul = "".join(
         f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l">{H.escape(x["ev"])}<small> {H.escape(x["stage"])}</small></td>'
         f'<td class="{"up" if x["pa"] >= 0.5 else "fl"}">{x["pa"]*100:.0f}%</td>'
-        f'<td class="l"><div class="tm">{logo_html(x["a"])}<div>{H.escape(x["a"])}</div></div></td>'
-        f'<td class="l"><div class="tm">{logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td>'
+        f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["a"]) > 30 else logo_html(x["a"])}<div>{H.escape(x["a"])}</div></div></td>'
+        f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["b"]) > 30 else logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td>'
         f'<td class="{"up" if x["pa"] < 0.5 else "fl"}">{(1-x["pa"])*100:.0f}%</td></tr>' for x in upc)
     up_html = (f'<h2>これからの試合 勝率予想</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th>勝率</th><th class="l">チームA</th><th class="l">チームB</th><th>勝率</th></tr></thead><tbody>{ul}</tbody></table>'
                if ul else "")
