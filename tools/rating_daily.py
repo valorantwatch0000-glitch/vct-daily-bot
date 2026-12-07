@@ -280,7 +280,10 @@ def is_elim(stage: str, ev: dict) -> bool:
     return bool(re.search(r"Quarterfinals|Semifinals|Finals?\b|Round of \d+", st, re.I)) and not sm
 
 
-def fetch_matches(cfg: dict) -> tuple[list, list]:
+UPCOMING: list = []
+
+
+def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
     out, notes = [], []
     for ev in cfg["events"]:
         try:
@@ -308,6 +311,10 @@ def fetch_matches(cfg: dict) -> tuple[list, list]:
         for idx, m in enumerate(ms):
             if sf and not sf.search(m.stage or ""):
                 continue  # 例: オープン予選のステージを除外し、Closed Qualifier 相当だけ数える
+            if not m.done and not m.live and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):  # これからの試合(勝率予想用)
+                UPCOMING.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or ""))
+            if only_upcoming:
+                continue
             if m.done and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):
                 href = hrefs[idx] if idx < len(hrefs) else None
                 rd = fetch_rounds(href, ROUNDS) if href else None
@@ -507,6 +514,27 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l">{H.escape(x["ev"])}</td>'
         f'<td class="l"><b>{H.escape(x["w"])}</b> {x["score"]} {H.escape(x["l"])}</td><td>{x["exp"]*100:.0f}%</td>'
         f'<td class="up">+{x["dw"]:,.0f}</td><td class="dn">{x["dl"]:,.0f}</td></tr>' for x in recent)
+    upc, seen_u = [], set()
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    for u in sorted(UPCOMING, key=lambda x: x["start"]):
+        ka = (nkey(u["a"]), nkey(u["b"]), u["start"])
+        if ka in seen_u or u["start"] < now_utc - dt.timedelta(hours=1):
+            continue
+        ta, tb = teams.get(u["a"]), teams.get(u["b"])
+        if not ta or not tb:
+            continue
+        seen_u.add(ka)
+        pa = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / PRM["div"]))
+        upc.append(dict(u, pa=pa))
+    upc = upc[:40]
+    ul = "".join(
+        f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l">{H.escape(x["ev"])}<small> {H.escape(x["stage"])}</small></td>'
+        f'<td class="{"up" if x["pa"] >= 0.5 else "fl"}">{x["pa"]*100:.0f}%</td>'
+        f'<td class="l"><div class="tm">{logo_html(x["a"])}<div>{H.escape(x["a"])}</div></div></td>'
+        f'<td class="l"><div class="tm">{logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td>'
+        f'<td class="{"up" if x["pa"] < 0.5 else "fl"}">{(1-x["pa"])*100:.0f}%</td></tr>' for x in upc)
+    up_html = (f'<h2>これからの試合 勝率予想</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th>勝率</th><th class="l">チームA</th><th class="l">チームB</th><th>勝率</th></tr></thead><tbody>{ul}</tbody></table>'
+               if ul else "")
     btn = '<button class="on" data-ev="">すべて</button>' + "".join(f'<button data-ev="{H.escape(e)}">{H.escape(e)}</button>' for e in events)
     nt = "".join(f"<li>{H.escape(n)}</li>" for n in notes)
     warn = f'<li>初期値が未登録で暫定(10000)のチーム: {H.escape(", ".join(unknown))}</li>' if unknown else ""
@@ -516,8 +544,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
 <div class="bar"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div>
 <table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
-<h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
-<ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
+{up_html}<h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
+<ul class="note"><li>勝率予想は、現在のレート(地域補正を含む)の差から期待勝率の式で計算した、シリーズ全体の勝率。大会が始まる前の対戦カードは、組み合わせが確定したものだけ表示。</li><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
 <li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
@@ -790,6 +818,9 @@ def main() -> int:
         matches, notes = fetch_matches(CFG)
         prior_notes = stats_priors(CFG, priors, {nkey(x) for m in matches for x in (m["a"], m["b"])})
         print("\n".join(prior_notes))
+    if not selftest and CFG.get("predict_events"):  # Kickoff など、これから行われる大会の試合(勝率予想だけに使う)
+        _, pn = fetch_matches(dict(CFG, events=CFG["predict_events"]), only_upcoming=True)
+        notes += pn
     region_of = {}
     if not selftest:
         ev_region = {e["label"]: e["label"] for e in CFG["events"]}  # 予選ごと(NA QP, Brazil QP, ...)を1つの「地域」として扱う
