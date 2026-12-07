@@ -688,5 +688,25 @@
   "prior": 9927.3,
   "event": "Korea QP",
   "source": "players"
+ },
+ "Team Secret x BOOM": {
+  "prior": 10000.0,
+  "event": "SEA QP",
+  "source": "provisional"
+ },
+ "Xipto Esports": {
+  "prior": 10000.0,
+  "event": "SEA QP",
+  "source": "provisional"
+ },
+ "GODX": {
+  "prior": 10000.0,
+  "event": "SEA QP",
+  "source": "provisional"
+ },
+ "Oasis Gaming": {
+  "prior": 10000.0,
+  "event": "SEA QP",
+  "source": "provisional"
  }
 }
