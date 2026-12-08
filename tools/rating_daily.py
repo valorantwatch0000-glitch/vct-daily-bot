@@ -466,9 +466,9 @@ def _badge(tier: str, text: str, title: str = "", force: str = "") -> str:
 
 def board_2026(team: str, fallback: str) -> str:
     """ロゴボードの2026最高結果バッジ(ティア+地域略称+結果)。ボードに無ければVLRの結果を中立の色で出す。"""
-    k = nkey(team)
+    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team))}
     for key, (cl, tx) in _bs().get("res", {}).items():
-        if nkey(key) == k:
+        if nkey(key) in ks:
             tier = "A+" if ("LCQ" in tx and "Play-In" not in tx) else {"c": "S+", "m": "S+", "v": "S", "t1": "A", "lq": "A+", "t2": "B"}.get(cl, "")
             t = tx
             for f, to in _ABR:
@@ -481,21 +481,22 @@ def board_2026(team: str, fallback: str) -> str:
 
 def board_kickoff(team: str) -> str:
     """ロゴボードの2027年の現状バッジ(ティア+段階)。"""
-    bs, k = _bs(), nkey(team)
-    note = next((v for key, v in bs.get("notes", {}).items() if nkey(key) == k), "")
+    bs = _bs()
+    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team))}
+    note = next((v for key, v in bs.get("notes", {}).items() if nkey(key) in ks), "")
     parts = [p for p in note.split(" / ") if p]
     stage, cl = None, ""
     for p in parts:
         c = "lcq" if re.search(r"LCQ 進出|LATAM Final", p) else "qp" if re.match(r"QP", p) else "cq" if re.match(r"CQ", p) else "ko" if re.search(r"Kickoff|Cups", p) else ""
         if c and (not stage or (c == "lcq" and cl != "lcq")):
             stage, cl = p, c
-    if not stage and any(nkey(x) == k for x in bs.get("P", [])):
+    if not stage and any(nkey(x) in ks for x in bs.get("P", [])):
         stage, cl = "Kickoff 参加", "ko"
     if stage:
         return _badge({"ko": "S", "lcq": "A+", "qp": "A", "cq": "B+"}[cl], stage, "2027年")
-    if any(nkey(x) == k for x in bs.get("W", [])):
+    if any(nkey(x) in ks for x in bs.get("W", [])):
         return _badge("", "Kickoff 不参加", "2027年")
-    if any(nkey(x) == k for x in bs.get("N", [])):
+    if any(nkey(x) in ks for x in bs.get("N", [])):
         return _badge("", "2027選外", "2027年")
     return ""
 
