@@ -40,7 +40,7 @@
   "source": "kickoff"
  },
  "All Gamers": {
-  "prior": 10957.2,
+  "prior": 10957.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -55,12 +55,12 @@
   "source": "kickoff"
  },
  "JD Gaming": {
-  "prior": 10894.6,
+  "prior": 10894.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Trace Esports": {
-  "prior": 10789.5,
+  "prior": 10789.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -721,6 +721,16 @@
  },
  "Fancy United Esports": {
   "prior": 9967.9,
+  "event": "SEA QP",
+  "source": "players"
+ },
+ "Sharper Esports": {
+  "prior": 9950.3,
+  "event": "SEA QP",
+  "source": "players"
+ },
+ "Jade Lions": {
+  "prior": 9923.8,
   "event": "SEA QP",
   "source": "players"
  }

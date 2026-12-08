@@ -1,145 +1,147 @@
 ﻿rank,team,event,rating,initial,wins,losses,map_wins,map_losses
-1,Sentinels,Kickoff直接(2026選手成績),10974,10855,0,0,0,0
-2,LEVIATÁN,Kickoff直接(2026選手成績),10966,10835,0,0,0,0
-3,G2 Esports,Kickoff直接(2026選手成績),10924,10788,0,0,0,0
-4,100 Thieves,Kickoff直接(2026選手成績),10888,10753,0,0,0,0
-5,MIBR,Kickoff直接,10814,10696,0,0,0,0
-6,KRÜ Esports,Kickoff直接,10814,10696,0,0,0,0
-7,Paper Rex,Kickoff直接(2026選手成績),10808,10803,0,0,0,0
-8,NRG,Kickoff直接(2026選手成績),10800,10664,0,0,0,0
-9,LOUD,Kickoff直接(2026選手成績),10797,10679,0,0,0,0
-10,T1,Kickoff直接(2026選手成績),10780,10740,0,0,0,0
-11,Fnatic,Kickoff直接(2026選手成績),10760,10759,0,0,0,0
-12,Gen.G,Kickoff直接(2026選手成績),10757,10742,0,0,0,0
-13,Crazy Raccoon,Kickoff直接(2026選手成績),10745,10730,0,0,0,0
-14,Gentle Mates,Kickoff直接(2026選手成績),10738,10706,0,0,0,0
-15,Team Heretics,Kickoff直接,10728,10696,0,0,0,0
-16,Team Liquid,Kickoff直接,10728,10696,0,0,0,0
-17,Karmine Corp,Kickoff直接(2026選手成績),10711,10679,0,0,0,0
-18,Rex Regum Qeon,Kickoff直接,10711,10696,0,0,0,0
-19,GAM Esports,Kickoff直接,10711,10696,0,0,0,0
-20,Team Vitality,Kickoff直接(2026選手成績),10710,10678,0,0,0,0
-21,FUT Esports,Kickoff直接(2026選手成績),10703,10730,0,0,0,0
-22,All Gamers,Kickoff直接(2026選手成績),10628,10763,0,0,0,0
-23,FULL SENSE,Kickoff直接(2026選手成績),10617,10612,0,0,0,0
-24,ZETA DIVISION,Kickoff直接(2026選手成績),10593,10578,0,0,0,0
-25,BBL Esports,Kickoff直接(2026選手成績),10581,10609,0,0,0,0
-26,Bilibili Gaming,Kickoff直接(2026選手成績),10566,10701,0,0,0,0
-27,JD Gaming,Kickoff直接(2026選手成績),10566,10701,0,0,0,0
-28,EDward Gaming,Kickoff直接,10561,10696,0,0,0,0
-29,TYLOO,Kickoff直接,10561,10696,0,0,0,0
-30,Xi Lai Gaming,Kickoff直接,10561,10696,0,0,0,0
-31,Nova Esports,Kickoff直接(2026選手成績),10533,10668,0,0,0,0
-32,2Game Esports,Brazil QP,10527,9749,6,0,13,3
-33,Dragon Ranger Gaming,Kickoff直接(2026選手成績),10524,10659,0,0,0,0
-34,Leones,LATAM North QP,10506,9761,5,0,11,1
-35,Trace Esports,Kickoff直接(2026選手成績),10460,10595,0,0,0,0
-36,Weibo Gaming,Kickoff直接(2026選手成績),10414,10549,0,0,0,0
-37,Galatasaray Esports,Türkiye QP,10322,9703,5,0,11,1
-38,ENVY,NA QP,10285,9727,4,2,12,8
-39,Shopify Rebellion Black,NA QP,10279,9761,7,1,16,6
-40,YFP,NA QP,10276,9675,5,1,12,7
-41,Barça eSports,EU QP,10231,9754,5,1,12,3
-42,9z Globant,LATAM South QP,10227,9667,5,1,12,3
-43,ELEVATE,Brazil QP,10179,9704,5,3,14,10
-44,Revenant XSpark,South Asia QP,10159,9727,4,0,9,2
-45,Cloud9,NA QP,10157,9737,3,2,7,4
-46,CGN Esports,EU QP,10150,9728,4,2,11,6
-47,Eintracht Frankfurt,EU QP,10126,9705,3,1,6,3
-48,EL LEGADO,LATAM South QP,10105,9708,4,2,10,6
-49,VARREL,Korea QP,10090,9812,4,1,11,4
-50,Nongshim RedForce,Korea QP,10059,9835,3,1,7,6
-51,Team Solid,Brazil QP,10055,9735,4,2,8,7
-52,Bonkers,Oceania QP,10042,9734,2,1,6,3
-53,FUEGO,LATAM North QP,10028,9792,4,2,9,7
-54,Eternal Fire,Türkiye QP,10017,9796,4,2,9,6
-55,Murash Gaming,Japan QP,10009,9698,2,0,4,1
-56,Manticore,Brazil QP,9978,9832,1,2,4,4
-57,Natus Vincere Junior,EU QP,9953,9683,3,1,7,5
-58,SÓ TEM VELHO,Brazil QP,9944,9668,2,2,6,4
-59,University War,LATAM South QP,9934,9689,3,2,6,7
-60,Enterprise Esports,EU QP,9910,9902,2,3,7,7
-61,Not Outdone Anywhere,Korea QP,9900,9706,3,2,7,5
-62,Contra,LATAM North QP,9891,9762,3,3,8,8
-63,Xipto Esports,SEA QP,9879,9714,1,0,2,0
-64,Oasis Gaming,SEA QP,9878,9716,1,0,2,0
-65,Fancy United Esports,SEA QP,9872,9774,1,0,2,1
-66,Winthrop University,NA QP,9872,9824,1,2,2,4
-67,MIR,EU QP,9872,9699,3,3,8,7
-68,Mafiosos,Brazil QP,9869,9697,5,3,12,8
-69,ARG.MIX,LATAM South QP,9867,9641,2,3,6,6
-70,Oafs,NA QP,9863,9651,4,3,9,7
-71,Kryon Esports,South Asia QP,9858,9723,4,2,10,7
-72,SIGN Esports,South Asia QP,9854,9704,2,2,5,4
-73,QT DIG∞,Japan QP,9849,9691,2,0,4,2
-74,SCARZ,Japan QP,9826,9696,3,1,7,4
-75,Joblife,EU QP,9821,9851,2,3,5,6
-76,FlyQuest,NA QP,9815,9773,1,2,3,5
-77,Arashi,Brazil QP,9809,9791,1,2,3,4
-78,Fluxo W7M,Brazil QP,9806,9677,3,2,6,6
-79,Chivas Esports,LATAM North QP,9795,9821,2,3,5,6
-80,Maryville University,NA QP,9779,9762,1,2,2,4
-81,MeatZn,Oceania QP,9778,9690,3,1,7,5
-82,F9 EICAR,EU QP,9777,9722,4,3,9,9
-83,505,LATAM North QP,9763,9782,1,2,2,4
-84,GIANTX,EU QP,9760,9885,1,3,4,6
-85,TRAMITE,LATAM South QP,9754,9820,1,2,2,4
-86,GodLike Esports,South Asia QP,9750,9755,2,2,5,6
-87,STREAMER ARENA,LATAM North QP,9748,9835,1,2,3,5
-88,Wildcard,NA QP,9746,9733,2,3,6,7
-89,Mandatory,EU QP,9744,9803,5,2,11,8
-90,Mix My Miks,MENA QP,9743,9690,2,0,5,3
-91,No Org No Problem,MENA QP,9742,9730,1,1,4,4
-92,UCAM Esports Club,EU QP,9733,9716,3,2,6,7
-93,ARRANCA DREAMS,Brazil QP,9731,9771,1,2,3,5
-94,REJECT,Japan QP,9725,9760,2,2,5,4
-95,BRASIL2002,Brazil QP,9723,9662,2,3,6,7
-96,Masterclass,NA QP,9720,9738,0,2,1,4
-97,MALAJUNTA,LATAM South QP,9707,9790,0,2,0,4
-98,counterfeit,NA QP,9706,9676,3,3,6,6
-99,ToBe Gaming,Korea QP,9687,9741,1,2,3,4
-100,SaD Esports,NA QP,9683,9721,1,2,2,5
-101,Next,Brazil QP,9681,9650,3,3,7,9
-102,KIWOOM DRX,Korea QP,9680,9717,2,2,4,5
-103,WIP Esports,EU QP,9679,9766,2,3,5,8
-104,Beşiktaş Esports,Türkiye QP,9677,9717,1,2,4,4
-105,GANGUE,Brazil QP,9673,9761,0,2,1,4
-106,Master Bank,Brazil QP,9670,9737,1,2,2,4
-107,Gamax Esports,MENA QP,9670,9697,0,1,1,2
-108,Yellow Dragon Gaming,NA QP,9669,9714,0,2,1,4
-109,GOC Esports,South Asia QP,9667,9699,1,2,3,4
-110,QoR,NA QP,9660,9731,2,3,5,7
-111,Shopify Rebellion Gold,NA QP,9643,9688,0,2,1,4
-112,Squirtle Rangers,LATAM North QP,9639,9724,0,2,1,4
-113,Xora Esports,NA QP,9635,9706,0,2,1,4
-114,fracasados ny,LATAM South QP,9633,9691,1,2,2,4
-115,M&M,SEA QP,9630,9719,0,1,1,2
-116,Trigon Titans,Türkiye QP,9626,9724,1,2,3,4
-117,FENNEL,Japan QP,9626,9712,1,2,3,5
-118,For You,Korea QP,9620,9720,0,2,1,4
-119,Stallions Esports,MENA QP,9619,9653,0,1,1,2
-120,TIME DO B3M,Brazil QP,9619,9677,0,2,1,4
-121,30 Attack,Korea QP,9615,9702,1,2,2,4
-122,Aurora Gaming,EU QP,9601,9770,0,3,3,6
-123,PCIFIC Esports,Türkiye QP,9590,9567,3,3,7,8
-124,Piranhas do Caribe,Brazil QP,9585,9697,0,2,1,4
-125,Dplus Esports,Korea QP,9579,9676,0,2,1,4
-126,GODX,SEA QP,9571,9724,0,1,0,2
-127,KRÜ BLAZE,LATAM South QP,9565,9742,0,2,0,4
-128,DetonatioN FocusMe,Japan QP,9563,9661,1,2,3,5
-129,Finishers,Oceania QP,9559,9656,1,2,3,4
-130,Pixel Lumina,EU QP,9554,9735,1,3,3,6
-131,0 intelecto,Brazil QP,9545,9677,0,2,0,4
-132,Old School Kr3w,LATAM North QP,9541,9687,0,2,0,4
-133,LFT,Japan QP,9535,9651,0,2,2,4
-134,Team Secret x BOOM,SEA QP,9526,9682,0,1,0,2
-135,La Masia,EU QP,9524,9784,1,3,3,7
-136,Trigger Point Esports,South Asia QP,9507,9719,1,2,2,5
-137,TROOPERS,Oceania QP,9478,9731,0,2,0,4
-138,ZEXAR ESPORTS,South Asia QP,9474,9703,0,2,1,4
-139,amenochihare,Japan QP,9474,9643,0,2,1,4
-140,RANKERS,South Asia QP,9471,9662,0,2,1,4
-141,Misa Esports,Türkiye QP,9398,9632,0,2,1,4
-142,Fire Flux Esports,Türkiye QP,9395,9719,2,3,4,8
-143,xXxMasterProMegaTeamxXx,EU QP,9268,9713,0,3,0,6
-144,team apanthe,Türkiye QP,9094,9455,0,2,0,4
+1,Sentinels,Kickoff直接(2026選手成績),10977,10859,0,0,0,0
+2,LEVIATÁN,Kickoff直接(2026選手成績),10969,10838,0,0,0,0
+3,G2 Esports,Kickoff直接(2026選手成績),10927,10792,0,0,0,0
+4,100 Thieves,Kickoff直接(2026選手成績),10892,10756,0,0,0,0
+5,MIBR,Kickoff直接,10818,10699,0,0,0,0
+6,KRÜ Esports,Kickoff直接,10818,10699,0,0,0,0
+7,Paper Rex,Kickoff直接(2026選手成績),10811,10806,0,0,0,0
+8,NRG,Kickoff直接(2026選手成績),10803,10668,0,0,0,0
+9,LOUD,Kickoff直接(2026選手成績),10800,10682,0,0,0,0
+10,T1,Kickoff直接(2026選手成績),10783,10743,0,0,0,0
+11,Fnatic,Kickoff直接(2026選手成績),10764,10762,0,0,0,0
+12,Gen.G,Kickoff直接(2026選手成績),10760,10746,0,0,0,0
+13,Crazy Raccoon,Kickoff直接(2026選手成績),10748,10733,0,0,0,0
+14,Gentle Mates,Kickoff直接(2026選手成績),10741,10709,0,0,0,0
+15,Team Heretics,Kickoff直接,10731,10699,0,0,0,0
+16,Team Liquid,Kickoff直接,10731,10699,0,0,0,0
+17,Karmine Corp,Kickoff直接(2026選手成績),10714,10682,0,0,0,0
+18,Rex Regum Qeon,Kickoff直接,10714,10699,0,0,0,0
+19,GAM Esports,Kickoff直接,10714,10699,0,0,0,0
+20,Team Vitality,Kickoff直接(2026選手成績),10713,10682,0,0,0,0
+21,FUT Esports,Kickoff直接(2026選手成績),10706,10734,0,0,0,0
+22,All Gamers,Kickoff直接(2026選手成績),10632,10766,0,0,0,0
+23,FULL SENSE,Kickoff直接(2026選手成績),10621,10616,0,0,0,0
+24,ZETA DIVISION,Kickoff直接(2026選手成績),10596,10581,0,0,0,0
+25,BBL Esports,Kickoff直接(2026選手成績),10584,10612,0,0,0,0
+26,Bilibili Gaming,Kickoff直接(2026選手成績),10569,10704,0,0,0,0
+27,JD Gaming,Kickoff直接(2026選手成績),10569,10704,0,0,0,0
+28,EDward Gaming,Kickoff直接,10564,10699,0,0,0,0
+29,TYLOO,Kickoff直接,10564,10699,0,0,0,0
+30,Xi Lai Gaming,Kickoff直接,10564,10699,0,0,0,0
+31,Nova Esports,Kickoff直接(2026選手成績),10536,10671,0,0,0,0
+32,2Game Esports,Brazil QP,10531,9752,6,0,13,3
+33,Dragon Ranger Gaming,Kickoff直接(2026選手成績),10527,10662,0,0,0,0
+34,Leones,LATAM North QP,10509,9765,5,0,11,1
+35,Trace Esports,Kickoff直接(2026選手成績),10464,10599,0,0,0,0
+36,Weibo Gaming,Kickoff直接(2026選手成績),10418,10553,0,0,0,0
+37,Galatasaray Esports,Türkiye QP,10325,9707,5,0,11,1
+38,ENVY,NA QP,10289,9730,4,2,12,8
+39,Shopify Rebellion Black,NA QP,10282,9765,7,1,16,6
+40,YFP,NA QP,10280,9678,5,1,12,7
+41,Barça eSports,EU QP,10234,9757,5,1,12,3
+42,9z Globant,LATAM South QP,10231,9670,5,1,12,3
+43,ELEVATE,Brazil QP,10182,9708,5,3,14,10
+44,Revenant XSpark,South Asia QP,10163,9730,4,0,9,2
+45,Cloud9,NA QP,10161,9740,3,2,7,4
+46,CGN Esports,EU QP,10154,9731,4,2,11,6
+47,Eintracht Frankfurt,EU QP,10129,9708,3,1,6,3
+48,EL LEGADO,LATAM South QP,10109,9712,4,2,10,6
+49,VARREL,Korea QP,10093,9816,4,1,11,4
+50,Nongshim RedForce,Korea QP,10063,9839,3,1,7,6
+51,Team Solid,Brazil QP,10058,9738,4,2,8,7
+52,Bonkers,Oceania QP,10046,9737,2,1,6,3
+53,FUEGO,LATAM North QP,10031,9795,4,2,9,7
+54,Eternal Fire,Türkiye QP,10020,9799,4,2,9,6
+55,Murash Gaming,Japan QP,10012,9702,2,0,4,1
+56,Manticore,Brazil QP,9982,9835,1,2,4,4
+57,Natus Vincere Junior,EU QP,9957,9686,3,1,7,5
+58,SÓ TEM VELHO,Brazil QP,9948,9672,2,2,6,4
+59,Xipto Esports,SEA QP,9945,9717,2,0,4,1
+60,University War,LATAM South QP,9938,9692,3,2,6,7
+61,Enterprise Esports,EU QP,9914,9905,2,3,7,7
+62,Not Outdone Anywhere,Korea QP,9904,9710,3,2,7,5
+63,Contra,LATAM North QP,9895,9765,3,3,8,8
+64,Fancy United Esports,SEA QP,9876,9777,1,0,2,1
+65,Winthrop University,NA QP,9875,9827,1,2,2,4
+66,MIR,EU QP,9875,9703,3,3,8,7
+67,Mafiosos,Brazil QP,9873,9701,5,3,12,8
+68,ARG.MIX,LATAM South QP,9870,9645,2,3,6,6
+69,Oafs,NA QP,9866,9654,4,3,9,7
+70,Kryon Esports,South Asia QP,9862,9727,4,2,10,7
+71,SIGN Esports,South Asia QP,9857,9708,2,2,5,4
+72,QT DIG∞,Japan QP,9852,9694,2,0,4,2
+73,SCARZ,Japan QP,9829,9699,3,1,7,4
+74,Joblife,EU QP,9824,9854,2,3,5,6
+75,Oasis Gaming,SEA QP,9820,9719,1,1,3,2
+76,FlyQuest,NA QP,9818,9776,1,2,3,5
+77,Jade Lions,SEA QP,9814,9733,1,0,2,1
+78,Arashi,Brazil QP,9813,9794,1,2,3,4
+79,Fluxo W7M,Brazil QP,9809,9680,3,2,6,6
+80,Chivas Esports,LATAM North QP,9798,9824,2,3,5,6
+81,Maryville University,NA QP,9783,9765,1,2,2,4
+82,MeatZn,Oceania QP,9782,9693,3,1,7,5
+83,F9 EICAR,EU QP,9781,9725,4,3,9,9
+84,505,LATAM North QP,9766,9785,1,2,2,4
+85,GIANTX,EU QP,9763,9889,1,3,4,6
+86,TRAMITE,LATAM South QP,9758,9823,1,2,2,4
+87,GodLike Esports,South Asia QP,9753,9758,2,2,5,6
+88,STREAMER ARENA,LATAM North QP,9751,9838,1,2,3,5
+89,Wildcard,NA QP,9749,9737,2,3,6,7
+90,Mandatory,EU QP,9748,9806,5,2,11,8
+91,Mix My Miks,MENA QP,9747,9693,2,0,5,3
+92,No Org No Problem,MENA QP,9745,9733,1,1,4,4
+93,UCAM Esports Club,EU QP,9736,9720,3,2,6,7
+94,ARRANCA DREAMS,Brazil QP,9734,9774,1,2,3,5
+95,REJECT,Japan QP,9728,9763,2,2,5,4
+96,BRASIL2002,Brazil QP,9726,9665,2,3,6,7
+97,Masterclass,NA QP,9723,9742,0,2,1,4
+98,MALAJUNTA,LATAM South QP,9711,9793,0,2,0,4
+99,counterfeit,NA QP,9709,9679,3,3,6,6
+100,ToBe Gaming,Korea QP,9691,9744,1,2,3,4
+101,Sharper Esports,SEA QP,9688,9760,0,1,1,2
+102,SaD Esports,NA QP,9686,9725,1,2,2,5
+103,Next,Brazil QP,9684,9654,3,3,7,9
+104,KIWOOM DRX,Korea QP,9684,9721,2,2,4,5
+105,WIP Esports,EU QP,9682,9770,2,3,5,8
+106,Beşiktaş Esports,Türkiye QP,9680,9720,1,2,4,4
+107,GANGUE,Brazil QP,9677,9765,0,2,1,4
+108,Master Bank,Brazil QP,9674,9740,1,2,2,4
+109,Gamax Esports,MENA QP,9673,9701,0,1,1,2
+110,Yellow Dragon Gaming,NA QP,9672,9717,0,2,1,4
+111,GOC Esports,South Asia QP,9670,9703,1,2,3,4
+112,QoR,NA QP,9664,9734,2,3,5,7
+113,Shopify Rebellion Gold,NA QP,9647,9691,0,2,1,4
+114,Squirtle Rangers,LATAM North QP,9642,9727,0,2,1,4
+115,Xora Esports,NA QP,9638,9710,0,2,1,4
+116,fracasados ny,LATAM South QP,9636,9694,1,2,2,4
+117,M&M,SEA QP,9634,9722,0,1,1,2
+118,Trigon Titans,Türkiye QP,9630,9727,1,2,3,4
+119,FENNEL,Japan QP,9630,9715,1,2,3,5
+120,For You,Korea QP,9624,9723,0,2,1,4
+121,Stallions Esports,MENA QP,9623,9657,0,1,1,2
+122,TIME DO B3M,Brazil QP,9623,9680,0,2,1,4
+123,30 Attack,Korea QP,9619,9705,1,2,2,4
+124,Aurora Gaming,EU QP,9604,9773,0,3,3,6
+125,PCIFIC Esports,Türkiye QP,9593,9571,3,3,7,8
+126,Piranhas do Caribe,Brazil QP,9589,9700,0,2,1,4
+127,Dplus Esports,Korea QP,9583,9680,0,2,1,4
+128,GODX,SEA QP,9574,9727,0,1,0,2
+129,KRÜ BLAZE,LATAM South QP,9569,9745,0,2,0,4
+130,DetonatioN FocusMe,Japan QP,9566,9665,1,2,3,5
+131,Finishers,Oceania QP,9562,9659,1,2,3,4
+132,Pixel Lumina,EU QP,9558,9738,1,3,3,6
+133,0 intelecto,Brazil QP,9548,9680,0,2,0,4
+134,Old School Kr3w,LATAM North QP,9545,9691,0,2,0,4
+135,LFT,Japan QP,9538,9654,0,2,2,4
+136,Team Secret x BOOM,SEA QP,9529,9685,0,1,0,2
+137,La Masia,EU QP,9528,9787,1,3,3,7
+138,Trigger Point Esports,South Asia QP,9510,9723,1,2,2,5
+139,TROOPERS,Oceania QP,9482,9734,0,2,0,4
+140,ZEXAR ESPORTS,South Asia QP,9478,9706,0,2,1,4
+141,amenochihare,Japan QP,9477,9646,0,2,1,4
+142,RANKERS,South Asia QP,9474,9665,0,2,1,4
+143,Misa Esports,Türkiye QP,9401,9636,0,2,1,4
+144,Fire Flux Esports,Türkiye QP,9399,9722,2,3,4,8
+145,xXxMasterProMegaTeamxXx,EU QP,9271,9716,0,3,0,6
+146,team apanthe,Türkiye QP,9098,9458,0,2,0,4
