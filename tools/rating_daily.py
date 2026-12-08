@@ -653,7 +653,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         ds = "–" if d is None else ("±0" if abs(d) < 0.5 else f"{'▲' if d > 0 else '▼'}{abs(d):,.0f}")
         prov = '<span class="prov">暫定</span>' if t["source"] == "provisional" else ""
         rows.append(
-            f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
+            f'<tr data-ev="{H.escape(LEAGUE_OF_GROUP.get(t.get("region", ""), t.get("region", "")))}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
             f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
@@ -754,7 +754,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         f'<td class="{"up" if x["pa"] < 0.5 else "fl"}">{(1-x["pa"])*100:.0f}%</td></tr>' for x in upc)
     up_html = (f'<h2>これからの試合 勝率予想</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th>勝率</th><th class="l">チームA</th><th class="l">チームB</th><th>勝率</th></tr></thead><tbody>{ul}</tbody></table>'
                if ul else "")
-    btn = '<button class="on" data-ev="">すべて</button>' + "".join(f'<button data-ev="{H.escape(e)}">{H.escape(e)}</button>' for e in events)
+    btn = '<button class="on" data-ev="">すべて</button>' + "".join(f'<button data-ev="{e}">{e}</button>' for e in ("Americas", "EMEA", "Pacific", "China"))
     nt = "".join(f"<li>{H.escape(n)}</li>" for n in notes)
     warn = f'<li>初期値が未登録で暫定(10000)のチーム: {H.escape(", ".join(unknown))}</li>' if unknown else ""
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
