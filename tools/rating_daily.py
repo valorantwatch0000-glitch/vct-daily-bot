@@ -469,6 +469,8 @@ def board_2026(team: str, fallback: str) -> str:
     k = nkey(team)
     for key, (cl, tx) in _bs().get("res", {}).items():
         if nkey(key) == k:
+            if cl not in ("c", "m", "v"):
+                continue
             tier = "A+" if ("LCQ" in tx and "Play-In" not in tx) else {"c": "S+", "m": "S+", "v": "S", "t1": "A", "lq": "A+", "t2": "B"}.get(cl, "")
             t = tx
             for f, to in _ABR:
@@ -476,7 +478,9 @@ def board_2026(team: str, fallback: str) -> str:
             t = t.replace("Challengers", "CL").replace("Pro Q ", "OQ ").replace("Regional Finals", "Finals")
             t = re.sub(r"(Stage|Split) (?=\d)", "S", t)
             return _badge(tier, t, "2026年の最高結果", "bm" if cl == "m" else "")
-    return _badge("", fallback, "2026年の最高結果(VLR)") if fallback else "–"
+    if re.match(r"(Valorant Champions|Valorant Masters|VCT 2026)", fallback) and "Challengers" not in fallback:
+        return _badge("", fallback.replace("VCT 2026: ", ""), "2026年の最高結果(VLR)")
+    return "–"
 
 
 def board_kickoff(team: str) -> str:
@@ -655,7 +659,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         rows.append(
             f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
-            f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "").replace("VCT 2026: ", ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
+            f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
     recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
     rl = "".join(
