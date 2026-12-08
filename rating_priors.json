@@ -170,24 +170,24 @@
   "source": "kickoff"
  },
  "Team Secret x BOOM": {
-  "prior": 10000.0,
+  "prior": 9875.9,
   "event": "SEA QP",
-  "source": "provisional"
+  "source": "players"
  },
  "Xipto Esports": {
-  "prior": 10000.0,
+  "prior": 9907.6,
   "event": "SEA QP",
-  "source": "provisional"
+  "source": "players"
  },
  "GODX": {
-  "prior": 10000.0,
+  "prior": 9917.8,
   "event": "SEA QP",
-  "source": "provisional"
+  "source": "players"
  },
  "Oasis Gaming": {
-  "prior": 10000.0,
+  "prior": 9909.8,
   "event": "SEA QP",
-  "source": "provisional"
+  "source": "players"
  },
  "Eintracht Frankfurt": {
   "prior": 9899.1,
@@ -430,7 +430,7 @@
   "source": "players"
  },
  "2Game Esports": {
-  "prior": 10075.0,
+  "prior": 9942.7,
   "event": "Brazil QP",
   "source": "players"
  },
@@ -440,7 +440,7 @@
   "source": "players"
  },
  "Fluxo W7M": {
-  "prior": 10048.4,
+  "prior": 9870.7,
   "event": "Brazil QP",
   "source": "players"
  },
@@ -450,17 +450,17 @@
   "source": "players"
  },
  "Next": {
-  "prior": 9983.4,
+  "prior": 9844.3,
   "event": "Brazil QP",
   "source": "players"
  },
  "SÓ TEM VELHO": {
-  "prior": 10087.8,
+  "prior": 9862.4,
   "event": "Brazil QP",
   "source": "players"
  },
  "Team Solid": {
-  "prior": 10098.3,
+  "prior": 9928.8,
   "event": "Brazil QP",
   "source": "players"
  },
@@ -470,17 +470,17 @@
   "source": "players"
  },
  "Cloud9": {
-  "prior": 10110.0,
+  "prior": 9930.9,
   "event": "NA QP",
   "source": "players"
  },
  "counterfeit": {
-  "prior": 9979.2,
+  "prior": 9870.1,
   "event": "NA QP",
   "source": "players"
  },
  "ENVY": {
-  "prior": 10130.2,
+  "prior": 9920.6,
   "event": "NA QP",
   "source": "players"
  },
@@ -490,12 +490,12 @@
   "source": "players"
  },
  "FUEGO": {
-  "prior": 10072.0,
+  "prior": 9985.9,
   "event": "LATAM North QP",
   "source": "players"
  },
  "Chivas Esports": {
-  "prior": 10060.3,
+  "prior": 10014.6,
   "event": "LATAM North QP",
   "source": "players"
  },
@@ -510,27 +510,27 @@
   "source": "players"
  },
  "QoR": {
-  "prior": 10054.6,
+  "prior": 9925.1,
   "event": "NA QP",
   "source": "players"
  },
  "Oafs": {
-  "prior": 10064.8,
+  "prior": 9844.9,
   "event": "NA QP",
   "source": "players"
  },
  "YFP": {
-  "prior": 10033.3,
+  "prior": 9869.0,
   "event": "NA QP",
   "source": "players"
  },
  "Wildcard": {
-  "prior": 10028.7,
+  "prior": 9927.4,
   "event": "NA QP",
   "source": "players"
  },
  "BRASIL2002": {
-  "prior": 10035.7,
+  "prior": 9856.0,
   "event": "Brazil QP",
   "source": "players"
  },
@@ -540,7 +540,7 @@
   "source": "players"
  },
  "ELEVATE": {
-  "prior": 10098.7,
+  "prior": 9898.3,
   "event": "Brazil QP",
   "source": "players"
  },
@@ -555,7 +555,7 @@
   "source": "players"
  },
  "Mafiosos": {
-  "prior": 10042.3,
+  "prior": 9891.4,
   "event": "Brazil QP",
   "source": "players"
  },
@@ -580,7 +580,7 @@
   "source": "players"
  },
  "Shopify Rebellion Black": {
-  "prior": 10140.6,
+  "prior": 9955.5,
   "event": "NA QP",
   "source": "players"
  },
@@ -620,7 +620,7 @@
   "source": "players"
  },
  "Contra": {
-  "prior": 9953.5,
+  "prior": 9955.9,
   "event": "LATAM North QP",
   "source": "players"
  },
@@ -630,7 +630,7 @@
   "source": "players"
  },
  "University War": {
-  "prior": 10077.4,
+  "prior": 9882.9,
   "event": "LATAM South QP",
   "source": "players"
  },
@@ -645,17 +645,17 @@
   "source": "players"
  },
  "ARG.MIX": {
-  "prior": 10122.6,
+  "prior": 9835.2,
   "event": "LATAM South QP",
   "source": "players"
  },
  "9z Globant": {
-  "prior": 9957.8,
+  "prior": 9860.7,
   "event": "LATAM South QP",
   "source": "players"
  },
  "EL LEGADO": {
-  "prior": 10027.0,
+  "prior": 9902.2,
   "event": "LATAM South QP",
   "source": "players"
  },
@@ -710,7 +710,7 @@
   "source": "players"
  },
  "Leones": {
-  "prior": 10112.8,
+  "prior": 9955.5,
   "event": "LATAM North QP",
   "source": "players"
  }
