@@ -396,6 +396,94 @@ def fetch_auto_logos(team_names: list) -> list:
     return notes
 
 
+def parse_placements(html: str) -> list:
+    """VLR チームページの Event Placements を [(年, 大会名, [(ステージ, 順位文字列)])] にする。"""
+    from bs4 import BeautifulSoup
+
+    out = []
+    for a in BeautifulSoup(html, "html.parser").select("a.team-event-item"):
+        divs = [" ".join(d.get_text(" ").split()) for d in a.find_all("div", recursive=False)]
+        yr = divs[-1] if divs else ""
+        top = a.find("div")
+        nd = top.find("div") if top else None
+        name = " ".join(nd.get_text(" ").split()) if nd else (divs[0] if divs else "")
+        name = re.sub(r"\s*(Main Event|Playoffs?|Group Stage|Play-Ins?)\s*[–-].*$", "", name).strip()
+        ser = []
+        for sp in a.select("span.team-event-item-series"):
+            tx = re.sub(r"\$[\d,]+", "", " ".join(sp.get_text(" ").split())).strip()
+            m = re.match(r"(.*?)\s*[–-]\s*(\d+(?:st|nd|rd|th)(?:\s*[–-]\s*\d+(?:st|nd|rd|th))?)\s*$", tx)
+            if m:
+                ser.append((m.group(1).strip(), m.group(2).replace(" ", "")))
+        out.append((yr, name, ser))
+    return out
+
+
+def _place_no(p: str) -> int:
+    m = re.match(r"(\d+)", p)
+    return int(m.group(1)) if m else 99
+
+
+def best_result(items: list, year: str = "2026"):
+    """その年の最高結果(Champions > Masters > Kickoff > Stage > その他、同格は順位)。"""
+    best = None
+    for yr, name, ser in items:
+        if yr != year or not ser:
+            continue
+        n = name.lower()
+        imp = 100 if "champions" in n else 80 if "masters" in n else 55 if ("kickoff" in n or "stage" in n) else 30 if ("challengers" in n or "ascension" in n or "game changers" not in n and "vct" in n) else 10
+        main = [x for x in ser if re.search(r"main|playoff|final|bracket", x[0], re.I)] or ser
+        st, pl = min(main, key=lambda x: _place_no(x[1]))
+        sc = imp * 100 - _place_no(pl)
+        if best is None or sc > best[0]:
+            best = (sc, name, pl)
+    return None if best is None else f"{best[1]} {best[2]}"
+
+
+def kickoff_result(items: list):
+    for yr, name, ser in items:
+        if yr == "2027" and "kickoff" in name.lower():
+            if not ser:
+                return "出場"
+            st, pl = min(ser, key=lambda x: _place_no(x[1]))
+            return pl
+    return None
+
+
+def fetch_placements(team_names: list) -> dict:
+    """各チームの2026最高結果と2027 Kickoff結果を VLR チームページから取得(3日キャッシュ、1回60チームまで)。"""
+    from bs4 import BeautifulSoup
+
+    cache = load("rating_team_results.json", {})
+    now = dt.datetime.now(dt.timezone.utc)
+    stale = []
+    for t in team_names:
+        c = cache.get(nkey(t))
+        if not c or (now - dt.datetime.fromisoformat(c["ts"])).days >= 3:
+            stale.append(t)
+    if stale:
+        links = {}
+        srcs = [vb.event_url(ev["id"]).replace("/matches", "") for ev in CFG["events"]]
+        srcs += [vb.event_url(e).replace("/matches", "") for e in list(CFG.get("kickoff", {}).get("events", [])) + list(CFG.get("kickoff", {}).get("link_events", []))]
+        for u in srcs:
+            try:
+                for a in BeautifulSoup(vb.fetch_html(u), "html.parser").select("a.event-team-name"):
+                    if a.get("href", "").startswith("/team/"):
+                        links.setdefault(nkey(" ".join(a.get_text().split())), a["href"])
+            except Exception:  # noqa: BLE001
+                continue
+        for t in stale[:60]:
+            href = links.get(nkey(t))
+            if not href:
+                continue
+            try:
+                items = parse_placements(vb.fetch_html("https://www.vlr.gg" + href))
+                cache[nkey(t)] = dict(ts=now.isoformat(), best26=best_result(items) or "", k27=kickoff_result(items) or "")
+            except Exception:  # noqa: BLE001
+                continue
+        json.dump(cache, open(P("rating_team_results.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    return cache
+
+
 def logo_html(team: str) -> str:
     """Small inline logo (max 88px, so the page stays light). Falls back to the bot's initials circle."""
     if team in _LOGO_CACHE:
@@ -462,6 +550,7 @@ td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:c
 .lg img{max-width:36px;max-height:36px;object-fit:contain}
 .ph{font-weight:900;color:#7c8696}.ph span{font-size:14px!important}
 .rt{font-size:20px;font-weight:900}.mv{font-weight:800;font-size:13px}.up{color:#4cc98a}.dn{color:#ff6b78}.fl{color:#a3adb8}
+.res{font-size:12px;color:#b8c0cc;white-space:nowrap}
 .prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
 .note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
 h2{font-size:17px;margin:28px 0 8px}
@@ -477,6 +566,9 @@ document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 
 
 GUIDE = " / ".join(f"{k}({v['name']}) ×{v['weight']:g}" for k, v in CFG.get("tiers", {}).items())
+
+
+RESULTS: dict = {}
 
 
 def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list, unknown: list) -> str:
@@ -510,7 +602,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         rows.append(
             f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
-            f'<td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
+            f'<td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "–")}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "") or "–")}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
     recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
     rl = "".join(
@@ -612,7 +704,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
 <div class="bar"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div>
-<table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 {up_html}<h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
 <ul class="note"><li>勝率予想は、現在のレート(地域補正を含む)の差から期待勝率の式で計算した、シリーズ全体の勝率。大会が始まる前の対戦カードは、組み合わせが確定したものだけ表示。</li><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
@@ -998,6 +1090,8 @@ def main() -> int:
         pm = sum(prev.values()) / len(prev)
         prev = {k: v + float(PRM["init"]) - pm for k, v in prev.items()}
     notes += fetch_auto_logos(list(teams))
+    global RESULTS
+    RESULTS = fetch_placements(list(teams))
     page = build_page(teams, log, prev, now, notes, unknown)
     os.makedirs(P("docs", "rating"), exist_ok=True)
     open(P("docs", "rating", "index.html"), "w", encoding="utf8").write(page)
