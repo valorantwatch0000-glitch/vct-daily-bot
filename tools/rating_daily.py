@@ -449,19 +449,54 @@ def kickoff_result(items: list):
     return None
 
 
-def board_kickoff(team: str) -> str:
-    """ロゴボードの2027年の現状(board_status.json)をそのまま使う。"""
-    bs = load("board_status.json", {})
+_ABR = [("LATAM North (LAN)", "LAN"), ("LATAM South (LAS)", "LAS"), ("North America", "NA"), ("South Asia", "SA"), ("Rest of SEA", "RoSEA"),
+        ("NORTH//EAST", "N//E"), ("Americas", "AMER"), ("Pacific", "PAC"), ("China", "CN"), ("Brazil", "BR"), ("Japan", "JP"), ("Korea", "KR"),
+        ("Türkiye", "TR"), ("Indonesia", "ID"), ("Philippines", "PH"), ("Vietnam", "VN"), ("Thailand", "TH"), ("Oceania", "OCE"), ("Europe", "EU"),
+        ("France", "FR"), ("Spain", "ES"), ("Qualifier Playoffs", "QP"), ("Qualifier", "Q")]
+
+
+def _bs():
+    return load("board_status.json", {})
+
+
+def _badge(tier: str, text: str, title: str = "", force: str = "") -> str:
+    cls = force or {"S+": "bc", "S": "bv", "A+": "bp", "A": "ba", "B+": "bb", "B": "bt"}.get(tier, "bn")
+    return f'<span class="bd {cls}" title="{H.escape(title)}">{H.escape((tier + " " if tier else "") + text)}</span>'
+
+
+def board_2026(team: str, fallback: str) -> str:
+    """ロゴボードの2026最高結果バッジ(ティア+地域略称+結果)。ボードに無ければVLRの結果を中立の色で出す。"""
     k = nkey(team)
-    if any(nkey(x) == k for x in bs.get("P", [])):
-        return "Kickoff 本戦(パートナー)"
-    for key, v in bs.get("notes", {}).items():
+    for key, (cl, tx) in _bs().get("res", {}).items():
         if nkey(key) == k:
-            return v
+            tier = "A+" if ("LCQ" in tx and "Play-In" not in tx) else {"c": "S+", "m": "S+", "v": "S", "t1": "A", "lq": "A+", "t2": "B"}.get(cl, "")
+            t = tx
+            for f, to in _ABR:
+                t = t.replace(f, to)
+            t = t.replace("Challengers", "CL").replace("Pro Q ", "OQ ").replace("Regional Finals", "Finals")
+            t = re.sub(r"(Stage|Split) (?=\d)", "S", t)
+            return _badge(tier, t, "2026年の最高結果", "bm" if cl == "m" else "")
+    return _badge("", fallback, "2026年の最高結果(VLR)") if fallback else "–"
+
+
+def board_kickoff(team: str) -> str:
+    """ロゴボードの2027年の現状バッジ(ティア+段階)。"""
+    bs, k = _bs(), nkey(team)
+    note = next((v for key, v in bs.get("notes", {}).items() if nkey(key) == k), "")
+    parts = [p for p in note.split(" / ") if p]
+    stage, cl = None, ""
+    for p in parts:
+        c = "lcq" if re.search(r"LCQ 進出|LATAM Final", p) else "qp" if re.match(r"QP", p) else "cq" if re.match(r"CQ", p) else "ko" if re.search(r"Kickoff|Cups", p) else ""
+        if c and (not stage or (c == "lcq" and cl != "lcq")):
+            stage, cl = p, c
+    if not stage and any(nkey(x) == k for x in bs.get("P", [])):
+        stage, cl = "Kickoff 参加", "ko"
+    if stage:
+        return _badge({"ko": "S", "lcq": "A+", "qp": "A", "cq": "B+"}[cl], stage, "2027年")
     if any(nkey(x) == k for x in bs.get("W", [])):
-        return "Kickoff 不参加"
+        return _badge("", "Kickoff 不参加", "2027年")
     if any(nkey(x) == k for x in bs.get("N", [])):
-        return "2027選外"
+        return _badge("", "2027選外", "2027年")
     return ""
 
 
@@ -566,7 +601,9 @@ td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:c
 .lg img{max-width:36px;max-height:36px;object-fit:contain}
 .ph{font-weight:900;color:#7c8696}.ph span{font-size:14px!important}
 .rt{font-size:20px;font-weight:900}.mv{font-weight:800;font-size:13px}.up{color:#4cc98a}.dn{color:#ff6b78}.fl{color:#a3adb8}
-.res{font-size:12px;color:#b8c0cc;white-space:nowrap}
+.res{font-size:12px;white-space:nowrap}
+.bd{display:inline-block;border-radius:4px 10px 4px 10px;padding:3px 8px;font:700 12px/1.3 sans-serif;color:#fff;border:2px solid transparent}
+.bc{color:#2a1a00;background:linear-gradient(135deg,#ffe27a,#f0a500);border-color:#b07800}.bm{background:#7a35b8;border-color:#7a35b8}.bv{background:#c8243a;border-color:#8f1627}.bp{background:#e07b00;border-color:#a65a00}.ba{color:#2a2200;background:#f2c200;border-color:#a88900}.bb{background:#3f8f2a;border-color:#2c6a1c}.bt{background:#2563c9;border-color:#1a4a9c}.bn{color:#ddd;background:transparent;border-color:#667}
 .prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
 .note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
 h2{font-size:17px;margin:28px 0 8px}
@@ -618,7 +655,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         rows.append(
             f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
-            f'<td class="opt l res">{H.escape((RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "–").replace("VCT 2026: ", ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "") or board_kickoff(t["team"]) or "–")}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
+            f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "").replace("VCT 2026: ", ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
     recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
     rl = "".join(
