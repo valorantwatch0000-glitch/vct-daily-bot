@@ -713,5 +713,15 @@
   "prior": 9955.5,
   "event": "LATAM North QP",
   "source": "players"
+ },
+ "M&M": {
+  "prior": 9913.1,
+  "event": "SEA QP",
+  "source": "players"
+ },
+ "Fancy United Esports": {
+  "prior": 9967.9,
+  "event": "SEA QP",
+  "source": "players"
  }
 }
