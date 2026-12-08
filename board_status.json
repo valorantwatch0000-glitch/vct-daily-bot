@@ -196,5 +196,431 @@
 "ATC TEAM": "CQ 5-6位",
 "VALO 5 WAKTU": "CQ 5-6位",
 "FREE RR": "CQ 5-6位"
+},
+"res": {
+"LOUD": [
+"c",
+"Champions 優勝"
+],
+"Team Vitality": [
+"c",
+"Champions 準優勝"
+],
+"100 Thieves": [
+"c",
+"Champions 3位"
+],
+"G2 Esports": [
+"c",
+"Champions 4位"
+],
+"NRG": [
+"m",
+"Masters Santiago 3位"
+],
+"T1": [
+"c",
+"Champions 5-6位"
+],
+"Paper Rex": [
+"m",
+"Masters Santiago 準優勝"
+],
+"FUT Esports": [
+"m",
+"Masters London 5-6位"
+],
+"Team Liquid": [
+"c",
+"Champions 9-12位"
+],
+"Karmine Corp": [
+"c",
+"Champions 9-12位"
+],
+"JD Gaming": [
+"c",
+"Champions 13-16位"
+],
+"EDward Gaming": [
+"m",
+"Masters London 3位"
+],
+"TYLOO": [
+"c",
+"Champions 13-16位"
+],
+"LEVIATÁN": [
+"m",
+"Masters London 優勝"
+],
+"Xi Lai Gaming": [
+"m",
+"Masters London 5-6位"
+],
+"Team Heretics": [
+"m",
+"Masters London 7-8位"
+],
+"Dragon Ranger Gaming": [
+"m",
+"Masters London 11-12位"
+],
+"FULL SENSE": [
+"m",
+"Masters London 11-12位"
+],
+"All Gamers": [
+"m",
+"Masters Santiago 5-6位"
+],
+"BBL Esports": [
+"m",
+"Masters Santiago 5-6位"
+],
+"Gentle Mates": [
+"m",
+"Masters Santiago 7-8位"
+],
+"MIBR": [
+"v",
+"Americas Kickoff 4位"
+],
+"Sentinels": [
+"v",
+"Americas Kickoff 9-10位"
+],
+"KRÜ Esports": [
+"v",
+"Americas Stage 1 5-6位"
+],
+"Fnatic": [
+"v",
+"EMEA Kickoff 4位"
+],
+"Rex Regum Qeon": [
+"v",
+"Pacific Kickoff 4位"
+],
+"Gen.G": [
+"v",
+"Pacific Stage 2 5-6位"
+],
+"ZETA DIVISION": [
+"v",
+"Pacific Kickoff 9-10位"
+],
+"Bilibili Gaming": [
+"v",
+"China Stage 2 3位"
+],
+"Trace Esports": [
+"v",
+"China Stage 2 7-8位"
+],
+"Nova Esports": [
+"v",
+"China Stage 2 4位"
+],
+"Weibo Gaming": [
+"t1",
+"China Split Alpha 3位"
+],
+"Nongshim RedForce": [
+"m",
+"Masters Santiago 優勝"
+],
+"Cloud9": [
+"v",
+"Americas Kickoff 6位"
+],
+"ENVY": [
+"v",
+"Americas Stage 2 9-10位"
+],
+"GIANTX": [
+"v",
+"EMEA Kickoff 7-8位"
+],
+"Natus Vincere (NAVI)": [
+"v",
+"EMEA Kickoff 7-8位"
+],
+"PCIFIC Esports": [
+"v",
+"EMEA Kickoff 11-12位"
+],
+"Eternal Fire": [
+"v",
+"EMEA Stage 1 4位"
+],
+"DetonatioN FocusMe": [
+"v",
+"Pacific Kickoff 5位"
+],
+"KIWOOM DRX": [
+"v",
+"Pacific Stage 1 5-6位"
+],
+"VARREL": [
+"v",
+"Pacific Stage 2 4位"
+],
+"FURIA": [
+"m",
+"Masters Santiago 7-8位"
+],
+"Team Secret": [
+"v",
+"Pacific Kickoff 11-12位"
+],
+"Fire Flux Esports": [
+"v",
+"EMEA Stage 2 4位"
+],
+"Enterprise Esports": [
+"v",
+"EMEA Stage 2 5-6位"
+],
+"Eintracht Frankfurt": [
+"v",
+"EMEA Stage 2 7-8位"
+],
+"Joblife": [
+"v",
+"EMEA Stage 2 9-10位"
+],
+"ONSIDE GAMING": [
+"v",
+"Pacific Stage 2 7-8位"
+],
+"TOBE Gaming": [
+"v",
+"Pacific Stage 2 7-8位"
+],
+"Sharper Esports": [
+"v",
+"Pacific Stage 2 9-10位"
+],
+"QT DIG∞": [
+"v",
+"Pacific Stage 2 13-16位"
+],
+"Xipto Esports": [
+"v",
+"Pacific Stage 2 13-16位"
+],
+"A Team": [
+"v",
+"China Stage 2 13-14位"
+],
+"KeepBest Gaming": [
+"v",
+"China Stage 2 13-14位"
+],
+"Titan Esports Club": [
+"v",
+"China Stage 2 7-8位"
+],
+"FunPlus Phoenix": [
+"v",
+"China Stage 2 11-12位"
+],
+"M80": [
+"v",
+"Americas Stage 2 13-16位"
+],
+"2Game Esports": [
+"v",
+"Americas Stage 2 13-16位"
+],
+"Fluxo W7M": [
+"v",
+"Americas Stage 2 13-16位"
+],
+"BESTIA": [
+"v",
+"Americas Stage 2 11-12位"
+],
+"Oasis Gaming": [
+"t1",
+"SEA Split 2 5-6位"
+],
+"Dplus Esports": [
+"t1",
+"Korea Split 2 3位"
+],
+"Fancy United Esports": [
+"t1",
+"Pacific LCQ 準優勝"
+],
+"Revenant XSpark": [
+"t1",
+"South Asia Split 1 準優勝"
+],
+"SIGN Esports": [
+"t1",
+"South Asia Split 2 5位"
+],
+"STREAMER ARENA": [
+"t1",
+"LAN Stage 2 4位"
+],
+"Team Solid": [
+"t1",
+"Brazil Stage 1 優勝"
+],
+"ELEVATE": [
+"t1",
+"Brazil Stage 1 3位"
+],
+"SaD Esports": [
+"t1",
+"NA Stage 3 3位"
+],
+"QoR": [
+"t1",
+"NA Stage 1 優勝"
+],
+"FUEGO": [
+"t1",
+"LAN Stage 2 準優勝"
+],
+"Shopify Rebellion": [
+"t1",
+"Americas LCQ 準優勝"
+],
+"Shopify Rebellion Gold": [
+"t1",
+"NA Stage 2 16位"
+],
+"Chivas Esports": [
+"t1",
+"LAN Stage 1 4位"
+],
+"Contra": [
+"t1",
+"LAN Stage 2 優勝"
+],
+"KRÜ Blaze": [
+"t1",
+"LAS Masters 7-8位"
+],
+"University War": [
+"t1",
+"LAS Masters 優勝"
+],
+"9z Globant": [
+"t1",
+"LAS Stage 2 3位"
+],
+"Gamax Esports": [
+"t2",
+"NAF Pulse 4位"
+],
+"Barça eSports": [
+"t1",
+"EMEA LCQ 5-8位"
+],
+"CGN Esports": [
+"t1",
+"EMEA LCQ 3-4位"
+],
+"F9 EICAR": [
+"t2",
+"France Stage 2 4位"
+],
+"Pixel Lumina": [
+"t1",
+"EMEA LCQ 5-8位"
+],
+"WIP Esports": [
+"t2",
+"France Stage 2 準優勝"
+],
+"YFP": [
+"t1",
+"NA Stage 2 5-6位"
+],
+"FlyQuest": [
+"t1",
+"NA Stage 2 4位"
+],
+"Young Gaming": [
+"t1",
+"China Pro Qualifier 9位"
+],
+"Victory No Limits Gaming": [
+"t1",
+"China Split Alpha 5-6位"
+],
+"Any Questions Gaming": [
+"t1",
+"China 2025 Split Alpha 優勝"
+],
+"Unsettled Resentment": [
+"t1",
+"China Split Alpha 準優勝"
+],
+"UCAM Esports Club": [
+"t1",
+"EMEA Challengers Stage 2 3位"
+],
+"MIR": [
+"t1",
+"EMEA Challengers Stage 3 7-8位"
+],
+"Natus Vincere Junior": [
+"t1",
+"EMEA Challengers Stage 2 準優勝"
+],
+"Misa Esports": [
+"t1",
+"EMEA Challengers Stage 1 4位"
+],
+"Beşiktaş Esports": [
+"t1",
+"EMEA LCQ 13-16位"
+],
+"Winthrop University": [
+"t1",
+"NA Stage 1 14-15位"
+],
+"Stallions Esports": [
+"t2",
+"ME Kickoff 優勝"
+],
+"Galatasaray Esports": [
+"t2",
+"Türkiye Stage 2 5-6位"
+],
+"Jade Lions": [
+"t1",
+"SEA Split 2 3位"
+],
+"Finishers": [
+"t2",
+"Oceania Regional Finals 3位"
+],
+"Murash Gaming": [
+"t1",
+"Japan Split 1 7-8位"
+],
+"FENNEL": [
+"t1",
+"Japan Split 1 準優勝"
+],
+"REJECT": [
+"t1",
+"Japan Split 2 優勝"
+],
+"Mandatory": [
+"t1",
+"EMEA Challengers Stage 1 準優勝"
+],
+"Global Esports": [
+"c",
+"Champions 9-12位"
+]
 }
 }
