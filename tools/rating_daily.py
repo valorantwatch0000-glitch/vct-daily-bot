@@ -404,7 +404,10 @@ def parse_placements(html: str) -> list:
     for a in BeautifulSoup(html, "html.parser").select("a.team-event-item"):
         divs = [" ".join(d.get_text(" ").split()) for d in a.find_all("div", recursive=False)]
         yr = divs[-1] if divs else ""
-        name = divs[0] if divs else " ".join(a.get_text().split())
+        top = a.find("div")
+        nd = top.find("div") if top else None
+        name = " ".join(nd.get_text(" ").split()) if nd else (divs[0] if divs else "")
+        name = re.sub(r"\s*(Main Event|Playoffs?|Group Stage|Play-Ins?)\s*[–-].*$", "", name).strip()
         ser = []
         for sp in a.select("span.team-event-item-series"):
             tx = re.sub(r"\$[\d,]+", "", " ".join(sp.get_text(" ").split())).strip()
@@ -427,7 +430,7 @@ def best_result(items: list, year: str = "2026"):
         if yr != year or not ser:
             continue
         n = name.lower()
-        imp = 100 if "champions" in n else 80 if "masters" in n else 60 if "kickoff" in n else 50 if "stage" in n else 30 if ("challengers" in n or "ascension" in n or "game changers" not in n and "vct" in n) else 10
+        imp = 100 if "champions" in n else 80 if "masters" in n else 55 if ("kickoff" in n or "stage" in n) else 30 if ("challengers" in n or "ascension" in n or "game changers" not in n and "vct" in n) else 10
         main = [x for x in ser if re.search(r"main|playoff|final|bracket", x[0], re.I)] or ser
         st, pl = min(main, key=lambda x: _place_no(x[1]))
         sc = imp * 100 - _place_no(pl)
