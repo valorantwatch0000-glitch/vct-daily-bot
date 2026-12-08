@@ -749,8 +749,6 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     notes, have, seen = [], {nkey(t): t for t in priors}, set()
     p26, m26 = pool_with_tier2(cfg, notes)
     for ev in cfg["events"]:
-        if not ev.get("stats"):
-            continue
         try:
             st = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/event/stats/{ev['id']}/"), "html.parser")
             stat = {}
@@ -762,11 +760,15 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                     stat[a["href"].split("/")[2]] = (float(r_td.get_text(strip=True)), int(n_td.get_text(strip=True)))
                 except ValueError:
                     continue
-            if not stat:
-                notes.append(f"{ev['label']}: 選手Ratingなし")
-                continue
-            tot = sum(n for _, n in stat.values())
-            mean = sum(r * n for r, n in stat.values()) / tot
+            if not stat:  # このイベントに選手統計が無い: 2026年VCT(Tier 1+Tier 2)の成績と個人ページだけで作る
+                if m26 is None:
+                    notes.append(f"{ev['label']}: 選手Ratingなし")
+                    continue
+                notes.append(f"{ev['label']}: イベントの選手統計なし(2026年の成績・個人ページを使う)")
+                mean = m26
+            else:
+                tot = sum(n for _, n in stat.values())
+                mean = sum(r * n for r, n in stat.values()) / tot
             eh = BeautifulSoup(vb.fetch_html(vb.event_url(ev["id"]).replace("/matches", "")), "html.parser")
             for card in eh.select("div.event-team"):
                 name = card.select_one("a.event-team-name")
@@ -776,7 +778,8 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                 ids = [x["href"].split("/")[2] for x in card.select("a.event-team-players-item")]
                 seen.add(nkey(team))
                 o0 = have.get(nkey(team))
-                need = o0 is None or priors[o0].get("source") == "provisional"  # 既に初期値のあるチームは再計算しない
+                redo = bool(cfg.get("recompute_players")) and o0 is not None and priors[o0].get("source") == "players" and priors[o0].get("event") == ev["label"]
+                need = o0 is None or priors[o0].get("source") == "provisional" or redo  # 既に初期値のあるチームは、recompute_players が真のときだけ作り直す
                 if need and len(ids) < 5 and nkey(team) in only and (name.get("href") or "").startswith("/team/"):
                     try:  # イベントの出場メンバー欄が5人に満たない: チームページの現役ロスターを使う
                         tids = roster_ids(BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + name["href"]), "html.parser"))
@@ -812,7 +815,7 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                 if nkey(team) not in only:
                     continue  # 試合に出ていないチーム(オープン予選など)は表に入れない
                 old = have.get(nkey(team))
-                if old is None or priors[old].get("source") == "provisional":
+                if old is None or priors[old].get("source") == "provisional" or redo:
                     priors[old or team] = {"prior": val, "event": ev["label"], "source": "players"}
                     have[nkey(team)] = old or team
                     notes.append(f"{ev['label']}: {team} 初期値 {val} (選手{len(got)}/{len(ids)}人, {rn}R)")
