@@ -407,6 +407,7 @@ def parse_placements(html: str) -> list:
         top = a.find("div")
         nd = top.find("div") if top else None
         name = " ".join(nd.get_text(" ").split()) if nd else (divs[0] if divs else "")
+        name = re.sub(r"^VCT 2026:\s*", "", name)
         name = re.sub(r"\s*(Main Event|Playoffs?|Group Stage|Play-Ins?)\s*[–-].*$", "", name).strip()
         ser = []
         for sp in a.select("span.team-event-item-series"):
