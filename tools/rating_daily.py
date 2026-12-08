@@ -449,6 +449,22 @@ def kickoff_result(items: list):
     return None
 
 
+def board_kickoff(team: str) -> str:
+    """ロゴボードの2027年の現状(board_status.json)をそのまま使う。"""
+    bs = load("board_status.json", {})
+    k = nkey(team)
+    if any(nkey(x) == k for x in bs.get("P", [])):
+        return "Kickoff 本戦(パートナー)"
+    for key, v in bs.get("notes", {}).items():
+        if nkey(key) == k:
+            return v
+    if any(nkey(x) == k for x in bs.get("W", [])):
+        return "Kickoff 不参加"
+    if any(nkey(x) == k for x in bs.get("N", [])):
+        return "2027選外"
+    return ""
+
+
 def fetch_placements(team_names: list) -> dict:
     """各チームの2026最高結果と2027 Kickoff結果を VLR チームページから取得(3日キャッシュ、1回60チームまで)。"""
     from bs4 import BeautifulSoup
@@ -602,7 +618,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         rows.append(
             f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
-            f'<td class="opt l res">{H.escape((RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "–").replace("VCT 2026: ", ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "") or "–")}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
+            f'<td class="opt l res">{H.escape((RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "–").replace("VCT 2026: ", ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "") or board_kickoff(t["team"]) or "–")}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
     recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
     rl = "".join(
