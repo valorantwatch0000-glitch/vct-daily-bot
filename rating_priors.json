@@ -188,5 +188,525 @@
   "prior": 10000.0,
   "event": "SEA QP",
   "source": "provisional"
+ },
+ "Eintracht Frankfurt": {
+  "prior": 9899.1,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Natus Vincere Junior": {
+  "prior": 9877.1,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Barça eSports": {
+  "prior": 9947.7,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "CGN Esports": {
+  "prior": 9921.7,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "UCAM Esports Club": {
+  "prior": 9910.3,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "MIR": {
+  "prior": 9893.5,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "F9 EICAR": {
+  "prior": 9915.6,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Mandatory": {
+  "prior": 9996.6,
+  "event": "EU QP",
+  "source": "players"
+ },
+ "Eternal Fire": {
+  "prior": 9989.7,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "PCIFIC Esports": {
+  "prior": 9761.5,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "Fire Flux Esports": {
+  "prior": 9912.9,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "Beşiktaş Esports": {
+  "prior": 9911.0,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "Trigon Titans": {
+  "prior": 9917.6,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "Misa Esports": {
+  "prior": 9826.4,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "Galatasaray Esports": {
+  "prior": 9897.4,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "team apanthe": {
+  "prior": 9648.7,
+  "event": "Türkiye QP",
+  "source": "players"
+ },
+ "No Org No Problem": {
+  "prior": 9923.6,
+  "event": "MENA QP",
+  "source": "players"
+ },
+ "Stallions Esports": {
+  "prior": 9847.3,
+  "event": "MENA QP",
+  "source": "players"
+ },
+ "Mix My Miks": {
+  "prior": 9883.8,
+  "event": "MENA QP",
+  "source": "players"
+ },
+ "Gamax Esports": {
+  "prior": 9891.3,
+  "event": "MENA QP",
+  "source": "players"
+ },
+ "GodLike Esports": {
+  "prior": 9948.9,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "Revenant XSpark": {
+  "prior": 9921.0,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "Kryon Esports": {
+  "prior": 9917.4,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "ZEXAR ESPORTS": {
+  "prior": 9896.8,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "GOC Esports": {
+  "prior": 9893.2,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "SIGN Esports": {
+  "prior": 9898.5,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "RANKERS": {
+  "prior": 9855.8,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "Trigger Point Esports": {
+  "prior": 9913.2,
+  "event": "South Asia QP",
+  "source": "players"
+ },
+ "MeatZn": {
+  "prior": 9883.8,
+  "event": "Oceania QP",
+  "source": "players"
+ },
+ "TROOPERS": {
+  "prior": 9925.1,
+  "event": "Oceania QP",
+  "source": "players"
+ },
+ "Finishers": {
+  "prior": 9849.6,
+  "event": "Oceania QP",
+  "source": "players"
+ },
+ "Bonkers": {
+  "prior": 9928.1,
+  "event": "Oceania QP",
+  "source": "players"
+ },
+ "DetonatioN FocusMe": {
+  "prior": 9855.3,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "QT DIG∞": {
+  "prior": 9885.1,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "REJECT": {
+  "prior": 9954.0,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "FENNEL": {
+  "prior": 9905.8,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "Murash Gaming": {
+  "prior": 9892.5,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "LFT": {
+  "prior": 9844.6,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "SCARZ": {
+  "prior": 9889.8,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "amenochihare": {
+  "prior": 9836.7,
+  "event": "Japan QP",
+  "source": "players"
+ },
+ "Nongshim RedForce": {
+  "prior": 10029.4,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "KIWOOM DRX": {
+  "prior": 9911.3,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "VARREL": {
+  "prior": 10006.4,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "ToBe Gaming": {
+  "prior": 9935.0,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "30 Attack": {
+  "prior": 9895.6,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "Not Outdone Anywhere": {
+  "prior": 9900.4,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "For You": {
+  "prior": 9913.8,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "Dplus Esports": {
+  "prior": 9870.5,
+  "event": "Korea QP",
+  "source": "players"
+ },
+ "2Game Esports": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Master Bank": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Fluxo W7M": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "0 intelecto": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Next": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "SÓ TEM VELHO": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Team Solid": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "ARRANCA DREAMS": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Cloud9": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "counterfeit": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "ENVY": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Yellow Dragon Gaming": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "FUEGO": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "Chivas Esports": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "LEONES": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "STREAMER ARENA": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "QoR": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Oafs": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "YFP": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Wildcard": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "BRASIL2002": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "TIME DO B3M": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "ELEVATE": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Piranhas do Caribe": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "GANGUE": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Mafiosos": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Manticore": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "Arashi": {
+  "prior": 10000.0,
+  "event": "Brazil QP",
+  "source": "provisional"
+ },
+ "505": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "Squirtle Rangers": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "Shopify Rebellion Black": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Xora Esports": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Shopify Rebellion Gold": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Maryville University": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "FlyQuest": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Masterclass": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "SaD Esports": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Winthrop University": {
+  "prior": 10000.0,
+  "event": "NA QP",
+  "source": "provisional"
+ },
+ "Contra": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "Old School Kr3w": {
+  "prior": 10000.0,
+  "event": "LATAM North QP",
+  "source": "provisional"
+ },
+ "University War": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "KRÜ BLAZE": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "fracasados ny": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "ARG.MIX": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "9z Globant": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "EL LEGADO": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "MALAJUNTA": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "TRAMITE": {
+  "prior": 10000.0,
+  "event": "LATAM South QP",
+  "source": "provisional"
+ },
+ "GIANTX": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
+ },
+ "Pixel Lumina": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
+ },
+ "Aurora Gaming": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
+ },
+ "Enterprise Esports": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
+ },
+ "xXxMasterProMegaTeamxXx": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
+ },
+ "Joblife": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
+ },
+ "WIP Esports": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
+ },
+ "La Masia": {
+  "prior": 10000.0,
+  "event": "EU QP",
+  "source": "provisional"
  }
 }
