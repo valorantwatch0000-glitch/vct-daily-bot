@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "vct-daily-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/rating logos_auto rating_team_country.json rating_history.json rating_priors.json rating_rounds.json
+          git add docs/rating logos_auto rating_team_country.json rating_tier2_events.json rating_history.json rating_priors.json rating_rounds.json
           git diff --cached --quiet || (git commit -m "Update ratings" && git pull --rebase -q && git push)
       - uses: actions/upload-artifact@v4
         with:
