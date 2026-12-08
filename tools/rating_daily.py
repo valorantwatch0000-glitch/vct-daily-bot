@@ -602,7 +602,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         rows.append(
             f'<tr data-ev="{H.escape(t["event"])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
-            f'<td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "–")}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "") or "–")}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
+            f'<td class="opt l res">{H.escape((RESULTS.get(nkey(t["team"]), {}).get("best26", "") or "–").replace("VCT 2026: ", ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "") or "–")}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
     recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
     rl = "".join(
