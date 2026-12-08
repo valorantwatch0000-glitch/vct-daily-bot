@@ -256,5 +256,11 @@
    2766
   ],
   "k": 40
+ },
+ "tier2": {
+  "scan_from": 2780,
+  "scan_to": 3300,
+  "pattern": "Challengers 2026|Ascension 2026",
+  "budget_sec": 1500
  }
 }

@@ -14,6 +14,7 @@ import datetime as dt
 import html as H
 import json
 import os
+import time
 import sys
 from zoneinfo import ZoneInfo
 
@@ -662,11 +663,11 @@ def roster_ids(tp) -> list:
     return ids
 
 
-def pool_2026(cfg: dict) -> dict:
-    """2026年のVCTイベント(kickoff.events)の選手成績を合算: player id -> (Rating, rounds)。"""
+def pool_events(ids) -> dict:
+    """VLR のイベント統計ページ(複数)の選手成績を合算: player id -> (Rating, rounds)。"""
     from bs4 import BeautifulSoup
     pool = {}
-    for eid in cfg.get("kickoff", {}).get("events", []):
+    for eid in ids:
         try:
             st = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/event/stats/{eid}/"), "html.parser")
         except Exception:  # noqa: BLE001
@@ -684,14 +685,69 @@ def pool_2026(cfg: dict) -> dict:
     return {i: (w / n, n) for i, (w, n) in pool.items() if n > 0}
 
 
+def tier2_event_ids(cfg: dict, notes: list) -> list:
+    """2026年のTier 2(Challengers・Ascension)のイベントを、イベント統計ページのタイトルから探す。見つけたIDと走査済みの範囲は保存して、次回は続きだけ調べる。"""
+    from bs4 import BeautifulSoup
+    t2 = cfg.get("tier2")
+    if not t2:
+        return []
+    cache = load("rating_tier2_events.json", {"scanned_to": int(t2["scan_from"]) - 1, "events": []})
+    pat = re.compile(t2.get("pattern", "Challengers 2026|Ascension 2026"), re.I)
+    t0, i = time.time(), cache["scanned_to"] + 1
+    while i <= int(t2["scan_to"]) and time.time() - t0 < float(t2.get("budget_sec", 420)):
+        try:
+            h = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/event/stats/{i}/"), "html.parser")
+            if h.title and pat.search(h.title.get_text()):
+                cache["events"].append(i)
+        except Exception:  # noqa: BLE001
+            pass
+        cache["scanned_to"] = i
+        i += 1
+    json.dump(cache, open(P("rating_tier2_events.json"), "w", encoding="utf8"), indent=1)
+    notes.append(f"Tier 2 イベント: {len(cache['events'])}件 (ID {t2['scan_from']}〜{cache['scanned_to']} を走査済み)")
+    return cache["events"]
+
+
+def pool_with_tier2(cfg: dict, notes: list) -> tuple[dict, float | None]:
+    """2026年Tier 1の選手成績に、Tier 2の成績を足す。Tier 2は相手が弱いので、両方で戦った選手の差(Tier 1 - Tier 2)から
+    1次式で Tier 1 の基準へ補正してから合算する。返り値: (player id -> (Rating, rounds), Tier 1 の平均Rating)"""
+    p1 = pool_events(cfg.get("kickoff", {}).get("events", []))
+    m1 = (sum(r * n for r, n in p1.values()) / sum(n for _, n in p1.values())) if p1 else None
+    ids2 = tier2_event_ids(cfg, notes)
+    if cfg.get("tier2") and load("rating_tier2_events.json", {}).get("scanned_to", 0) < int(cfg["tier2"]["scan_to"]):
+        notes.append("Tier 2 イベントの走査が途中のため、今回は Tier 2 を使わない(次回の実行で続きを調べる)")
+        return p1, m1
+    if not ids2 or not p1:
+        return p1, m1
+    p2 = pool_events(ids2)
+    both = [(p2[i][0], p1[i][0], min(p1[i][1], p2[i][1])) for i in p1 if i in p2 and min(p1[i][1], p2[i][1]) >= 100]
+    if len(both) < 8:
+        notes.append(f"Tier 2 補正: 両方で戦った選手が{len(both)}人(8人未満)のため補正できず、Tier 2 は使わない")
+        return p1, m1
+    sw = sum(w for _, _, w in both)
+    mx, my = sum(x * w for x, _, w in both) / sw, sum(y * w for _, y, w in both) / sw
+    vx = sum(w * (x - mx) ** 2 for x, _, w in both) / sw
+    b = (sum(w * (x - mx) * (y - my) for x, y, w in both) / sw / vx) if vx else 1.0
+    b = max(0.5, min(1.2, b))
+    a_ = my - b * mx
+    merged = {}
+    for i in set(p1) | set(p2):
+        r1, n1 = p1.get(i, (0.0, 0))
+        r2, n2 = p2.get(i, (0.0, 0))
+        r2a = a_ + b * r2
+        n = n1 + n2
+        merged[i] = ((r1 * n1 + r2a * n2) / n, n)
+    notes.append(f"Tier 2 補正: Tier 2 {len(ids2)}大会・{len(p2)}人、両方で戦った{len(both)}人から 補正後 = {a_:+.3f} + {b:.2f} × Tier 2の値 (Tier 2 の平均 {mx:.2f} → Tier 1 で {my:.2f})")
+    return merged, m1
+
+
 def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     """選手統計(VLR event stats の Rating 2.0)から、暫定/未登録チームの初期値を作る。
     チーム値 = 全体平均との差 x scale。選手Rを rounds で重み付けし、shrink ラウンド分だけ平均へ寄せる。"""
     from bs4 import BeautifulSoup
     sp = cfg.get("stats_prior", {"scale": 2000, "shrink": 150})
     notes, have, seen = [], {nkey(t): t for t in priors}, set()
-    p26 = pool_2026(cfg)
-    m26 = (sum(r * n for r, n in p26.values()) / sum(n for _, n in p26.values())) if p26 else None
+    p26, m26 = pool_with_tier2(cfg, notes)
     for ev in cfg["events"]:
         if not ev.get("stats"):
             continue
