@@ -672,7 +672,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if not ta or not tb:
             continue
         seen_u.add(ka)
-        pa = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / PRM["div"]))
+        pa = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / CFG.get("predict_div", PRM["div"])))
         upc.append(dict(u, pa=pa))
     # Lower Final / Grand Final は、直前まで対戦カードが決まらない。親の試合の2チームの平均レートで予想する
     def pool_avg(pool):
@@ -728,6 +728,11 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                     sb = grp
             derived.append((gf, sa, sb, "Upper Final勝者", "Lower Final勝者"))
         for m, sa, sb, la, lb in derived:
+            if sa and sb:  # 同じチームが両側に入らないようにする
+                if len(sa) == 1 and sa[0] in sb:
+                    sb = [x for x in sb if x != sa[0]]
+                if len(sb) == 1 and sb[0] in sa:
+                    sa = [x for x in sa if x != sb[0]]
             ra, rb = (pool_avg(sa) if sa else None), (pool_avg(sb) if sb else None)
             if ra is None or rb is None or m["start"] < now_utc - dt.timedelta(hours=1):
                 continue
@@ -737,7 +742,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                     return side[0]
                 return f'{tag}(候補{len(side)}チームの平均: {" / ".join(side)})'
 
-            pa = 1 / (1 + 10 ** (-(ra - rb) / PRM["div"]))
+            pa = 1 / (1 + 10 ** (-(ra - rb) / CFG.get("predict_div", PRM["div"])))
             upc.append(dict(ev=evn, start=m["start"], a=lab(sa, la or "未定"), b=lab(sb, lb or "未定"), stage=m["stage"] + "・平均レートで予想", pa=pa, fake=True))
     upc.sort(key=lambda x: x["start"])
     upc = upc[:40]

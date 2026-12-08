@@ -263,5 +263,6 @@
   "pattern": "Challengers 2026|Ascension 2026",
   "budget_sec": 1500
  },
- "recompute_players": false
+ "recompute_players": false,
+ "predict_div": 1000
 }
