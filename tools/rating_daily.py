@@ -469,8 +469,6 @@ def board_2026(team: str, fallback: str) -> str:
     k = nkey(team)
     for key, (cl, tx) in _bs().get("res", {}).items():
         if nkey(key) == k:
-            if cl not in ("c", "m", "v"):
-                continue
             tier = "A+" if ("LCQ" in tx and "Play-In" not in tx) else {"c": "S+", "m": "S+", "v": "S", "t1": "A", "lq": "A+", "t2": "B"}.get(cl, "")
             t = tx
             for f, to in _ABR:
@@ -478,8 +476,6 @@ def board_2026(team: str, fallback: str) -> str:
             t = t.replace("Challengers", "CL").replace("Pro Q ", "OQ ").replace("Regional Finals", "Finals")
             t = re.sub(r"(Stage|Split) (?=\d)", "S", t)
             return _badge(tier, t, "2026年の最高結果", "bm" if cl == "m" else "")
-    if re.match(r"(Valorant Champions|Valorant Masters|VCT 2026)", fallback) and "Challengers" not in fallback:
-        return _badge("", fallback.replace("VCT 2026: ", ""), "2026年の最高結果(VLR)")
     return "–"
 
 
