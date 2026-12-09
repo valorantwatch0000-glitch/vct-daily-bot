@@ -618,7 +618,24 @@ td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:c
 .prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
 .note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
 h2{font-size:17px;margin:28px 0 8px}
-tr.hid{display:none}#t tbody tr:nth-child(1) td.rk{color:#ffd700}#t tbody tr:nth-child(2) td.rk{color:#c9d1d9}#t tbody tr:nth-child(3) td.rk{color:#cd7f32}
+tr.hid{display:none}
+h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3px solid #ff4655}
+.rgh{display:inline-block;padding:4px 16px;border-radius:999px;background:linear-gradient(90deg,#ff4655,#c8243a);color:#fff;font-weight:900;letter-spacing:.06em;margin-top:22px}
+.rg-EMEA{background:linear-gradient(90deg,#2563c9,#1a4a9c)}.rg-Pacific{background:linear-gradient(90deg,#3f8f2a,#2c6a1c)}.rg-China{background:linear-gradient(90deg,#e07b00,#a65a00)}.rg-その他{background:#3a4552}
+.pt td{font-size:14px}
+#t tbody tr td{transition:background .15s}#t tbody tr:hover td{background:#1f2831}
+#t tbody tr:nth-child(n+4):nth-child(-n+10) td{background:#1a222c}
+#t tbody tr:nth-child(n+4):nth-child(-n+10) td.rk{color:#ff6b78}
+#t tbody tr:nth-child(n+4):nth-child(-n+10) td:first-child{box-shadow:inset 4px 0 #ff4655}
+#t tbody tr:nth-child(1) td{background:linear-gradient(90deg,#4a3a0a,#2a2410 60%,#1f1c10);border-top:1px solid #ffd700;border-bottom:1px solid #ffd700}
+#t tbody tr:nth-child(2) td{background:linear-gradient(90deg,#3d4652,#252c35 60%,#1d242c);border-top:1px solid #c9d1d9;border-bottom:1px solid #c9d1d9}
+#t tbody tr:nth-child(3) td{background:linear-gradient(90deg,#4a3018,#2a2018 60%,#1f1c18);border-top:1px solid #cd7f32;border-bottom:1px solid #cd7f32}
+#t tbody tr:nth-child(-n+3) td:first-child{border-left:1px solid currentColor}
+#t tbody tr:nth-child(1) td.rk{color:#ffd700;font-size:26px;text-shadow:0 0 12px #ffd700}#t tbody tr:nth-child(2) td.rk{color:#e3e8ee;font-size:24px;text-shadow:0 0 10px #c9d1d9}#t tbody tr:nth-child(3) td.rk{color:#e59a55;font-size:22px;text-shadow:0 0 10px #cd7f32}
+#t tbody tr:nth-child(1) .rt{font-size:28px;color:#ffd700;text-shadow:0 0 14px #ffd70099}#t tbody tr:nth-child(2) .rt{font-size:25px;color:#e3e8ee}#t tbody tr:nth-child(3) .rt{font-size:23px;color:#e59a55}
+#t tbody tr:nth-child(-n+3) .tm{font-size:17px}#t tbody tr:nth-child(1) .lg,#t tbody tr:nth-child(1) .ph{box-shadow:0 0 0 2px #ffd700,0 0 16px #ffd70088}
+#t tbody tr:nth-child(2) .lg,#t tbody tr:nth-child(2) .ph{box-shadow:0 0 0 2px #c9d1d9}#t tbody tr:nth-child(3) .lg,#t tbody tr:nth-child(3) .ph{box-shadow:0 0 0 2px #cd7f32}
+#t tbody tr:nth-child(n+4):nth-child(-n+10) .rt{color:#fff}
 @media (max-width:640px){td.opt,th.opt{display:none}.rt{font-size:17px}.lg,.ph{width:36px;height:36px}.lg img{max-width:30px;max-height:30px}}
 """
 JS = """
@@ -691,86 +708,108 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         seen_u.add(ka)
         pa = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / CFG.get("predict_div", PRM["div"])))
         upc.append(dict(u, pa=pa))
-    # Lower Final / Grand Final は、直前まで対戦カードが決まらない。親の試合の2チームの平均レートで予想する
-    def pool_avg(pool):
-        rs = [teams[x]["rating"] for x in pool if x in teams]
-        return (sum(rs) / len(rs)) if rs else None
+    # ダブルエリミネーション(8チーム)のブラケットを最後(Grand Final)まで予想する。
+    # まだ決まっていない枠は、入る可能性のあるチームの平均レートで予想する。
+    pdiv = CFG.get("predict_div", PRM["div"])
 
     def known(x):
         return x if x and not vb.is_tbd(x) and x in teams else None
 
+    def winner_loser(m):
+        if not m["done"] or m.get("sa") is None or m.get("sb") is None or m["sa"] == m["sb"]:
+            return None
+        return (m["a"], m["b"]) if m["sa"] > m["sb"] else (m["b"], m["a"])
+
     by_ev: dict = {}
     for m in ALLM:
         by_ev.setdefault(m["ev"], []).append(m)
+    brk_rows, brk_evs = [], set()
     for evn, ms_ in by_ev.items():
-        def find(pat, excl=None):
-            c = [m for m in ms_ if re.search(pat, m["stage"], re.I) and not (excl and re.search(excl, m["stage"], re.I))]
-            return sorted(c, key=lambda m: m["start"])
-        uf = (find(r"Upper (Final|Finals)") or [None])[-1]
-        lrs = find(r"Lower (Round|Semi)", r"Final")
-        lf = (find(r"Lower Final") or [None])[-1]
-        gf = (find(r"Grand Final") or [None])[-1]
+        def st(pat, excl=None):
+            return sorted([m for m in ms_ if re.search(pat, m["stage"], re.I) and not (excl and re.search(excl, m["stage"], re.I))], key=lambda m: m["start"])
+        S = dict(uq=st(r"Upper Quarter"), l1=st(r"Lower Round 1"), us=st(r"Upper Semi"), l2=st(r"Lower Round 2"), l3=st(r"Lower Round 3"),
+                 uf=st(r"Upper Final"), lf=st(r"Lower Final"), gf=st(r"Grand Final"))
+        if not (len(S["uq"]) == 4 and len(S["l1"]) == 2 and len(S["us"]) == 2 and len(S["l2"]) == 2 and len(S["l3"]) == 1 and len(S["uf"]) == 1 and len(S["lf"]) == 1 and len(S["gf"]) == 1):
+            continue
+        brk_evs.add(evn)
+        W, L, SL = {}, {}, {}  # 勝者・敗者の候補(集合)、各試合の枠
 
-        def teams_of(m):
-            return [x for x in (m["a"], m["b"]) if known(x)] if m else []
+        def slot(own, src):  # own: 試合に載っているチーム名(確定なら1チーム)、src: 前の試合から来る候補
+            return {own} if known(own) else set(src)
 
-        def pending(m):
-            return bool(m) and not m["done"] and not m["live"]
+        def play(key, i, sa_src, sb_src):
+            m = S[key][i]
+            a, b = slot(m["a"], sa_src), slot(m["b"], sb_src)
+            SL[(key, i)] = (m, a, b)
+            wl = winner_loser(m)
+            if wl:
+                W[(key, i)], L[(key, i)] = {wl[0]}, {wl[1]}
+            else:
+                W[(key, i)] = a | b
+                L[(key, i)] = a | b
 
-        g_uf = teams_of(uf) if pending(uf) else []
-        lr = next((m for m in reversed(lrs) if lf is None or m["start"] <= lf["start"]), None)
-        g_lr = teams_of(lr) if pending(lr) else []
-        derived = []
-        if pending(lf) and (not known(lf["a"]) or not known(lf["b"])):
-            sa, sb = ([lf["a"]] if known(lf["a"]) else None), ([lf["b"]] if known(lf["b"]) else None)
-            if sa is None and sb is None:
-                sa, sb = g_uf, g_lr
-            elif sa is None or sb is None:
-                grp = g_uf if g_uf and not g_lr else g_lr if g_lr and not g_uf else []
-                if sa is None:
-                    sa = grp
-                else:
-                    sb = grp
-            derived.append((lf, sa, sb, "Upper Final敗者" if g_uf else "", "Lower勝者" if g_lr else ""))
-        if pending(gf) and (not known(gf["a"]) or not known(gf["b"])):
-            lf_pool = (teams_of(lf) + g_uf + g_lr) if pending(lf) else []
-            sa, sb = ([gf["a"]] if known(gf["a"]) else None), ([gf["b"]] if known(gf["b"]) else None)
-            if sa is None and sb is None:
-                sa, sb = (g_uf if pending(uf) else []), lf_pool
-            elif sa is None or sb is None:
-                grp = lf_pool if pending(lf) else g_uf
-                if sa is None:
-                    sa = grp
-                else:
-                    sb = grp
-            derived.append((gf, sa, sb, "Upper Final勝者", "Lower Final勝者"))
-        for m, sa, sb, la, lb in derived:
-            if sa and sb:  # 同じチームが両側に入らないようにする
-                if len(sa) == 1 and sa[0] in sb:
-                    sb = [x for x in sb if x != sa[0]]
-                if len(sb) == 1 and sb[0] in sa:
-                    sa = [x for x in sa if x != sb[0]]
-            ra, rb = (pool_avg(sa) if sa else None), (pool_avg(sb) if sb else None)
-            if ra is None or rb is None or m["start"] < now_utc - dt.timedelta(hours=1):
+        for i in range(4):
+            play("uq", i, set(), set())
+        play("l1", 0, L[("uq", 0)], L[("uq", 1)])
+        play("l1", 1, L[("uq", 2)], L[("uq", 3)])
+        play("us", 0, W[("uq", 0)], W[("uq", 1)])
+        play("us", 1, W[("uq", 2)], W[("uq", 3)])
+        play("l2", 0, L[("us", 1)], W[("l1", 0)])
+        play("l2", 1, L[("us", 0)], W[("l1", 1)])
+        play("l3", 0, W[("l2", 0)], W[("l2", 1)])
+        play("uf", 0, W[("us", 0)], W[("us", 1)])
+        play("lf", 0, L[("uf", 0)], W[("l3", 0)])
+        play("gf", 0, W[("uf", 0)], W[("lf", 0)])
+        for (key, i), (m, a, b) in SL.items():
+            if m["done"] or m["start"] < now_utc - dt.timedelta(hours=3):
                 continue
+            a = {x for x in a if x in teams}
+            b = {x for x in b if x in teams}
+            if not a or not b or (len(a) == 1 and a == b):
+                continue
+            ra = sum(teams[x]["rating"] for x in a) / len(a)
+            rb = sum(teams[x]["rating"] for x in b) / len(b)
 
-            def lab(side, tag):
-                if len(side) == 1:
-                    return side[0]
-                return f'{tag}(候補{len(side)}チームの平均: {" / ".join(side)})'
+            def lab(side):
+                side = sorted(side, key=lambda x: -teams[x]["rating"])
+                return side[0] if len(side) == 1 else f'候補{len(side)}チーム(平均): {" / ".join(side)}'
 
-            pa = 1 / (1 + 10 ** (-(ra - rb) / CFG.get("predict_div", PRM["div"])))
-            upc.append(dict(ev=evn, start=m["start"], a=lab(sa, la or "未定"), b=lab(sb, lb or "未定"), stage=m["stage"] + "・平均レートで予想", pa=pa, fake=True))
+            avg = len(a) > 1 or len(b) > 1
+            brk_rows.append(dict(ev=evn, start=m["start"], a=lab(a), b=lab(b), stage=m["stage"] + ("・平均レートで予想" if avg else ""), pa=1 / (1 + 10 ** (-(ra - rb) / pdiv)), fake=avg, live=m["live"]))
+    upc = [u for u in upc if u["ev"] not in brk_evs] + brk_rows
     upc.sort(key=lambda x: x["start"])
-    upc = upc[:40]
-    ul = "".join(
-        f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l">{H.escape(x["ev"])}<small> {H.escape(x["stage"])}</small></td>'
-        f'<td class="{"up" if x["pa"] >= 0.5 else "fl"}">{x["pa"]*100:.0f}%</td>'
-        f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["a"]) > 30 else logo_html(x["a"])}<div>{H.escape(x["a"])}</div></div></td>'
-        f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["b"]) > 30 else logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td>'
-        f'<td class="{"up" if x["pa"] < 0.5 else "fl"}">{(1-x["pa"])*100:.0f}%</td></tr>' for x in upc)
-    up_html = (f'<h2>これからの試合 勝率予想</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th>勝率</th><th class="l">チームA</th><th class="l">チームB</th><th>勝率</th></tr></thead><tbody>{ul}</tbody></table>'
-               if ul else "")
+    upc = upc[:150]
+    def urow(x):
+        return (f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l"><small>{H.escape(x["stage"])}</small></td>'
+                f'<td class="{"up" if x["pa"] >= 0.5 else "fl"}">{x["pa"]*100:.0f}%</td>'
+                f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["a"]) > 30 else logo_html(x["a"])}<div>{H.escape(x["a"])}</div></div></td>'
+                f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["b"]) > 30 else logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td>'
+                f'<td class="{"up" if x["pa"] < 0.5 else "fl"}">{(1-x["pa"])*100:.0f}%</td></tr>')
+
+    def reg_of(x):
+        r = LEAGUE_OF_GROUP.get(x["ev"])
+        if not r:
+            for t in (x["a"], x["b"]):
+                if t in teams:
+                    r = board_region(t, "")[0]
+                    if r:
+                        break
+        return r if r in ("Americas", "EMEA", "Pacific", "China") else "その他"
+
+    up_html = ""
+    for rg_ in ("Americas", "EMEA", "Pacific", "China", "その他"):
+        evs: dict = {}
+        for x in upc:
+            if reg_of(x) == rg_:
+                evs.setdefault(x["ev"], []).append(x)
+        if not evs:
+            continue
+        up_html += f'<h2 class="rgh rg-{rg_}">{rg_}</h2>'
+        for en_, xs in sorted(evs.items(), key=lambda kv: kv[1][0]["start"]):
+            up_html += (f'<h3>{H.escape(en_)}</h3><table class="pt"><thead><tr><th class="l">日時</th><th class="l">ステージ</th><th>勝率</th><th class="l">チームA</th><th class="l">チームB</th><th>勝率</th></tr></thead><tbody>'
+                        + "".join(urow(x) for x in xs) + "</tbody></table>")
+    if up_html:
+        up_html = '<h2>これからの試合 勝率予想(地域別・Grand Finalまで)</h2>' + up_html
     btn = '<button class="on" data-ev="">すべて</button>' + "".join(f'<button data-ev="{e}">{e}</button>' for e in ("Americas", "EMEA", "Pacific", "China"))
     nt = "".join(f"<li>{H.escape(n)}</li>" for n in notes)
     warn = f'<li>初期値が未登録で暫定(10000)のチーム: {H.escape(", ".join(unknown))}</li>' if unknown else ""
