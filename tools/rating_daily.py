@@ -46,13 +46,25 @@ def round_value(rw: int, rl: int, gain: float) -> float:
     return min(1.0, max(0.5, 0.5 + (share - 0.5) * gain))
 
 
-def final_value(sw: int, sl: int, rw, rl, prm: dict) -> float:
-    """Series result of the winner = (1-w) x map score + w x round-share value (maps only when rounds are unknown)."""
+def map_round_value(maps, gain: float) -> float:
+    """1マップごとのラウンド差から値を出して平均する(勝者視点)。1マップ 13-8 -> 0.74、13-11 -> 0.58、負けたマップ 5-13 -> 0.0 (gain 2)。"""
+    vs = []
+    for x, y in maps:
+        share = x / (x + y) if x + y else 0.5
+        vs.append(min(1.0, max(0.0, 0.5 + (share - 0.5) * gain)))
+    return sum(vs) / len(vs) if vs else 0.5
+
+
+def final_value(sw: int, sl: int, rw, rl, prm: dict, maps=None) -> float:
+    """Series result of the winner = (1-w) x map score + w x round value.
+    ラウンドの値は、マップごとのラウンド差を平均する(maps があるとき)。無ければ合計ラウンドの割合。ラウンド不明なら試合のマップ数だけ。"""
     sm = series_result(sw, sl)
     wgt = float(prm.get("round_weight", 0))
-    if rw is None or not wgt:
+    if not wgt or (rw is None and not maps):
         return sm
-    return (1 - wgt) * sm + wgt * round_value(rw, rl, float(prm.get("round_gain", 2.0)))
+    gain = float(prm.get("round_gain", 2.0))
+    rv = max(0.5, map_round_value(maps, gain)) if (maps and prm.get("round_mode", "per_map") == "per_map") else round_value(rw, rl, gain)
+    return (1 - wgt) * sm + wgt * rv
 
 
 def series_result(sw: int, sl: int) -> float:
@@ -199,10 +211,12 @@ def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None, base_of
         w, l, sw, sl = (a, b, m["sa"], m["sb"]) if m["sa"] > m["sb"] else (b, a, m["sb"], m["sa"])
         rd = m.get("rounds")  # [[a_rounds, b_rounds], ...] per map, in team a / b order
         rw = rl = None
+        maps = None
         if rd:
             ia = 0 if w is a else 1
             rw, rl = sum(x[ia] for x in rd), sum(x[1 - ia] for x in rd)
-        s = final_value(sw, sl, rw, rl, prm)
+            maps = [(x[ia], x[1 - ia]) for x in rd]  # 勝者視点の1マップごとのラウンド
+        s = final_value(sw, sl, rw, rl, prm, maps)
         rwn, rln = rg.get(nkey(w["team"])), rg.get(nkey(l["team"]))
         cross = bool(share and rwn and rln and rwn != rln)
         ow, ol = (off.get(rwn, 0.0), off.get(rln, 0.0)) if cross else (0.0, 0.0)
