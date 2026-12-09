@@ -591,6 +591,7 @@ h1{margin:4px 0 6px;font-size:30px;font-weight:900}
 .bar input,.bar button{font:inherit;color:#f2f4f7;background:#171d24;border:1px solid #2a3440;border-radius:999px;padding:7px 14px}
 .bar button{cursor:pointer}.bar button.on{background:#ff4655;border-color:#ff4655;color:#0f1419;font-weight:700}
 .bar input{flex:1 1 180px;min-width:0}
+#subs:empty{display:none}
 table{width:100%;border-collapse:separate;border-spacing:0 6px}
 th{font-size:12px;color:#a3adb8;font-weight:600;text-align:right;padding:0 10px}th.l{text-align:left}
 td{background:#171d24;padding:8px 10px;text-align:right;white-space:nowrap}
@@ -612,9 +613,15 @@ tr.hid{display:none}#t tbody tr:nth-child(1) td.rk{color:#ffd700}#t tbody tr:nth
 @media (max-width:640px){td.opt,th.opt{display:none}.rt{font-size:17px}.lg,.ph{width:36px;height:36px}.lg img{max-width:30px;max-height:30px}}
 """
 JS = """
-const rows=[...document.querySelectorAll('#t tbody tr')];let ev='',q='';
-const ap=()=>rows.forEach(r=>r.classList.toggle('hid',!((!ev||r.dataset.ev===ev)&&(!q||r.dataset.n.includes(q)))));
-document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===b));ap()});
+const rows=[...document.querySelectorAll('#t tbody tr')];let ev='',sb='',q='';
+const ap=()=>rows.forEach(r=>r.classList.toggle('hid',!((!ev||r.dataset.ev===ev)&&(!sb||r.dataset.sub===sb)&&(!q||r.dataset.n.includes(q)))));
+const subs=document.getElementById('subs');
+const mk=()=>{subs.innerHTML='';sb='';if(!ev){return}
+ const m=new Map();rows.filter(r=>r.dataset.ev===ev).forEach(r=>m.set(r.dataset.sub,(m.get(r.dataset.sub)||0)+1));
+ const add=(v,l)=>{const b=document.createElement('button');b.textContent=l;b.dataset.sub=v;if(v===sb)b.className='on';b.onclick=()=>{sb=v;[...subs.children].forEach(x=>x.classList.toggle('on',x===b));ap()};subs.append(b)};
+ add('','すべて');subs.firstChild.className='on';
+ [...m.entries()].sort((a,b)=>b[1]-a[1]).forEach(([v,n])=>add(v,(v||'その他').replace(/ QP$/,'')+' '+n))};
+document.querySelectorAll('#rg button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));mk();ap()});
 document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 """
 
@@ -654,7 +661,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         ds = "–" if d is None else ("±0" if abs(d) < 0.5 else f"{'▲' if d > 0 else '▼'}{abs(d):,.0f}")
         prov = '<span class="prov">暫定</span>' if t["source"] == "provisional" else ""
         rows.append(
-            f'<tr data-ev="{H.escape(LEAGUE_OF_GROUP.get(t.get("region", ""), t.get("region", "")))}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
+            f'<tr data-ev="{H.escape(LEAGUE_OF_GROUP.get(t.get("region", ""), t.get("region", "")))}" data-sub="{H.escape(t.get("region", "") or "")}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
             f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
@@ -762,7 +769,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
-<div class="bar"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div>
+<div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
 <table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 {up_html}<h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
 <ul class="note"><li>勝率予想は、現在のレート(地域補正を含む)の差から期待勝率の式で計算した、シリーズ全体の勝率。大会が始まる前の対戦カードは、組み合わせが確定したものだけ表示。</li><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
