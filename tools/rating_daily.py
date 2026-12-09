@@ -737,6 +737,9 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             return None
         return (m["a"], m["b"]) if m["sa"] > m["sb"] else (m["b"], m["a"])
 
+    for m in sorted(ALLM, key=lambda m: m["start"]):
+        if m["ev"] in ("SEA QP",):
+            print("DBG", m["start"].astimezone(JST).strftime("%m/%d %H:%M"), repr(m["stage"]), m["a"], m["sa"], m["sb"], m["b"], "done" if m["done"] else "", "live" if m["live"] else "")
     by_ev: dict = {}
     for m in ALLM:
         by_ev.setdefault(m["ev"], []).append(m)
