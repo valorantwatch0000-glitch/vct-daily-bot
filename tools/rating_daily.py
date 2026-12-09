@@ -479,6 +479,15 @@ def board_2026(team: str, fallback: str) -> str:
     return "–"
 
 
+def board_region(team: str, region: str) -> tuple:
+    """地域とサブリージョンはロゴボードの区分を使う(無ければ従来の区分)。"""
+    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team))}
+    for key, v in _bs().get("sub", {}).items():
+        if nkey(key) in ks:
+            return v[0], v[1]
+    return LEAGUE_OF_GROUP.get(region, region), (region or "").replace(" QP", "")
+
+
 def board_kickoff(team: str) -> str:
     """ロゴボードの2027年の現状バッジ(ティア+段階)。"""
     bs = _bs()
@@ -620,7 +629,7 @@ const mk=()=>{subs.innerHTML='';sb='';if(!ev){return}
  const m=new Map();rows.filter(r=>r.dataset.ev===ev).forEach(r=>m.set(r.dataset.sub,(m.get(r.dataset.sub)||0)+1));
  const add=(v,l)=>{const b=document.createElement('button');b.textContent=l;b.dataset.sub=v;if(v===sb)b.className='on';b.onclick=()=>{sb=v;[...subs.children].forEach(x=>x.classList.toggle('on',x===b));ap()};subs.append(b)};
  add('','すべて');subs.firstChild.className='on';
- [...m.entries()].sort((a,b)=>b[1]-a[1]).forEach(([v,n])=>add(v,(v||'その他').replace(/ QP$/,'')+' '+n))};
+ [...m.entries()].sort((a,b)=>b[1]-a[1]).forEach(([v,n])=>add(v,(v||'その他')+' '+n))};
 document.querySelectorAll('#rg button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));mk();ap()});
 document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 """
@@ -661,7 +670,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         ds = "–" if d is None else ("±0" if abs(d) < 0.5 else f"{'▲' if d > 0 else '▼'}{abs(d):,.0f}")
         prov = '<span class="prov">暫定</span>' if t["source"] == "provisional" else ""
         rows.append(
-            f'<tr data-ev="{H.escape(LEAGUE_OF_GROUP.get(t.get("region", ""), t.get("region", "")))}" data-sub="{H.escape(t.get("region", "") or "")}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
+            f'<tr data-ev="{H.escape(board_region(t["team"], t.get("region", ""))[0])}" data-sub="{H.escape(board_region(t["team"], t.get("region", ""))[1])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
             f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')

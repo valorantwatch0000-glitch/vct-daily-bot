@@ -622,5 +622,591 @@
 "c",
 "Champions 9-12位"
 ]
+},
+"sub": {
+"Sentinels": [
+"Americas",
+"NA"
+],
+"100 Thieves": [
+"Americas",
+"NA"
+],
+"G2 Esports": [
+"Americas",
+"NA"
+],
+"NRG": [
+"Americas",
+"NA"
+],
+"ENVY": [
+"Americas",
+"NA"
+],
+"Shopify Rebellion Black": [
+"Americas",
+"NA"
+],
+"YFP": [
+"Americas",
+"NA"
+],
+"Cloud9": [
+"Americas",
+"NA"
+],
+"Oafs": [
+"Americas",
+"NA"
+],
+"Winthrop University": [
+"Americas",
+"NA"
+],
+"FlyQuest": [
+"Americas",
+"NA"
+],
+"Maryville University": [
+"Americas",
+"NA"
+],
+"Masterclass": [
+"Americas",
+"NA"
+],
+"Wildcard": [
+"Americas",
+"NA"
+],
+"counterfeit": [
+"Americas",
+"NA"
+],
+"SaD Esports": [
+"Americas",
+"NA"
+],
+"QoR": [
+"Americas",
+"NA"
+],
+"Shopify Rebellion Gold": [
+"Americas",
+"NA"
+],
+"Xora Esports": [
+"Americas",
+"NA"
+],
+"Yellow Dragon Gaming": [
+"Americas",
+"NA"
+],
+"MIBR": [
+"Americas",
+"BR"
+],
+"LOUD": [
+"Americas",
+"BR"
+],
+"2Game Esports": [
+"Americas",
+"BR"
+],
+"ELEVATE": [
+"Americas",
+"BR"
+],
+"Team Solid": [
+"Americas",
+"BR"
+],
+"Manticore": [
+"Americas",
+"BR"
+],
+"SÓ TEM VELHO": [
+"Americas",
+"BR"
+],
+"Mafiosos": [
+"Americas",
+"BR"
+],
+"Arashi": [
+"Americas",
+"BR"
+],
+"Fluxo W7M": [
+"Americas",
+"BR"
+],
+"Next": [
+"Americas",
+"BR"
+],
+"BRASIL2002": [
+"Americas",
+"BR"
+],
+"ARRANCA DREAMS": [
+"Americas",
+"BR"
+],
+"Master Bank": [
+"Americas",
+"BR"
+],
+"GANGUE": [
+"Americas",
+"BR"
+],
+"TIME DO B3M": [
+"Americas",
+"BR"
+],
+"Piranhas do Caribe": [
+"Americas",
+"BR"
+],
+"0 intelecto": [
+"Americas",
+"BR"
+],
+"La Masia": [
+"Americas",
+"BR"
+],
+"Leones": [
+"Americas",
+"LAN"
+],
+"FUEGO": [
+"Americas",
+"LAN"
+],
+"Contra": [
+"Americas",
+"LAN"
+],
+"Chivas Esports": [
+"Americas",
+"LAN"
+],
+"STREAMER ARENA": [
+"Americas",
+"LAN"
+],
+"Squirtle Rangers": [
+"Americas",
+"LAN"
+],
+"505": [
+"Americas",
+"LAN"
+],
+"Old School Kr3w": [
+"Americas",
+"LAN"
+],
+"KRÜ Esports": [
+"Americas",
+"LAS"
+],
+"LEVIATÁN": [
+"Americas",
+"LAS"
+],
+"9z Globant": [
+"Americas",
+"LAS"
+],
+"University War": [
+"Americas",
+"LAS"
+],
+"EL LEGADO": [
+"Americas",
+"LAS"
+],
+"ARG.MIX": [
+"Americas",
+"LAS"
+],
+"TRAMITE": [
+"Americas",
+"LAS"
+],
+"KRÜ BLAZE": [
+"Americas",
+"LAS"
+],
+"MALAJUNTA": [
+"Americas",
+"LAS"
+],
+"fracasados ny": [
+"Americas",
+"LAS"
+],
+"Fnatic": [
+"EMEA",
+"EU"
+],
+"Gentle Mates": [
+"EMEA",
+"EU"
+],
+"Team Heretics": [
+"EMEA",
+"EU"
+],
+"Team Liquid": [
+"EMEA",
+"EU"
+],
+"Karmine Corp": [
+"EMEA",
+"EU"
+],
+"Team Vitality": [
+"EMEA",
+"EU"
+],
+"GIANTX": [
+"EMEA",
+"EU"
+],
+"Barça eSports": [
+"EMEA",
+"EU"
+],
+"CGN Esports": [
+"EMEA",
+"EU"
+],
+"Eintracht Frankfurt": [
+"EMEA",
+"EU"
+],
+"Natus Vincere Junior": [
+"EMEA",
+"EU"
+],
+"Enterprise Esports": [
+"EMEA",
+"EU"
+],
+"MIR": [
+"EMEA",
+"EU"
+],
+"Joblife": [
+"EMEA",
+"EU"
+],
+"UCAM Esports Club": [
+"EMEA",
+"EU"
+],
+"Mandatory": [
+"EMEA",
+"EU"
+],
+"WIP Esports": [
+"EMEA",
+"EU"
+],
+"F9 EICAR": [
+"EMEA",
+"EU"
+],
+"Pixel Lumina": [
+"EMEA",
+"EU"
+],
+"Aurora Gaming": [
+"EMEA",
+"EU"
+],
+"xXxMasterProMegaTeamxXx": [
+"EMEA",
+"EU"
+],
+"Eternal Fire": [
+"EMEA",
+"TR"
+],
+"FUT Esports": [
+"EMEA",
+"TR"
+],
+"BBL Esports": [
+"EMEA",
+"TR"
+],
+"Galatasaray Esports": [
+"EMEA",
+"TR"
+],
+"Beşiktaş Esports": [
+"EMEA",
+"TR"
+],
+"PCIFIC Esports": [
+"EMEA",
+"TR"
+],
+"Fire Flux Esports": [
+"EMEA",
+"TR"
+],
+"Trigon Titans": [
+"EMEA",
+"TR"
+],
+"Misa Esports": [
+"EMEA",
+"TR"
+],
+"team apanthe": [
+"EMEA",
+"TR"
+],
+"Stallions Esports": [
+"EMEA",
+"MENA"
+],
+"Gamax Esports": [
+"EMEA",
+"MENA"
+],
+"Mix My Miks": [
+"EMEA",
+"MENA"
+],
+"No Org No Problem": [
+"EMEA",
+"MENA"
+],
+"Paper Rex": [
+"Pacific",
+"SEA"
+],
+"Oasis Gaming": [
+"Pacific",
+"SEA"
+],
+"Jade Lions": [
+"Pacific",
+"SEA"
+],
+"Team Secret x BOOM": [
+"Pacific",
+"SEA"
+],
+"Rex Regum Qeon": [
+"Pacific",
+"ID"
+],
+"M&M": [
+"Pacific",
+"ID"
+],
+"GAM Esports": [
+"Pacific",
+"VN"
+],
+"Fancy United Esports": [
+"Pacific",
+"VN"
+],
+"FULL SENSE": [
+"Pacific",
+"TH"
+],
+"Xipto Esports": [
+"Pacific",
+"TH"
+],
+"GODX": [
+"Pacific",
+"TH"
+],
+"Sharper Esports": [
+"Pacific",
+"TH"
+],
+"T1": [
+"Pacific",
+"KR"
+],
+"Gen.G": [
+"Pacific",
+"KR"
+],
+"VARREL": [
+"Pacific",
+"KR"
+],
+"Nongshim RedForce": [
+"Pacific",
+"KR"
+],
+"KIWOOM DRX": [
+"Pacific",
+"KR"
+],
+"Dplus Esports": [
+"Pacific",
+"KR"
+],
+"Not Outdone Anywhere": [
+"Pacific",
+"KR"
+],
+"For You": [
+"Pacific",
+"KR"
+],
+"30 Attack": [
+"Pacific",
+"KR"
+],
+"ToBe Gaming": [
+"Pacific",
+"KR"
+],
+"Crazy Raccoon": [
+"Pacific",
+"JP"
+],
+"ZETA DIVISION": [
+"Pacific",
+"JP"
+],
+"Murash Gaming": [
+"Pacific",
+"JP"
+],
+"QT DIG∞": [
+"Pacific",
+"JP"
+],
+"SCARZ": [
+"Pacific",
+"JP"
+],
+"REJECT": [
+"Pacific",
+"JP"
+],
+"FENNEL": [
+"Pacific",
+"JP"
+],
+"amenochihare": [
+"Pacific",
+"JP"
+],
+"LFT": [
+"Pacific",
+"JP"
+],
+"DetonatioN FocusMe": [
+"Pacific",
+"JP"
+],
+"Revenant XSpark": [
+"Pacific",
+"SA"
+],
+"SIGN Esports": [
+"Pacific",
+"SA"
+],
+"Kryon Esports": [
+"Pacific",
+"SA"
+],
+"GodLike Esports": [
+"Pacific",
+"SA"
+],
+"GOC Esports": [
+"Pacific",
+"SA"
+],
+"Trigger Point Esports": [
+"Pacific",
+"SA"
+],
+"RANKERS": [
+"Pacific",
+"SA"
+],
+"ZEXAR ESPORTS": [
+"Pacific",
+"SA"
+],
+"MeatZn": [
+"Pacific",
+"OCE"
+],
+"Bonkers": [
+"Pacific",
+"OCE"
+],
+"Finishers": [
+"Pacific",
+"OCE"
+],
+"TROOPERS": [
+"Pacific",
+"OCE"
+],
+"All Gamers": [
+"China",
+"CN"
+],
+"Bilibili Gaming": [
+"China",
+"CN"
+],
+"JD Gaming": [
+"China",
+"CN"
+],
+"EDward Gaming": [
+"China",
+"CN"
+],
+"TYLOO": [
+"China",
+"CN"
+],
+"Xi Lai Gaming": [
+"China",
+"CN"
+],
+"Nova Esports": [
+"China",
+"CN"
+],
+"Dragon Ranger Gaming": [
+"China",
+"CN"
+],
+"Trace Esports": [
+"China",
+"CN"
+],
+"Weibo Gaming": [
+"China",
+"CN"
+]
 }
 }
