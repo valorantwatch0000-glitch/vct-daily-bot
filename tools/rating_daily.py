@@ -466,7 +466,7 @@ def _badge(tier: str, text: str, title: str = "", force: str = "") -> str:
 
 def board_2026(team: str, fallback: str) -> str:
     """ロゴボードの2026最高結果バッジ(ティア+地域略称+結果)。ボードに無ければVLRの結果を中立の色で出す。"""
-    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team))}
+    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team)), nkey((CFG.get("board_alias") or {}).get(team, team))}
     for key, (cl, tx) in _bs().get("res", {}).items():
         if nkey(key) in ks:
             tier = "A+" if ("LCQ" in tx and "Play-In" not in tx) else {"c": "S+", "m": "S+", "v": "S", "t1": "A", "lq": "A+", "t2": "B"}.get(cl, "")
@@ -481,7 +481,7 @@ def board_2026(team: str, fallback: str) -> str:
 
 def board_region(team: str, region: str) -> tuple:
     """地域とサブリージョンはロゴボードの区分を使う(無ければ従来の区分)。"""
-    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team))}
+    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team)), nkey((CFG.get("board_alias") or {}).get(team, team))}
     for key, v in _bs().get("sub", {}).items():
         if nkey(key) in ks:
             return v[0], {"TH": "SEA", "VN": "SEA", "ID": "SEA"}.get(v[1], v[1])
@@ -491,7 +491,7 @@ def board_region(team: str, region: str) -> tuple:
 def board_kickoff(team: str) -> str:
     """ロゴボードの2027年の現状バッジ(ティア+段階)。"""
     bs = _bs()
-    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team))}
+    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team)), nkey((CFG.get("board_alias") or {}).get(team, team))}
     note = next((v for key, v in bs.get("notes", {}).items() if nkey(key) in ks), "")
     parts = [p for p in note.split(" / ") if p]
     stage, cl = None, ""
