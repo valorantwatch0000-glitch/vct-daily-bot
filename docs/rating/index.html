@@ -75,7 +75,7 @@ td{padding:7px 6px}td.rk{width:30px}.rt{font-size:16px}.mv{font-size:12px}
 @media (max-width:380px){.rt{font-size:14px}td.rk{width:24px}.res,.bd{font-size:11px}}
 </style></head><body><div class="wrap">
 <div class="kicker">VALORANT DAILY RATING</div><h1>VCT レート(Closed Qualifier 以降)</h1>
-<p class="sub">更新: 2026-12-10 06:25 JST ・ 146 チーム ・ 終了 211 試合</p>
+<p class="sub">更新: 2026-12-10 06:31 JST ・ 146 チーム ・ 終了 211 試合</p>
 <div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">直近の試合</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索"><button class="on" data-ev="">すべて</button><button data-ev="Americas">Americas</button><button data-ev="EMEA">EMEA</button><button data-ev="Pacific">Pacific</button><button data-ev="China">China</button></div><div class="bar" id="subs"></div>
@@ -100,7 +100,7 @@ const mk=()=>{subs.innerHTML='';sb='';if(!ev){return}
 document.querySelectorAll('#rg button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));mk();ap()});
 document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 
-(function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','rec'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});try{history.replaceState(null,'','#'+n)}catch(e){}}
+(function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','rec'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});try{history.replaceState(null,'','#'+n)}catch(e){}window.scrollTo(0,0)}
 tb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
 var h=(location.hash||'').slice(1);if(['rank','pred','rec'].indexOf(h)>=0)show(h)})();
 </script></body></html>
