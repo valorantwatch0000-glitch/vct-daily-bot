@@ -719,6 +719,7 @@ GUIDE = " / ".join(f"{k}({v['name']}) ×{v['weight']:g}" for k, v in CFG.get("ti
 
 
 RESULTS: dict = {}
+PREVW: dict = {}
 
 
 def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list, unknown: list) -> str:
@@ -745,7 +746,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             mc, ms = "fl", "–"
         else:
             mc, ms = ("up", f"▲{pr - mv}") if pr > mv else ("dn", f"▼{mv - pr}")
-        d = t["rating"] - prev[t["team"]] if t["team"] in prev else None
+        d = t["rating"] - PREVW[t["team"]] if t["team"] in PREVW else None
         dc = "fl" if d is None or abs(d) < 0.5 else "up" if d > 0 else "dn"
         ds = "–" if d is None else ("±0" if abs(d) < 0.5 else f"{'▲' if d > 0 else '▼'}{abs(d):,.0f}")
         prov = '<span class="prov">暫定</span>' if t["source"] == "provisional" else ""
@@ -889,7 +890,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">試合結果</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
-<div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(1週間)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
@@ -897,7 +898,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
 <li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
-<li>順位の変動・ポイントの増減は、前日までの最後の更新との比較(FIFAランキングと同じ見方)。NEW は前回の表に無かったチーム。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
+<li>順位の変動は前日までの最後の更新との比較(FIFAランキングと同じ見方)、ポイントの増減は1週間(7日前)との比較。NEW は前回の表に無かったチーム。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
 
 def player_page_stat(pid: str, cache: dict, span: str = "90d"):
@@ -1276,6 +1277,19 @@ def main() -> int:
     if prev and PRM.get("normalize_mean"):  # 過去の履歴も同じ基準(平均=基準値)にそろえて、順位変動・増減を比べられるようにする
         pm = sum(prev.values()) / len(prev)
         prev = {k: v + float(PRM["init"]) - pm for k, v in prev.items()}
+    # 増減は1週間の合計: 7日前以前の最後の履歴(無ければいちばん古い履歴)と比べる。そのチームがまだ履歴に無い日は、現れた最初の日から
+    global PREVW
+    wk = (now.astimezone(JST).date() - dt.timedelta(days=7)).isoformat()
+    cand = [d for d in sorted(hist) if d <= wk] or sorted(hist)[:1]
+    PREVW = {}
+    if cand:
+        days = [d for d in sorted(hist) if d >= cand[-1] and d < today]
+        for d in days:
+            h_ = hist[d]
+            hm = sum(h_.values()) / len(h_) if h_ else 0
+            for k_, v_ in h_.items():
+                if k_ not in PREVW:
+                    PREVW[k_] = v_ + (float(PRM["init"]) - hm if PRM.get("normalize_mean") else 0)
     notes += fetch_auto_logos(list(teams))
     global RESULTS
     RESULTS = fetch_placements(list(teams))
