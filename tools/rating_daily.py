@@ -628,7 +628,7 @@ h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3
 .mb{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,200px) minmax(0,1fr);gap:12px;align-items:center}
 .sd{display:flex;align-items:center;gap:10px;min-width:0;font-weight:600;color:#c9d1d9}.sd.fv{font-weight:900;color:#fff}
 .sd.rt2{flex-direction:row-reverse;text-align:right}.cn{min-width:0;overflow-wrap:anywhere}.cn small{display:block;color:#a3adb8;font-weight:500;font-size:11px;line-height:1.3}
-.mc .pbar{height:15px;font-size:11px;line-height:15px}.mc .pbar span{padding:0 8px;min-width:30px}.sc2{text-align:center}.sc2 b{font-size:15px}.sc2 small{display:block;color:#a3adb8;font-size:10px;margin-top:2px}.sc2 .pbar{margin-top:3px}.dl-up,.dl-dn{font-weight:800;font-size:12px;white-space:nowrap}.dl-up{color:#4cc98a}.dl-dn{color:#ff6b78}.mc .lg,.mc .ph{width:30px;height:30px;border-radius:8px}.mc .lg img{max-width:24px;max-height:24px}.mc .sd{font-size:13px;gap:8px}.mc .cn small{font-size:10px}
+.mc .pbar{height:15px;font-size:11px;line-height:15px}.mc .pbar span{padding:0 8px;min-width:30px}.sc2{text-align:center}.sc2 b{font-size:15px}.sc2 b small{display:inline;color:#a3adb8;font-size:11px;font-weight:500;margin:0 0 0 4px}.sc2 small{display:block;color:#a3adb8;font-size:10px;margin-top:2px}.sc2 .pbar{margin-top:3px}.dl-up,.dl-dn{font-weight:800;font-size:12px;white-space:nowrap}.dl-up{color:#4cc98a}.dl-dn{color:#ff6b78}.mc .lg,.mc .ph{width:30px;height:30px;border-radius:8px}.mc .lg img{max-width:24px;max-height:24px}.mc .sd{font-size:13px;gap:8px}.mc .cn small{font-size:10px}
 @media (max-width:640px){.mb{grid-template-columns:1fr 1fr;gap:8px}.mb .pbar{grid-column:1/-1;grid-row:2}.mc{padding:10px}}
 .pt td{font-size:14px}.pb{width:220px;min-width:160px}.pbar{display:flex;height:26px;border-radius:999px;overflow:hidden;background:#26303b;font-weight:800;font-size:12px}.pbar span{display:flex;align-items:center;min-width:34px;padding:0 10px;color:#0f1419}.pa{background:linear-gradient(90deg,#ff4655,#ff8a94);justify-content:flex-start}.pz{background:linear-gradient(90deg,#6aa8ff,#2563c9);justify-content:flex-end;color:#fff!important}
 #t tbody tr td{transition:background .15s}#t tbody tr:hover td{background:#1f2831}
@@ -821,7 +821,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         e = x["exp"]
         return (f'<div class="mc"><div class="mh"><b>{x["start"].astimezone(JST):%m/%d %H:%M}</b><span>{H.escape(x["ev"])}</span></div>'
                 f'<div class="mb">{side(x["w"], True, False, f"<span class=dl-up>+{x["dw"]:,.0f}</span>")}'
-                f'<div class="sc2"><b>{H.escape(str(x["score"]))}</b><div class="pbar"><span class="pa" style="width:{e*100:.1f}%"></span><span class="pz" style="width:{(1-e)*100:.1f}%"></span></div><small>勝者の事前予想 {e*100:.0f}%</small></div>'
+                f'<div class="sc2"><b>{x["score"]}</b><div class="pbar"><span class="pa" style="width:{e*100:.1f}%"></span><span class="pz" style="width:{(1-e)*100:.1f}%"></span></div><small>勝者の事前予想 {e*100:.0f}%</small></div>'
                 f'{side(x["l"], False, True, f"<span class=dl-dn>{x["dl"]:,.0f}</span>")}</div></div>')
 
     rl = "".join(rcard(x) for x in recent)
