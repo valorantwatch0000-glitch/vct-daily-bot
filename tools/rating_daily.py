@@ -647,6 +647,7 @@ h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3
 .sd.rt2{flex-direction:row-reverse;text-align:right}.cn{min-width:0;overflow-wrap:anywhere}.cn small{display:block;color:#a3adb8;font-weight:500;font-size:11px;line-height:1.3}
 .mc .pbar{height:15px;font-size:11px;line-height:15px}.mc .pbar span{padding:0 8px;min-width:30px}.sc2{text-align:center}.sc2 b{font-size:15px}.sc2 b small{display:inline;color:#a3adb8;font-size:11px;font-weight:500;margin:0 0 0 4px}.sc2 small{display:block;color:#a3adb8;font-size:10px;margin-top:2px}.sc2 .pbar{margin-top:3px}.dl-up,.dl-dn{font-weight:800;font-size:12px;white-space:nowrap}.dl-up{color:#4cc98a}.dl-dn{color:#ff6b78}.mc .lg,.mc .ph{width:30px;height:30px;border-radius:8px}.mc .lg img{max-width:24px;max-height:24px}.mc .sd{font-size:13px;gap:8px}.mc .cn small{font-size:10px}
 @media (max-width:640px){.mb{grid-template-columns:1fr 1fr;gap:8px}.mb .pbar,.mb>.sc2{grid-column:1/-1;grid-row:2}.mc{padding:10px}}
+.tabs{display:flex;gap:6px;margin:14px 0 6px;position:sticky;top:0;z-index:5;background:#0f1419;padding:8px 0;border-bottom:1px solid #26303b}.tabs button{flex:1;padding:10px 6px;border:0;border-radius:999px;background:#1a222c;color:#a3adb8;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.tabs button.on{background:linear-gradient(90deg,#ff4655,#c8243a);color:#fff}.tp[hidden]{display:none}
 .pt td{font-size:14px}.pb{width:220px;min-width:160px}.pbar{display:flex;height:26px;border-radius:999px;overflow:hidden;background:#26303b;font-weight:800;font-size:12px}.pbar span{display:flex;align-items:center;min-width:34px;padding:0 10px;color:#0f1419}.pa{background:linear-gradient(90deg,#ff4655,#ff8a94);justify-content:flex-start}.pz{background:linear-gradient(90deg,#6aa8ff,#2563c9);justify-content:flex-end;color:#fff!important}
 #t tbody tr td{transition:background .15s}#t tbody tr:hover td{background:#1f2831}
 #t tbody tr:nth-child(n+4):nth-child(-n+10) td{background:#1a222c}
@@ -691,6 +692,10 @@ const mk=()=>{subs.innerHTML='';sb='';if(!ev){return}
  [...m.entries()].sort((a,b)=>b[1]-a[1]).forEach(([v,n])=>add(v,(v||'その他')+' '+n))};
 document.querySelectorAll('#rg button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));mk();ap()});
 document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
+
+(function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','rec'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});try{history.replaceState(null,'','#'+n)}catch(e){}}
+tb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
+var h=(location.hash||'').slice(1);if(['rank','pred','rec'].indexOf(h)>=0)show(h)})();
 """
 
 
@@ -863,9 +868,13 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
+<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">直近の試合</button></div>
+<div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-{up_html}<h2>直近の試合</h2><div class="mg">{rl}</div>
+</div>
+<div class="tp" id="tp-pred" hidden>{up_html}</div>
+<div class="tp" id="tp-rec" hidden><h2>直近の試合</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>勝率予想は、現在のレート(地域補正を含む)の差から期待勝率の式で計算した、シリーズ全体の勝率。大会が始まる前の対戦カードは、組み合わせが確定したものだけ表示。</li><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
