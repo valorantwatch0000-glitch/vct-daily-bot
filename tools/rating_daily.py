@@ -545,6 +545,21 @@ def fetch_placements(team_names: list) -> dict:
     return cache
 
 
+def _lighten(im):
+    """暗い色(黒系)が大きな割合を占めるロゴは、暗い色の部分だけ明るい色にして暗い背景で見えるようにする。"""
+    px = list(im.getdata())
+    op = [p for p in px if p[3] > 40]
+    if not op:
+        return im
+    dark = [p for p in op if 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] < 60]
+    if len(dark) / len(op) < 0.7:
+        return im
+    out = [((236, 239, 243, p[3]) if (p[3] > 0 and 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] < 60) else p) for p in px]
+    n = im.copy()
+    n.putdata(out)
+    return n
+
+
 def logo_html(team: str) -> str:
     """Small inline logo (max 88px, so the page stays light). Falls back to the bot's initials circle."""
     if team in _LOGO_CACHE:
@@ -562,6 +577,8 @@ def logo_html(team: str) -> str:
         if e:
             im = Image.open(os.path.join(vr.LOGO_DIR, e["file"])).convert("RGBA")
             im.thumbnail((88, 88))
+            if not e.get("glow") and not any(k in e["file"] for k in ("Fluxo", "Mafiosos", "BAAM", "BOOM Esports")):
+                im = _lighten(im)
             buf = io.BytesIO()
             im.save(buf, "PNG", optimize=True)
             glow = "filter:drop-shadow(0 0 1px #f2f4f7) drop-shadow(0 0 1px #f2f4f7);" if e.get("glow") else ""
@@ -579,6 +596,7 @@ def logo_html(team: str) -> str:
             if os.path.exists(fp):
                 im = Image.open(fp).convert("RGBA")
                 im.thumbnail((88, 88))
+                im = _lighten(im)
                 buf = io.BytesIO()
                 im.save(buf, "PNG", optimize=True)
                 out = f'<div class="lg"><img alt="" src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}"></div>'
