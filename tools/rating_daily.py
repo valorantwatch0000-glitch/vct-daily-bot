@@ -636,7 +636,24 @@ h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3
 #t tbody tr:nth-child(-n+3) .tm{font-size:17px}#t tbody tr:nth-child(1) .lg,#t tbody tr:nth-child(1) .ph{box-shadow:0 0 0 2px #ffd700,0 0 16px #ffd70088}
 #t tbody tr:nth-child(2) .lg,#t tbody tr:nth-child(2) .ph{box-shadow:0 0 0 2px #c9d1d9}#t tbody tr:nth-child(3) .lg,#t tbody tr:nth-child(3) .ph{box-shadow:0 0 0 2px #cd7f32}
 #t tbody tr:nth-child(n+4):nth-child(-n+10) .rt{color:#fff}
-@media (max-width:640px){td.opt,th.opt{display:none}.rt{font-size:17px}.lg,.ph{width:36px;height:36px}.lg img{max-width:30px;max-height:30px}}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tm>div{min-width:0;overflow-wrap:anywhere}
+.bar button{white-space:nowrap}
+@media (max-width:900px){.wrap{max-width:100%}td.opt,th.opt{display:none}}
+@media (max-width:640px){
+body{padding:14px 10px;font-size:14px}h1{font-size:23px}h2{font-size:15px}
+td{padding:7px 6px}td.rk{width:30px}.rt{font-size:16px}.mv{font-size:12px}
+.lg,.ph{width:34px;height:34px}.lg img{max-width:28px;max-height:28px}.tm{gap:8px}
+#t tbody tr:nth-child(1) .rt{font-size:20px}#t tbody tr:nth-child(2) .rt{font-size:19px}#t tbody tr:nth-child(3) .rt{font-size:18px}
+#t tbody tr:nth-child(-n+3) .tm{font-size:15px}
+.bar input{flex-basis:100%}
+.pt,.pt thead,.pt tbody,.pt tr,.pt td{display:block}.pt thead{display:none}
+.pt tr{background:#171d24;border-radius:14px;padding:8px 10px;margin:0 0 8px}
+.pt td{background:none;padding:2px 0;border-radius:0!important;white-space:normal;text-align:left}
+.pt td.dt,.pt td.sg{display:inline-block;color:#a3adb8;font-size:12px;margin-right:8px}
+.pt .pb{width:auto;min-width:0;padding:6px 0}
+}
+@media (max-width:380px){.rt{font-size:14px}td.rk{width:24px}.res,.bd{font-size:11px}}
 """
 JS = """
 const rows=[...document.querySelectorAll('#t tbody tr')];let ev='',sb='',q='';
@@ -780,7 +797,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     upc.sort(key=lambda x: x["start"])
     upc = upc[:150]
     def urow(x):
-        return (f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l"><small>{H.escape(x["stage"])}</small></td>'
+        return (f'<tr><td class="l dt">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l sg"><small>{H.escape(x["stage"])}</small></td>'
                 f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["a"]) > 30 else logo_html(x["a"])}<div>{H.escape(x["a"])}</div></div></td>'
                 f'<td class="pb"><div class="pbar"><span class="pa" style="width:{x["pa"]*100:.1f}%">{x["pa"]*100:.0f}%</span><span class="pz" style="width:{(1-x["pa"])*100:.1f}%">{(1-x["pa"])*100:.0f}%</span></div></td>'
                 f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["b"]) > 30 else logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td></tr>')
@@ -817,8 +834,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
-<table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
-{up_html}<h2>直近の試合</h2><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table>
+<div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+{up_html}<h2>直近の試合</h2><div class="sc"><table><thead><tr><th class="l">日時</th><th class="l">大会</th><th class="l">結果</th><th>勝者の期待勝率</th><th>勝者</th><th>敗者</th></tr></thead><tbody>{rl}</tbody></table></div>
 <ul class="note"><li>勝率予想は、現在のレート(地域補正を含む)の差から期待勝率の式で計算した、シリーズ全体の勝率。大会が始まる前の対戦カードは、組み合わせが確定したものだけ表示。</li><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
