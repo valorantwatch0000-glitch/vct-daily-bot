@@ -622,7 +622,7 @@ tr.hid{display:none}
 h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3px solid #ff4655}
 .rgh{display:inline-block;padding:4px 16px;border-radius:999px;background:linear-gradient(90deg,#ff4655,#c8243a);color:#fff;font-weight:900;letter-spacing:.06em;margin-top:22px}
 .rg-EMEA{background:linear-gradient(90deg,#2563c9,#1a4a9c)}.rg-Pacific{background:linear-gradient(90deg,#3f8f2a,#2c6a1c)}.rg-China{background:linear-gradient(90deg,#e07b00,#a65a00)}.rg-その他{background:#3a4552}
-.pt td{font-size:14px}
+.pt td{font-size:14px}.pb{width:220px;min-width:160px}.pbar{display:flex;height:26px;border-radius:999px;overflow:hidden;background:#26303b;font-weight:800;font-size:12px}.pbar span{display:flex;align-items:center;min-width:34px;padding:0 10px;color:#0f1419}.pa{background:linear-gradient(90deg,#ff4655,#ff8a94);justify-content:flex-start}.pz{background:linear-gradient(90deg,#6aa8ff,#2563c9);justify-content:flex-end;color:#fff!important}
 #t tbody tr td{transition:background .15s}#t tbody tr:hover td{background:#1f2831}
 #t tbody tr:nth-child(n+4):nth-child(-n+10) td{background:#1a222c}
 #t tbody tr:nth-child(n+4):nth-child(-n+10) td.rk{color:#ff6b78}
@@ -781,10 +781,9 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     upc = upc[:150]
     def urow(x):
         return (f'<tr><td class="l">{x["start"].astimezone(JST):%m/%d %H:%M}</td><td class="l"><small>{H.escape(x["stage"])}</small></td>'
-                f'<td class="{"up" if x["pa"] >= 0.5 else "fl"}">{x["pa"]*100:.0f}%</td>'
                 f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["a"]) > 30 else logo_html(x["a"])}<div>{H.escape(x["a"])}</div></div></td>'
-                f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["b"]) > 30 else logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td>'
-                f'<td class="{"up" if x["pa"] < 0.5 else "fl"}">{(1-x["pa"])*100:.0f}%</td></tr>')
+                f'<td class="pb"><div class="pbar"><span class="pa" style="width:{x["pa"]*100:.1f}%">{x["pa"]*100:.0f}%</span><span class="pz" style="width:{(1-x["pa"])*100:.1f}%">{(1-x["pa"])*100:.0f}%</span></div></td>'
+                f'<td class="l"><div class="tm">{"" if x.get("fake") and len(x["b"]) > 30 else logo_html(x["b"])}<div>{H.escape(x["b"])}</div></div></td></tr>')
 
     def reg_of(x):
         r = LEAGUE_OF_GROUP.get(x["ev"])
@@ -806,7 +805,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             continue
         up_html += f'<h2 class="rgh rg-{rg_}">{rg_}</h2>'
         for en_, xs in sorted(evs.items(), key=lambda kv: kv[1][0]["start"]):
-            up_html += (f'<h3>{H.escape(en_)}</h3><table class="pt"><thead><tr><th class="l">日時</th><th class="l">ステージ</th><th>勝率</th><th class="l">チームA</th><th class="l">チームB</th><th>勝率</th></tr></thead><tbody>'
+            up_html += (f'<h3>{H.escape(en_)}</h3><table class="pt"><thead><tr><th class="l">日時</th><th class="l">ステージ</th><th class="l">チームA</th><th>勝率(合計100%)</th><th class="l">チームB</th></tr></thead><tbody>'
                         + "".join(urow(x) for x in xs) + "</tbody></table>")
     if up_html:
         up_html = '<h2>これからの試合 勝率予想(地域別・Grand Finalまで)</h2>' + up_html
