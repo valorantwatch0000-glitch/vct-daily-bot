@@ -1,7 +1,7 @@
 name: Rating daily update
 on:
   schedule:
-    - cron: "30 */2 * * *"   # every 2 hours at :30 (UTC), i.e. :30 JST on even-offset hours
+    - cron: "0 */2 * * *"   # every 2 hours on the hour (UTC even hours = JST odd hours: 1:00, 3:00, ... 23:00)
   workflow_dispatch:
   push:
     branches: [rating-daily]   # test runs while the feature branch is open
