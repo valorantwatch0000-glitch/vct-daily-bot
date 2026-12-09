@@ -1,7 +1,7 @@
 name: Rating daily update
 on:
   schedule:
-    - cron: "30 2,14 * * *"   # 11:30 JST and 23:30 JST (after the day's matches are on VLR.gg)
+    - cron: "30 */2 * * *"   # every 2 hours at :30 (UTC), i.e. :30 JST on even-offset hours
   workflow_dispatch:
   push:
     branches: [rating-daily]   # test runs while the feature branch is open
