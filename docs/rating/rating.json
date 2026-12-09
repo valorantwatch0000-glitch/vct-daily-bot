@@ -798,6 +798,20 @@
   "region_adj": 31.9
  },
  {
+  "team": "Fancy United Esports",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9777.3,
+  "rating": 9954.6,
+  "w": 2,
+  "l": 0,
+  "mw": 4,
+  "ml": 2,
+  "games": 2,
+  "region": "SEA QP",
+  "region_adj": 4.8
+ },
+ {
   "team": "SÓ TEM VELHO",
   "event": "Brazil QP",
   "source": "players",
@@ -880,20 +894,6 @@
   "games": 6,
   "region": "LATAM North QP",
   "region_adj": 88.9
- },
- {
-  "team": "Fancy United Esports",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9777.3,
-  "rating": 9875.7,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1,
-  "region": "SEA QP",
-  "region_adj": 4.8
  },
  {
   "team": "Winthrop University",
@@ -1062,20 +1062,6 @@
   "games": 3,
   "region": "NA QP",
   "region_adj": 135.7
- },
- {
-  "team": "Jade Lions",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9733.2,
-  "rating": 9814.3,
-  "w": 1,
-  "l": 0,
-  "mw": 2,
-  "ml": 1,
-  "games": 1,
-  "region": "SEA QP",
-  "region_adj": 4.8
  },
  {
   "team": "Arashi",
@@ -1300,6 +1286,20 @@
   "games": 5,
   "region": "EU QP",
   "region_adj": 31.9
+ },
+ {
+  "team": "Jade Lions",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9733.2,
+  "rating": 9735.4,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 3,
+  "games": 2,
+  "region": "SEA QP",
+  "region_adj": 4.8
  },
  {
   "team": "ARRANCA DREAMS",
@@ -1596,6 +1596,20 @@
   "region_adj": 88.9
  },
  {
+  "team": "GODX",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9727.2,
+  "rating": 9641.8,
+  "w": 1,
+  "l": 1,
+  "mw": 2,
+  "ml": 2,
+  "games": 2,
+  "region": "SEA QP",
+  "region_adj": 4.8
+ },
+ {
   "team": "Xora Esports",
   "event": "NA QP",
   "source": "players",
@@ -1778,20 +1792,6 @@
   "region_adj": 40.2
  },
  {
-  "team": "GODX",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9727.2,
-  "rating": 9574.0,
-  "w": 0,
-  "l": 1,
-  "mw": 0,
-  "ml": 2,
-  "games": 1,
-  "region": "SEA QP",
-  "region_adj": 4.8
- },
- {
   "team": "KRÜ BLAZE",
   "event": "LATAM South QP",
   "source": "players",
@@ -1890,20 +1890,6 @@
   "region_adj": 11.8
  },
  {
-  "team": "Team Secret x BOOM",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9685.3,
-  "rating": 9529.3,
-  "w": 0,
-  "l": 1,
-  "mw": 0,
-  "ml": 2,
-  "games": 1,
-  "region": "SEA QP",
-  "region_adj": 4.8
- },
- {
   "team": "La Masia",
   "event": "EU QP",
   "source": "players",
@@ -1986,6 +1972,20 @@
   "games": 2,
   "region": "South Asia QP",
   "region_adj": 4.9
+ },
+ {
+  "team": "Team Secret x BOOM",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9685.3,
+  "rating": 9461.6,
+  "w": 0,
+  "l": 2,
+  "mw": 0,
+  "ml": 4,
+  "games": 2,
+  "region": "SEA QP",
+  "region_adj": 4.8
  },
  {
   "team": "Misa Esports",
