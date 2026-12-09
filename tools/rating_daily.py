@@ -546,17 +546,16 @@ def fetch_placements(team_names: list) -> dict:
 
 
 def _lighten(im):
-    """暗い色(黒系)が大きな割合を占めるロゴは、暗い色の部分だけ明るい色にして暗い背景で見えるようにする。"""
+    """真っ黒に近い色(黒〜濃いグレー)が大半のロゴだけ、その部分を明るい色にして暗い背景で見えるようにする。"""
+    def blk(p):
+        return p[3] > 0 and max(p[:3]) < 70 and max(p[:3]) - min(p[:3]) < 30
+
     px = list(im.getdata())
     op = [p for p in px if p[3] > 40]
-    if not op:
+    if not op or sum(1 for p in op if blk(p)) / len(op) < 0.7:
         return im
-    dark = [p for p in op if 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] < 60]
-    if len(dark) / len(op) < 0.7:
-        return im
-    out = [((236, 239, 243, p[3]) if (p[3] > 0 and 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] < 60) else p) for p in px]
     n = im.copy()
-    n.putdata(out)
+    n.putdata([((236, 239, 243, p[3]) if blk(p) else p) for p in px])
     return n
 
 
