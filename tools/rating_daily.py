@@ -207,13 +207,14 @@ def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None, base_of
         cross = bool(share and rwn and rln and rwn != rln)
         ow, ol = (off.get(rwn, 0.0), off.get(rln, 0.0)) if cross else (0.0, 0.0)
         e = 1 / (1 + 10 ** (-((w["rating"] + ow) - (l["rating"] + ol)) / prm["div"]))
+        pw = 1 / (1 + 10 ** (-((w["rating"] + ow) - (l["rating"] + ol)) / CFG.get("predict_div", prm["div"])))  # 勝率予想ページと同じ式の事前勝率
         km = lambda t: prm["k"] * (prm["boost1"] if t["games"] < prm["games1"] else prm["boost2"] if t["games"] < prm["games2"] else 1.0)  # noqa: E731
         wt = float(m.get("wt", 1.0))  # 大会の重み(サッカーのEloのK値の大会別係数に相当)
         dw, dl = wt * km(w) * (s - e), wt * km(l) * (s - e)
         if m.get("elim"):  # 敗退戦の負けは減点を少なくする(サッカーのFIFAランキングは敗退戦の負けを減点しない)
             dl *= float(prm.get("elim_loss_factor", 1.0))
             dw *= float(prm.get("elim_gain_factor", 1.0))  # 勝者の加点も同じ割合にして、増減の合計が偏らないようにする
-        log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else "") + (" 敗退戦" if m.get("elim") else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, dw=dw, dl=-dl))
+        log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else "") + (" 敗退戦" if m.get("elim") else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, pw=pw, dw=dw, dl=-dl))
         if cross:  # 加点・減点の一部(region_share)は両チームの地域全体の補正へ、残りをそのチームへ
             off[rwn] = off.get(rwn, 0.0) + share * dw
             off[rln] = off.get(rln, 0.0) - share * dl
@@ -648,6 +649,7 @@ h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3
 .mc .pbar{height:15px;font-size:11px;line-height:15px}.mc .pbar span{padding:0 8px;min-width:30px}.sc2{text-align:center}.sc2 b{font-size:15px}.sc2 b small{display:inline;color:#a3adb8;font-size:11px;font-weight:500;margin:0 0 0 4px}.sc2 small{display:block;color:#a3adb8;font-size:10px;margin-top:2px}.sc2 .pbar{margin-top:3px}.dl-up,.dl-dn{font-weight:800;font-size:12px;white-space:nowrap}.dl-up{color:#4cc98a}.dl-dn{color:#ff6b78}.mc .lg,.mc .ph{width:30px;height:30px;border-radius:8px}.mc .lg img{max-width:24px;max-height:24px}.mc .sd{font-size:13px;gap:8px}.mc .cn small{font-size:10px}
 @media (max-width:640px){.mb{grid-template-columns:1fr 1fr;gap:8px}.mb .pbar,.mb>.sc2{grid-column:1/-1;grid-row:2}.mc{padding:10px}}
 .tabs{display:flex;gap:6px;margin:14px 0 6px;position:sticky;top:0;z-index:5;background:#0f1419;padding:8px 0;border-bottom:1px solid #26303b}.tabs button{flex:1;padding:10px 6px;border:0;border-radius:999px;background:#1a222c;color:#a3adb8;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.tabs button.on{background:linear-gradient(90deg,#ff4655,#c8243a);color:#fff}.tp[hidden]{display:none}
+.mc.gk{background:linear-gradient(90deg,#3a2f0c,#171d24 55%);box-shadow:0 0 0 1px #ffd70099,0 0 18px #ffd70040;animation:gkp 2.4s ease-in-out infinite}@keyframes gkp{50%{box-shadow:0 0 0 1px #ffd700,0 0 26px #ffd70070}}.gkb{margin-left:auto;color:#ffd700;font-weight:900;font-size:11px;white-space:nowrap;text-shadow:0 0 8px #ffd70088}
 .pt td{font-size:14px}.pb{width:220px;min-width:160px}.pbar{display:flex;height:26px;border-radius:999px;overflow:hidden;background:#26303b;font-weight:800;font-size:12px}.pbar span{display:flex;align-items:center;min-width:34px;padding:0 10px;color:#0f1419}.pa{background:linear-gradient(90deg,#ff4655,#ff8a94);justify-content:flex-start}.pz{background:linear-gradient(90deg,#6aa8ff,#2563c9);justify-content:flex-end;color:#fff!important}
 #t tbody tr td{transition:background .15s}#t tbody tr:hover td{background:#1f2831}
 #t tbody tr:nth-child(n+4):nth-child(-n+10) td{background:#1a222c}
@@ -738,7 +740,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
             f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
-    recent = sorted(log, key=lambda x: x["start"], reverse=True)[:30]
+    recent = sorted(log, key=lambda x: x["start"], reverse=True)
     upc, seen_u = [], set()
     now_utc = dt.datetime.now(dt.timezone.utc)
     for u in sorted(UPCOMING, key=lambda x: x["start"]):
@@ -840,8 +842,10 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                 f'{side(x["b"], pa < 0.5, True)}</div></div>')
 
     def rcard(x):
-        e = x["exp"]
-        return (f'<div class="mc"><div class="mh"><b>{x["start"].astimezone(JST):%m/%d %H:%M}</b><span>{H.escape(x["ev"])}</span></div>'
+        e = x["pw"]
+        gk = e <= 0.30
+        badge = '<span class="gkb">⚡ ジャイアントキリング</span>' if gk else ""
+        return (f'<div class="mc{" gk" if gk else ""}"><div class="mh"><b>{x["start"].astimezone(JST):%m/%d %H:%M}</b><span>{H.escape(x["ev"])}</span>{badge}</div>'
                 f'<div class="mb">{side(x["w"], True, False, f"<span class=dl-up>+{x["dw"]:,.0f}</span>")}'
                 f'<div class="sc2"><b>{x["score"]}</b><div class="pbar"><span class="pa" style="width:{e*100:.1f}%"></span><span class="pz" style="width:{(1-e)*100:.1f}%"></span></div><small>勝者の事前予想 {e*100:.0f}%</small></div>'
                 f'{side(x["l"], False, True, f"<span class=dl-dn>{x["dl"]:,.0f}</span>")}</div></div>')
@@ -868,13 +872,13 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
-<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">直近の試合</button></div>
+<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">試合結果</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
-<div class="tp" id="tp-rec" hidden><h2>直近の試合</h2><div class="mg">{rl}</div></div>
+<div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>勝率予想は、現在のレート(地域補正を含む)の差から期待勝率の式で計算した、シリーズ全体の勝率。大会が始まる前の対戦カードは、組み合わせが確定したものだけ表示。</li><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
