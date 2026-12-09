@@ -484,7 +484,7 @@ def board_region(team: str, region: str) -> tuple:
     ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team))}
     for key, v in _bs().get("sub", {}).items():
         if nkey(key) in ks:
-            return v[0], v[1]
+            return v[0], {"TH": "SEA", "VN": "SEA", "ID": "SEA"}.get(v[1], v[1])
     return LEAGUE_OF_GROUP.get(region, region), (region or "").replace(" QP", "")
 
 
