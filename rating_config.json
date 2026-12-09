@@ -264,5 +264,6 @@
   "budget_sec": 1500
  },
  "recompute_players": false,
- "predict_div": 1000
+ "predict_div": 1000,
+ "board_alias": {"Team Secret x BOOM": "Team Secret X BOOM Esports", "La Masia": "la Masia (France)", "amenochihare": "雨のち晴れ"}
 }
