@@ -699,6 +699,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     def known(x):
         return x if x and not vb.is_tbd(x) and x in teams else None
 
+    for m in ALLM:
+        if m['ev'] in ('SEA QP','Japan QP'): print('DBG', m['ev'], m['stage'], m['a'], '|', m['b'], m['start'], m['done'], m['live'])
     by_ev: dict = {}
     for m in ALLM:
         by_ev.setdefault(m["ev"], []).append(m)
