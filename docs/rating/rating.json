@@ -1274,6 +1274,20 @@
   "region_adj": 1.1
  },
  {
+  "team": "Sharper Esports",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9759.7,
+  "rating": 9741.7,
+  "w": 1,
+  "l": 1,
+  "mw": 3,
+  "ml": 3,
+  "games": 2,
+  "region": "SEA QP",
+  "region_adj": 4.8
+ },
+ {
   "team": "UCAM Esports Club",
   "event": "EU QP",
   "source": "players",
@@ -1398,20 +1412,6 @@
   "games": 3,
   "region": "Korea QP",
   "region_adj": 40.2
- },
- {
-  "team": "Sharper Esports",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9759.7,
-  "rating": 9688.2,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1,
-  "region": "SEA QP",
-  "region_adj": 4.8
  },
  {
   "team": "SaD Esports",
@@ -1638,20 +1638,6 @@
   "region_adj": 130.9
  },
  {
-  "team": "M&M",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9722.5,
-  "rating": 9633.7,
-  "w": 0,
-  "l": 1,
-  "mw": 1,
-  "ml": 2,
-  "games": 1,
-  "region": "SEA QP",
-  "region_adj": 4.8
- },
- {
   "team": "Trigon Titans",
   "event": "Türkiye QP",
   "source": "players",
@@ -1790,6 +1776,20 @@
   "games": 2,
   "region": "Korea QP",
   "region_adj": 40.2
+ },
+ {
+  "team": "M&M",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9722.5,
+  "rating": 9580.2,
+  "w": 0,
+  "l": 2,
+  "mw": 2,
+  "ml": 4,
+  "games": 2,
+  "region": "SEA QP",
+  "region_adj": 4.8
  },
  {
   "team": "KRÜ BLAZE",
