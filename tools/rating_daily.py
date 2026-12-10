@@ -374,7 +374,11 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
                 rd = fetch_rounds(href, ROUNDS) if href else None
                 if rd and (sum(x[0] > x[1] for x in rd), sum(x[1] > x[0] for x in rd)) != (m.sa, m.sb):
                     rd = None  # map count disagrees with the series score: do not trust the rounds
-                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, rounds=rd, wt=tier_weight(ev), tier=ev.get("tier", ""), elim=is_elim(m.stage, ev)))
+                sa, sb = m.sa, m.sb
+                if max(sa, sb) >= 10 and sa != sb:  # スコアがマップ数でなくラウンド数(1マップだけの試合、例: Radiant Invitational)。1-0 のシリーズ+そのラウンドとして扱う
+                    rd = [[sa, sb]]
+                    sa, sb = (1, 0) if sa > sb else (0, 1)
+                out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=sa, sb=sb, rounds=rd, wt=tier_weight(ev), tier=ev.get("tier", ""), elim=is_elim(m.stage, ev)))
                 n += 1
         notes.append(f"{ev['label']}: 終了 {n} 試合")
     return out, notes
