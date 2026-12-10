@@ -533,7 +533,14 @@ def board_region(team: str, region: str) -> tuple:
     for key, v in _bs().get("sub", {}).items():
         if nkey(key) in ks:
             return v[0], {"TH": "SEA", "VN": "SEA", "ID": "SEA"}.get(v[1], v[1])
-    return LEAGUE_OF_GROUP.get(region, region), (region or "").replace(" QP", "")
+    sub = (region or "").replace(" QP", "")
+    return LEAGUE_OF_GROUP.get(region, region), {"China": "CN"}.get(sub, sub)
+
+
+def on_board(team: str) -> bool:
+    """ロゴボードにいるチーム(board_status.json の区分にある、または設定 board_extra に名前がある)。"""
+    ks = {nkey(team), nkey((CFG.get("logo_alias") or {}).get(team, team)), nkey((CFG.get("board_alias") or {}).get(team, team))}
+    return any(nkey(k) in ks for k in _bs().get("sub", {})) or any(nkey(x) in ks for x in CFG.get("board_extra", []))
 
 
 def board_kickoff(team: str) -> str:
@@ -758,7 +765,7 @@ PREVW: dict = {}
 def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list, unknown: list) -> str:
     order = sorted(teams.values(), key=lambda t: (-t["rating"], t["team"]))
     if CFG.get("hide_other"):  # ロゴボードの「その他」(地域が決まらないチーム)は表に載せない
-        order = [t for t in order if board_region(t["team"], t.get("region", ""))[0] in ("Americas", "EMEA", "Pacific", "China")]
+        order = [t for t in order if on_board(t["team"]) and board_region(t["team"], t.get("region", ""))[0] in ("Americas", "EMEA", "Pacific", "China")]
     rank, last = {}, None
     for i, t in enumerate(order, 1):
         r = round(t["rating"], 1)
