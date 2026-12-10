@@ -730,7 +730,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         rank[t["team"]] = rank[last] if last is not None and r == round(teams[last]["rating"], 1) else i
         last = t["team"]
     events = list(dict.fromkeys(t["event"] for t in order))
-    prank, lastp = {}, None  # 前回の順位(FIFAランキングのように順位の上下を出す)
+    prev = PREVW or prev  # 順位の変動も増減と同じく1週間前との比較
+    prank, lastp = {}, None  # 1週間前の順位(FIFAランキングのように順位の上下を出す)
     for i, (tn, pv) in enumerate(sorted(prev.items(), key=lambda kv: (-kv[1], kv[0])), 1):
         prank[tn] = prank[lastp] if lastp is not None and round(pv, 1) == round(prev[lastp], 1) else i
         lastp = tn
@@ -890,7 +891,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">試合結果</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
-<div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(1週間)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(1週間)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(1週間)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
@@ -898,7 +899,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
 <li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
-<li>順位の変動は前日までの最後の更新との比較(FIFAランキングと同じ見方)、ポイントの増減は1週間(7日前)との比較。NEW は前回の表に無かったチーム。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
+<li>順位の変動・ポイントの増減は1週間(7日前)との比較(FIFAランキングと同じ見方)。NEW は1週間前の表に無かったチーム。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
 
 
 def player_page_stat(pid: str, cache: dict, span: str = "90d"):
