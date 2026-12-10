@@ -780,9 +780,9 @@
   "source": "players"
  },
  "Titan Esports Club": {
-  "prior": 10000.0,
-  "event": "China Evolution Act 1",
-  "source": "provisional"
+  "prior": 9983.2,
+  "event": "China Evolution Act 2",
+  "source": "players"
  },
  "ACE": {
   "prior": 10000.0,
@@ -810,8 +810,8 @@
   "source": "provisional"
  },
  "Victory No Limits Gaming": {
-  "prior": 10000.0,
+  "prior": 10060.0,
   "event": "China Split Alpha Pro",
-  "source": "provisional"
+  "source": "players"
  }
 }
