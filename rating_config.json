@@ -287,6 +287,42 @@
    "group": "China",
    "stats": true,
    "tier": "C"
+  },
+  {
+   "pattern": "Radiant International Invitational",
+   "label": "オフ: Radiant International Invitational",
+   "region": "オフシーズン",
+   "group": "オフシーズン",
+   "stats": false,
+   "offseason": true,
+   "list": "https://www.vlr.gg/events/?tier=all"
+  },
+  {
+   "pattern": "Red Bull Home Ground",
+   "label": "オフ: Red Bull Home Ground",
+   "region": "オフシーズン",
+   "group": "オフシーズン",
+   "stats": false,
+   "offseason": true,
+   "list": "https://www.vlr.gg/events/?tier=all"
+  },
+  {
+   "pattern": "Shanghai Esports Masters",
+   "label": "オフ: Shanghai Esports Masters",
+   "region": "オフシーズン",
+   "group": "オフシーズン",
+   "stats": false,
+   "offseason": true,
+   "list": "https://www.vlr.gg/events/?tier=all"
+  },
+  {
+   "pattern": "Project Blender.{0,15}Phase 3",
+   "label": "オフ: Project Blender Phase 3",
+   "region": "オフシーズン",
+   "group": "オフシーズン",
+   "stats": false,
+   "offseason": true,
+   "list": "https://www.vlr.gg/events/?tier=all"
   }
  ],
  "predict_div": 1000,
@@ -311,5 +347,6 @@
   "Havoc & Yonder Gaming",
   "Ambitious Legend Gaming",
   "LNG Esports"
- ]
+ ],
+ "offseason_factor": 0.5
 }

@@ -279,7 +279,8 @@ def fetch_rounds(href: str, cache: dict):
 def tier_weight(ev: dict) -> float:
     """大会のグレード(S+/S/A/B/C)から重みを引く。グレード未設定なら weight(既定1.0)。"""
     t = CFG.get("tiers", {}).get(ev.get("tier", ""))
-    return float(t["weight"]) if t else float(ev.get("weight", 1.0))
+    w = float(t["weight"]) if t else float(ev.get("weight", 1.0))
+    return w * float(CFG.get("offseason_factor", 0.5)) if ev.get("offseason") else w  # オフシーズン大会はいつもの0.5倍の増減
 
 
 def is_elim(stage: str, ev: dict) -> bool:
@@ -310,13 +311,13 @@ def discover_events(cfg: dict) -> list:
         pat, found = re.compile(d["pattern"], re.I), None
         for pg in range(1, 7):
             try:
-                soup = BeautifulSoup(vb.fetch_html("https://www.vlr.gg/events/?region=24&tier=all" + (f"&page={pg}" if pg > 1 else "")), "html.parser")
+                soup = BeautifulSoup(vb.fetch_html((d.get("list") or "https://www.vlr.gg/events/?region=24&tier=all") + (f"&page={pg}" if pg > 1 else "")), "html.parser")
             except Exception as e:  # noqa: BLE001
                 notes.append(f"{d['label']}: イベント一覧の取得失敗 ({type(e).__name__})")
                 break
             for a in soup.select("a[href^='/event/']"):
                 m = re.match(r"/event/(\d+)/", a.get("href", ""))
-                if m and re.search(r"China National", a.get_text()):
+                if m and re.search(r"China National|Offseason|Invitational|Home Ground|Blender|Esports Masters", a.get_text()):
                     print("  VLR一覧:", m.group(1), " ".join(a.get_text().split())[:90])
                 if m and pat.search(" ".join(a.get_text().split())):
                     found = m.group(1)
@@ -324,7 +325,7 @@ def discover_events(cfg: dict) -> list:
             if found:
                 break
         if found:
-            ev = {k: v for k, v in d.items() if k != "pattern"}
+            ev = {k: v for k, v in d.items() if k not in ("pattern", "list")}
             ev["id"] = found
             cfg["events"].append(ev)
             notes.append(f"{d['label']}: VLRのイベントID {found} を見つけた")
@@ -359,6 +360,8 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
         n = 0
         sf = re.compile(ev["stage"], re.I) if ev.get("stage") else None
         for idx, m in enumerate(ms):
+            if ev.get("offseason") and not (on_board(m.a) and on_board(m.b)):
+                continue  # オフシーズン大会は、ロゴボードのチーム同士の試合だけ反映する
             if sf and not sf.search(m.stage or ""):
                 continue  # 例: オープン予選のステージを除外し、Closed Qualifier 相当だけ数える
             ALLM.append(dict(ev=ev["label"], stage=m.stage or "", a=m.a, b=m.b, start=m.start, done=bool(m.done), live=bool(m.live), sa=m.sa, sb=m.sb))
@@ -1072,6 +1075,8 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
     notes, have, seen = [], {nkey(t): t for t in priors}, set()
     p26, m26 = pool_with_tier2(cfg, notes)
     for ev in cfg["events"]:
+        if ev.get("offseason"):
+            continue  # オフシーズン大会は初期値づくりには使わない
         try:
             st = BeautifulSoup(vb.fetch_html(f"https://www.vlr.gg/event/stats/{ev['id']}/"), "html.parser")
             stat = {}
