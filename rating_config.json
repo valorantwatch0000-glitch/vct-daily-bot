@@ -269,7 +269,7 @@
   "budget_sec": 1500
  },
  "recompute_players": false,
- "event_discover": [{"pattern": "China National Tournament 2026 Split Omega.{0,3}Pro Division", "label": "China Split Omega Pro", "region": "China", "group": "China", "stats": true, "tier": "C"}],
+ "event_discover": [{"pattern": "Split Omega.{0,5}Pro Division|Season 7.{0,5}Pro", "label": "China Split Omega Pro", "region": "China", "group": "China", "stats": true, "tier": "C"}],
  "predict_div": 1000,
  "board_alias": {"Team Secret x BOOM": "Team Secret X BOOM Esports", "La Masia": "la Masia (France)", "amenochihare": "雨のち晴れ"}
 }
