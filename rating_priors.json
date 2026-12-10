@@ -1,26 +1,26 @@
 {
  "100 Thieves": {
-  "prior": 10947.5,
+  "prior": 10948.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "G2 Esports": {
-  "prior": 10983.2,
+  "prior": 10983.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "NRG": {
-  "prior": 10859.2,
+  "prior": 10859.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11048.4,
+  "prior": 11047.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "LOUD": {
-  "prior": 10873.4,
+  "prior": 10874.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -35,17 +35,17 @@
   "source": "kickoff"
  },
  "LEVIATÁN": {
-  "prior": 11029.7,
+  "prior": 11030.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "All Gamers": {
-  "prior": 10958.0,
+  "prior": 10958.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Bilibili Gaming": {
-  "prior": 10895.6,
+  "prior": 10896.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -55,12 +55,12 @@
   "source": "kickoff"
  },
  "JD Gaming": {
-  "prior": 10895.3,
+  "prior": 10895.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Trace Esports": {
-  "prior": 10790.7,
+  "prior": 10791.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -70,7 +70,7 @@
   "source": "kickoff"
  },
  "Weibo Gaming": {
-  "prior": 10744.2,
+  "prior": 10744.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -80,27 +80,27 @@
   "source": "kickoff"
  },
  "Dragon Ranger Gaming": {
-  "prior": 10853.6,
+  "prior": 10854.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Nova Esports": {
-  "prior": 10862.5,
+  "prior": 10863.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Fnatic": {
-  "prior": 10953.6,
+  "prior": 10954.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gentle Mates": {
-  "prior": 10900.6,
+  "prior": 10901.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Karmine Corp": {
-  "prior": 10873.6,
+  "prior": 10874.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -115,22 +115,22 @@
   "source": "kickoff"
  },
  "Team Vitality": {
-  "prior": 10873.0,
+  "prior": 10873.6,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "BBL Esports": {
-  "prior": 10803.4,
+  "prior": 10804.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "FUT Esports": {
-  "prior": 10925.3,
+  "prior": 10925.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Paper Rex": {
-  "prior": 10997.9,
+  "prior": 10998.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -140,27 +140,27 @@
   "source": "kickoff"
  },
  "Crazy Raccoon": {
-  "prior": 10924.8,
+  "prior": 10925.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "ZETA DIVISION": {
-  "prior": 10772.9,
+  "prior": 10756.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gen.G": {
-  "prior": 10937.1,
+  "prior": 10937.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "T1": {
-  "prior": 10934.6,
+  "prior": 10935.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "FULL SENSE": {
-  "prior": 10807.2,
+  "prior": 10807.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -875,13 +875,33 @@
   "source": "provisional"
  },
  "Titan Esports Club": {
-  "prior": 10000.0,
-  "event": "China Split Omega Pro",
-  "source": "provisional"
+  "prior": 10006.1,
+  "event": "VCT 2026 China Threshold",
+  "source": "players"
  },
  "Havoc & Yonder Gaming": {
   "prior": 10000.0,
   "event": "China Split Omega Pro",
   "source": "provisional"
+ },
+ "Rare Atom": {
+  "prior": 9840.0,
+  "event": "VCT 2026 China Threshold",
+  "source": "players"
+ },
+ "Wolves Esports": {
+  "prior": 10106.7,
+  "event": "VCT 2026 China Threshold",
+  "source": "players"
+ },
+ "World Sports Invictus Gaming": {
+  "prior": 10172.7,
+  "event": "VCT 2026 China Threshold",
+  "source": "players"
+ },
+ "Octagonal Disposition Gaming": {
+  "prior": 10165.3,
+  "event": "VCT 2026 China Threshold",
+  "source": "players"
  }
 }
