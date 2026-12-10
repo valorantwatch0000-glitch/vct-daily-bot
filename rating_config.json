@@ -316,8 +316,8 @@
    "list": "https://www.vlr.gg/events/?tier=all"
   },
   {
-   "pattern": "Project Blender.{0,15}Phase 3",
-   "label": "オフ: Project Blender Phase 3",
+   "pattern": "Project Blender",
+   "label": "オフ: Project Blender",
    "region": "オフシーズン",
    "group": "オフシーズン",
    "stats": false,
