@@ -310,12 +310,14 @@ def discover_events(cfg: dict) -> list:
         pat, found = re.compile(d["pattern"], re.I), None
         for pg in range(1, 7):
             try:
-                soup = BeautifulSoup(vb.fetch_html("https://www.vlr.gg/events" + (f"/?page={pg}" if pg > 1 else "")), "html.parser")
+                soup = BeautifulSoup(vb.fetch_html("https://www.vlr.gg/events/?region=24&tier=all" + (f"&page={pg}" if pg > 1 else "")), "html.parser")
             except Exception as e:  # noqa: BLE001
                 notes.append(f"{d['label']}: イベント一覧の取得失敗 ({type(e).__name__})")
                 break
             for a in soup.select("a[href^='/event/']"):
                 m = re.match(r"/event/(\d+)/", a.get("href", ""))
+                if m and re.search(r"China National", a.get_text()):
+                    print("  VLR一覧:", m.group(1), " ".join(a.get_text().split())[:90])
                 if m and pat.search(" ".join(a.get_text().split())):
                     found = m.group(1)
                     break
