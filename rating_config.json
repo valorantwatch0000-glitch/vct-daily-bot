@@ -290,6 +290,7 @@
   }
  ],
  "predict_div": 1000,
+ "hide_other": true,
  "board_alias": {
   "Team Secret x BOOM": "Team Secret X BOOM Esports",
   "La Masia": "la Masia (France)",

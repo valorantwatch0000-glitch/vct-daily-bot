@@ -757,6 +757,8 @@ PREVW: dict = {}
 
 def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list, unknown: list) -> str:
     order = sorted(teams.values(), key=lambda t: (-t["rating"], t["team"]))
+    if CFG.get("hide_other"):  # ロゴボードの「その他」(地域が決まらないチーム)は表に載せない
+        order = [t for t in order if board_region(t["team"], t.get("region", ""))[0] in ("Americas", "EMEA", "Pacific", "China")]
     rank, last = {}, None
     for i, t in enumerate(order, 1):
         r = round(t["rating"], 1)
