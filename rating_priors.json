@@ -838,5 +838,50 @@
   "prior": 9500.0,
   "event": "China Split Omega Pro",
   "source": "provisional"
+ },
+ "Any Questions Gaming": {
+  "prior": 9935.6,
+  "event": "China Season 7 Finals",
+  "source": "players"
+ },
+ "A Team": {
+  "prior": 9981.5,
+  "event": "China Season 7 Finals",
+  "source": "players"
+ },
+ "FunPlus Phoenix": {
+  "prior": 10012.3,
+  "event": "China Season 7 Finals",
+  "source": "players"
+ },
+ "Unsettled Resentment": {
+  "prior": 10073.3,
+  "event": "China Season 7 Finals",
+  "source": "players"
+ },
+ "Victory No Limits Gaming": {
+  "prior": 10060.0,
+  "event": "China Season 7 Finals",
+  "source": "players"
+ },
+ "KeepBest Gaming": {
+  "prior": 9972.6,
+  "event": "China Split Omega Pro",
+  "source": "players"
+ },
+ "Ambitious Legend Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Titan Esports Club": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Havoc & Yonder Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
  }
 }
