@@ -112,6 +112,14 @@
    "group": "China",
    "stats": true,
    "tier": "C"
+  },
+  {
+   "id": "3166",
+   "label": "VCT 2026 China Threshold",
+   "region": "China",
+   "group": "China",
+   "stats": true,
+   "tier": "B"
   }
  ],
  "title": "VCT レート(Closed Qualifier 以降)",
@@ -274,7 +282,8 @@
    2934,
    2988,
    3105,
-   3219
+   3219,
+   3166
   ],
   "budget_sec": 1500
  },
