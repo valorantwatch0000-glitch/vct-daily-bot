@@ -986,7 +986,7 @@ def tier2_event_ids(cfg: dict, notes: list) -> list:
         i += 1
     json.dump(cache, open(P("rating_tier2_events.json"), "w", encoding="utf8"), indent=1)
     notes.append(f"Tier 2 イベント: {len(cache['events'])}件 (ID {t2['scan_from']}〜{cache['scanned_to']} を走査済み)")
-    return cache["events"]
+    return list(dict.fromkeys(list(cache["events"]) + [int(x) for x in t2.get("extra_events", [])]))  # extra_events: 中国のTier 2など、タイトルでは探せない大会
 
 
 def pool_with_tier2(cfg: dict, notes: list) -> tuple[dict, float | None]:
@@ -1231,7 +1231,7 @@ def main() -> int:
         notes += pn
     region_of = {}
     if not selftest:
-        ev_region = {e["label"]: e["label"] for e in CFG["events"]}  # 予選ごと(NA QP, Brazil QP, ...)を1つの「地域」として扱う
+        ev_region = {e["label"]: e.get("group", e["label"]) for e in CFG["events"]}  # 予選ごと(NA QP, Brazil QP, ...)を1つの「地域」として扱う
         for t, v in priors.items():
             if ev_region.get(v.get("event")):
                 region_of[nkey(t)] = ev_region[v["event"]]
