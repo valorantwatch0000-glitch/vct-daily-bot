@@ -104,7 +104,11 @@
    "label": "SEA QP",
    "region": "Pacific",
    "tier": "A"
-  }
+  },
+  {"id": "2894", "label": "China Evolution Act 1", "region": "China", "group": "China", "stats": true, "tier": "C"},
+  {"id": "2934", "label": "China Split Alpha Pro", "region": "China", "group": "China", "stats": true, "tier": "C"},
+  {"id": "2988", "label": "China Evolution Act 2", "region": "China", "group": "China", "stats": true, "tier": "C"},
+  {"id": "3105", "label": "China Evolution Act 3", "region": "China", "group": "China", "stats": true, "tier": "C"}
  ],
  "title": "VCT レート(Closed Qualifier 以降)",
  "kickoff": {
@@ -261,6 +265,7 @@
   "scan_from": 2780,
   "scan_to": 3300,
   "pattern": "Challengers 2026|Ascension 2026",
+  "extra_events": [2894, 2934, 2988, 3105],
   "budget_sec": 1500
  },
  "recompute_players": false,
