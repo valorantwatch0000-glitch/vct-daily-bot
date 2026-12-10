@@ -300,6 +300,37 @@ UPCOMING: list = []
 ALLM: list = []  # 全試合(TBD含む)。ブラケット後半の予想用
 
 
+def discover_events(cfg: dict) -> list:
+    """設定 event_discover にある大会(IDが分からない新しい大会)を、VLRのイベント一覧のタイトルから探して cfg["events"] に足す。"""
+    from bs4 import BeautifulSoup
+    notes = []
+    for d in cfg.get("event_discover", []):
+        if any(e["label"] == d["label"] for e in cfg["events"]):
+            continue
+        pat, found = re.compile(d["pattern"], re.I), None
+        for pg in range(1, 7):
+            try:
+                soup = BeautifulSoup(vb.fetch_html("https://www.vlr.gg/events" + (f"/?page={pg}" if pg > 1 else "")), "html.parser")
+            except Exception as e:  # noqa: BLE001
+                notes.append(f"{d['label']}: イベント一覧の取得失敗 ({type(e).__name__})")
+                break
+            for a in soup.select("a[href^='/event/']"):
+                m = re.match(r"/event/(\d+)/", a.get("href", ""))
+                if m and pat.search(" ".join(a.get_text().split())):
+                    found = m.group(1)
+                    break
+            if found:
+                break
+        if found:
+            ev = {k: v for k, v in d.items() if k != "pattern"}
+            ev["id"] = found
+            cfg["events"].append(ev)
+            notes.append(f"{d['label']}: VLRのイベントID {found} を見つけた")
+        else:
+            notes.append(f"{d['label']}: VLRのイベント一覧に見つからない({d['pattern']})")
+    return notes
+
+
 def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
     out, notes = [], []
     for ev in cfg["events"]:
@@ -1219,6 +1250,8 @@ def main() -> int:
                 priors[old or name] = {"prior": round(r, 1), "event": "Kickoff直接", "source": "kickoff"}
         if ko.get("events"):
             print("\n".join(kickoff_player_priors(CFG, priors, r)))
+    disc_notes = [] if selftest else discover_events(CFG)
+    print("\n".join(disc_notes))
     if selftest:
         matches, notes = sample_matches(), ["selftest"]
         prior_notes = []
