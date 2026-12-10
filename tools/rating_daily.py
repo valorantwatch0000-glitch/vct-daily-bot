@@ -508,7 +508,7 @@ def _bs():
 
 
 def _badge(tier: str, text: str, title: str = "", force: str = "") -> str:
-    cls = force or {"S+": "bc", "S": "bv", "A+": "bp", "A": "ba", "B+": "bb", "B": "bt"}.get(tier, "bn")
+    cls = force or {"S+": "bc", "S": "bv", "A+": "bp", "A": "ba", "B+": "bb", "B": "bt", "A/B": "bab"}.get(tier, "bn")
     return f'<span class="bd {cls}" title="{H.escape(title)}">{H.escape((tier + " " if tier else "") + text)}</span>'
 
 
@@ -551,13 +551,13 @@ def board_kickoff(team: str) -> str:
     parts = [p for p in note.split(" / ") if p]
     stage, cl = None, ""
     for p in parts:
-        c = "lcq" if re.search(r"LCQ 進出|LATAM Final", p) else "qp" if re.match(r"QP", p) else "cq" if re.match(r"CQ", p) else "ko" if re.search(r"Kickoff|Cups", p) else ""
+        c = "lcq" if re.search(r"LCQ 進出|LATAM Final", p) else "qp" if re.match(r"QP", p) else "oq" if re.match(r"OQ", p) else "cq" if re.match(r"CQ", p) else "ko" if re.search(r"Kickoff|Cups", p) else ""
         if c and (not stage or (c == "lcq" and cl != "lcq")):
             stage, cl = p, c
     if not stage and any(nkey(x) in ks for x in bs.get("P", [])):
         stage, cl = "Kickoff 参加", "ko"
     if stage:
-        return _badge({"ko": "S", "lcq": "A+", "qp": "A", "cq": "B+"}[cl], stage, "2027年")
+        return _badge({"ko": "S", "lcq": "A+", "qp": "A/B" if board_region(team, "")[1] == "CN" else "A", "oq": "A/B", "cq": "B+"}[cl], stage, "2027年")
     if any(nkey(x) in ks for x in bs.get("W", [])):
         return _badge("", "Kickoff 不参加", "2027年")
     if any(nkey(x) in ks for x in bs.get("N", [])):
@@ -686,7 +686,7 @@ td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:c
 .rt{font-size:20px;font-weight:900}.mv{font-weight:800;font-size:13px}.up{color:#4cc98a}.dn{color:#ff6b78}.fl{color:#a3adb8}
 .res{font-size:12px;white-space:nowrap}
 .bd{display:inline-block;border-radius:4px 10px 4px 10px;padding:3px 8px;font:700 12px/1.3 sans-serif;color:#fff;border:2px solid transparent}
-.bc{color:#2a1a00;background:linear-gradient(135deg,#ffe27a,#f0a500);border-color:#b07800}.bm{background:#7a35b8;border-color:#7a35b8}.bv{background:#c8243a;border-color:#8f1627}.bp{background:#e07b00;border-color:#a65a00}.ba{color:#2a2200;background:#f2c200;border-color:#a88900}.bb{background:#3f8f2a;border-color:#2c6a1c}.bt{background:#2563c9;border-color:#1a4a9c}.bn{color:#ddd;background:transparent;border-color:#667}
+.bc{color:#2a1a00;background:linear-gradient(135deg,#ffe27a,#f0a500);border-color:#b07800}.bm{background:#7a35b8;border-color:#7a35b8}.bv{background:#c8243a;border-color:#8f1627}.bp{background:#e07b00;border-color:#a65a00}.ba{color:#2a2200;background:#f2c200;border-color:#a88900}.bb{background:#3f8f2a;border-color:#2c6a1c}.bt{background:#2563c9;border-color:#1a4a9c}.bab{color:#fff;background:linear-gradient(90deg,#c9a000,#2563c9);border-color:#8a8a8a}.bn{color:#ddd;background:transparent;border-color:#667}
 .prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
 .note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
 h2{font-size:17px;margin:28px 0 8px}
