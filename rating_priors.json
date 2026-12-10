@@ -733,5 +733,85 @@
   "prior": 9923.8,
   "event": "SEA QP",
   "source": "players"
+ },
+ "Wolves Esports": {
+  "prior": 10039.9,
+  "event": "China Evolution Act 1",
+  "source": "players"
+ },
+ "FunPlus Phoenix": {
+  "prior": 9940.6,
+  "event": "China Evolution Act 1",
+  "source": "players"
+ },
+ "Any Questions Gaming": {
+  "prior": 10071.2,
+  "event": "China Evolution Act 1",
+  "source": "players"
+ },
+ "World Sports Invictus Gaming": {
+  "prior": 10093.4,
+  "event": "China Evolution Act 1",
+  "source": "players"
+ },
+ "Rare Atom": {
+  "prior": 10023.2,
+  "event": "China Evolution Act 1",
+  "source": "players"
+ },
+ "Octagonal Disposition Gaming": {
+  "prior": 10108.4,
+  "event": "China Split Alpha Pro",
+  "source": "players"
+ },
+ "KeepBest Gaming": {
+  "prior": 10066.2,
+  "event": "China Split Alpha Pro",
+  "source": "players"
+ },
+ "A Team": {
+  "prior": 9959.7,
+  "event": "China Evolution Act 3",
+  "source": "players"
+ },
+ "Unsettled Resentment": {
+  "prior": 10107.2,
+  "event": "China Evolution Act 3",
+  "source": "players"
+ },
+ "Titan Esports Club": {
+  "prior": 10000.0,
+  "event": "China Evolution Act 1",
+  "source": "provisional"
+ },
+ "ACE": {
+  "prior": 10000.0,
+  "event": "China Split Alpha Pro",
+  "source": "provisional"
+ },
+ "Ever Growing Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Alpha Pro",
+  "source": "provisional"
+ },
+ "Ambitious Legend Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Alpha Pro",
+  "source": "provisional"
+ },
+ "Havoc & Yonder Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Alpha Pro",
+  "source": "provisional"
+ },
+ "Valenix": {
+  "prior": 10000.0,
+  "event": "China Split Alpha Pro",
+  "source": "provisional"
+ },
+ "Victory No Limits Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Alpha Pro",
+  "source": "provisional"
  }
 }
