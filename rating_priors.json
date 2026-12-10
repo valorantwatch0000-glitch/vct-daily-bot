@@ -898,5 +898,25 @@
   "prior": 10000.0,
   "event": "China Season 7 Finals",
   "source": "provisional"
+ },
+ "GDG": {
+  "prior": 9500.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Zhu Chao Gaming": {
+  "prior": 9500.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Chosen Clique Gaming": {
+  "prior": 9500.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "GTOO": {
+  "prior": 9500.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
  }
 }
