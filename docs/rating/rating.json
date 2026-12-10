@@ -479,8 +479,8 @@
   "team": "Trace Esports",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10668.4,
-  "rating": 10533.5,
+  "init": 10668.6,
+  "rating": 10533.7,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -536,7 +536,7 @@
   "event": "NA QP",
   "source": "players",
   "init": 9799.3,
-  "rating": 10355.5,
+  "rating": 10355.4,
   "w": 4,
   "l": 2,
   "mw": 12,
@@ -648,7 +648,7 @@
   "event": "EU QP",
   "source": "players",
   "init": 9777.8,
-  "rating": 10205.4,
+  "rating": 10205.3,
   "w": 3,
   "l": 1,
   "mw": 6,
@@ -1428,20 +1428,6 @@
   "region_adj": 31.9
  },
  {
-  "team": "Jade Lions",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9802.5,
-  "rating": 9803.8,
-  "w": 1,
-  "l": 1,
-  "mw": 3,
-  "ml": 3,
-  "games": 2,
-  "region": "SEA QP",
-  "region_adj": 4.8
- },
- {
   "team": "MXG",
   "event": "China Season 7 Finals",
   "source": "provisional",
@@ -1540,6 +1526,20 @@
   "region_adj": 130.9
  },
  {
+  "team": "Jade Lions",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9802.5,
+  "rating": 9769.8,
+  "w": 1,
+  "l": 2,
+  "mw": 4,
+  "ml": 5,
+  "games": 3,
+  "region": "SEA QP",
+  "region_adj": 4.8
+ },
+ {
   "team": "ToBe Gaming",
   "event": "Korea QP",
   "source": "players",
@@ -1558,7 +1558,7 @@
   "event": "Brazil QP",
   "source": "players",
   "init": 9809.4,
-  "rating": 9755.4,
+  "rating": 9755.3,
   "w": 1,
   "l": 2,
   "mw": 2,
@@ -1636,6 +1636,20 @@
   "games": 1,
   "region": "MENA QP",
   "region_adj": 1.1
+ },
+ {
+  "team": "GODX",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9796.5,
+  "rating": 9742.7,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 3,
+  "games": 3,
+  "region": "SEA QP",
+  "region_adj": 4.8
  },
  {
   "team": "Next",
@@ -1762,20 +1776,6 @@
   "games": 2,
   "region": "LATAM North QP",
   "region_adj": 88.9
- },
- {
-  "team": "GODX",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9796.5,
-  "rating": 9708.8,
-  "w": 1,
-  "l": 1,
-  "mw": 2,
-  "ml": 2,
-  "games": 2,
-  "region": "SEA QP",
-  "region_adj": 4.8
  },
  {
   "team": "Xora Esports",
