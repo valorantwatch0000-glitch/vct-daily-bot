@@ -848,5 +848,55 @@
   "prior": 10000.0,
   "event": "China Split Omega Pro",
   "source": "provisional"
+ },
+ "DMY": {
+  "prior": 10013.6,
+  "event": "China Season 7 Finals",
+  "source": "players"
+ },
+ "WLH": {
+  "prior": 9904.8,
+  "event": "China Season 7 Finals",
+  "source": "players"
+ },
+ "MXG": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
+ },
+ "SAN": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
+ },
+ "ZOP": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
+ },
+ "NJB": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
+ },
+ "ZGT": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
+ },
+ "Happy Vegetable Gaming": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
+ },
+ "XXX": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
+ },
+ "JXG": {
+  "prior": 10000.0,
+  "event": "China Season 7 Finals",
+  "source": "provisional"
  }
 }
