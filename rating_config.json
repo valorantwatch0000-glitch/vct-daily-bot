@@ -106,38 +106,6 @@
    "tier": "A"
   },
   {
-   "id": "2894",
-   "label": "China Evolution Act 1",
-   "region": "China",
-   "group": "China",
-   "stats": true,
-   "tier": "C"
-  },
-  {
-   "id": "2934",
-   "label": "China Split Alpha Pro",
-   "region": "China",
-   "group": "China",
-   "stats": true,
-   "tier": "C"
-  },
-  {
-   "id": "2988",
-   "label": "China Evolution Act 2",
-   "region": "China",
-   "group": "China",
-   "stats": true,
-   "tier": "C"
-  },
-  {
-   "id": "3105",
-   "label": "China Evolution Act 3",
-   "region": "China",
-   "group": "China",
-   "stats": true,
-   "tier": "C"
-  },
-  {
    "id": "3219",
    "label": "China Season 7 Finals",
    "region": "China",
