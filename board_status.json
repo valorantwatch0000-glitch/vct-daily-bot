@@ -1,1212 +1,1282 @@
 {
-"P": [
-"100 Thieves",
-"G2 Esports",
-"NRG",
-"Sentinels",
-"LOUD",
-"MIBR",
-"KRÜ Esports",
-"LEVIATÁN",
-"All Gamers",
-"Bilibili Gaming",
-"EDward Gaming",
-"JD Gaming",
-"Trace Esports",
-"TYLOO",
-"Weibo Gaming",
-"Xi Lai Gaming",
-"Dragon Ranger Gaming",
-"Nova Esports",
-"Fnatic",
-"Gentle Mates",
-"Karmine Corp",
-"Team Heretics",
-"Team Liquid",
-"Team Vitality",
-"BBL Esports",
-"FUT Esports",
-"Paper Rex",
-"Rex Regum Qeon",
-"Crazy Raccoon",
-"ZETA DIVISION",
-"Gen.G",
-"T1",
-"FULL SENSE",
-"GAM Esports"
-],
-"W": [
-"FURIA",
-"Evil Geniuses",
-"Global Esports"
-],
-"N": [
-"Cloud9",
-"ENVY",
-"GIANTX",
-"Natus Vincere (NAVI)",
-"PCIFIC Esports",
-"Eternal Fire",
-"DetonatioN FocusMe",
-"KIWOOM DRX",
-"Nongshim RedForce",
-"VARREL"
-],
-"notes": {
-"M&M": "QP 進出",
-"LFT": "QP 進出",
-"Oasis Gaming": "QP 進出",
-"Dplus Esports": "QP 7-8位",
-"30 Attack": "QP 5-6位",
-"For You": "QP 7-8位",
-"Not Outdone Anywhere": "QP 3位",
-"Fancy United Esports": "QP 進出",
-"MeatZn": "Kickoff LCQ 進出",
-"Troopers": "QP 4位",
-"GodLike Esports": "QP 3位",
-"GOC Esports": "QP 5-6位",
-"RANKERS": "QP 7-8位",
-"Trigger Point Esports": "QP 5-6位",
-"KRYON ESPORTS": "Kickoff LCQ 進出",
-"Revenant XSpark": "Kickoff LCQ 進出",
-"SIGN Esports": "QP 4位",
-"ZEXAR ESPORTS": "QP 7-8位",
-"xXxMasterProMegaTeamxXx": "QP 13-16位",
-"Xipto Esports": "QP 進出",
-"STREAMER ARENA": "QP 5-6位",
-"Next": "QP 5-6位",
-"Manticore": "QP 9-12位",
-"Leones": "QP 1位 / LATAM Final 進出",
-"Fluxo W7M": "QP 5-6位",
-"2Game Esports": "Kickoff 進出",
-"Team Solid": "QP 4位",
-"ELEVATE": "Kickoff LCQ 進出",
-"SaD Esports": "QP 9-12位",
-"QoR": "QP 7-8位",
-"FUEGO": "QP 2位",
-"ENVY": "QP 3位",
-"Cloud9": "QP 5-6位",
-"Shopify Rebellion": "Kickoff 進出",
-"Shopify Rebellion Gold": "QP 13-16位",
-"Chivas Esports": "QP 4位",
-"Contra": "QP 3位",
-"KRÜ Blaze": "QP 7-8位",
-"University War": "QP 3位",
-"9z Globant": "QP 1位 / LATAM Final 進出",
-"Gamax Esports": "QP 3-4位",
-"Aurora Gaming": "QP 13-16位",
-"Barça eSports": "Kickoff 進出",
-"CGN Esports": "QP 3-4位",
-"F9 EICAR": "QP 3-4位",
-"Pixel Lumina": "QP 13-16位",
-"WIP Esports": "QP 9-12位",
-"YFP": "Kickoff LCQ 進出",
-"FlyQuest": "QP 9-12位",
-"Young Gaming": "QP 進出",
-"Victory No Limits Gaming": "QP 進出",
-"Any Questions Gaming": "QP 進出",
-"A Team": "QP 進出",
-"FunPlus Phoenix": "QP 進出",
-"Unsettled Resentment": "QP 進出",
-"UCAM Esports Club": "QP 5-8位",
-"Eintracht Frankfurt": "QP 5-8位",
-"MIR": "QP 5-8位",
-"Joblife": "QP 9-12位",
-"Natus Vincere Junior": "QP 5-8位",
-"Mandatory": "Kickoff 進出",
-"DetonatioN FocusMe": "QP 参加",
-"QT DIG∞": "QP 参加",
-"KIWOOM DRX": "QP 4位",
-"Nongshim RedForce": "QP 2位",
-"VARREL": "Kickoff 進出",
-"TOBE Gaming": "QP 5-6位",
-"Team Secret X BOOM Esports": "QP 参加",
-"Sharper Esports": "QP 参加",
-"GIANTX": "QP 9-12位",
-"Enterprise Esports": "QP 9-12位",
-"Eternal Fire": "QP 2位",
-"PCIFIC Esports": "QP 3位",
-"Fire Flux Esports": "QP 4位",
-"Beşiktaş Esports": "QP 5-6位",
-"Maryville Esports": "QP 9-12位",
-"Winthrop University": "QP 9-12位",
-"Stallions Esports": "QP 3-4位",
-"Dragon Ranger Gaming": "Kickoff 進出",
-"Nova Esports": "Kickoff 進出",
-"Masterclass": "QP 13-16位",
-"Xora Esports": "QP 13-16位",
-"Oafs": "QP 4位",
-"Yellow Dragon Gaming": "QP 13-16位",
-"Wildcard": "QP 7-8位",
-"counterfeit": "QP 5-6位",
-"Squirtle Rangers": "QP 7-8位",
-"TRAMITE": "QP 5-6位",
-"EL LEGADO": "QP 2位",
-"ARG.MIX": "QP 4位",
-"Galatasaray Esports": "Kickoff 進出",
-"Misa Esports": "QP 7-8位",
-"Trigon Titans": "QP 5-6位",
-"la Masia (France)": "QP 13-16位",
-"Arashi": "QP 9-12位",
-"TIME DO B3M": "QP 13-16位",
-"GANGUE": "QP 13-16位",
-"SÓ TEM VELHO": "QP 7-8位",
-"BRASIL2002": "QP 7-8位",
-"Master Bank": "QP 9-12位",
-"Arranca Dreams": "QP 9-12位",
-"0 intelecto": "QP 13-16位",
-"MALAJUNTA": "QP 7-8位",
-"fracasados ny": "QP 5-6位",
-"505": "QP 5-6位",
-"Old School Krew": "QP 7-8位",
-"Finishers": "QP 3位",
-"Bonkers": "QP 2位",
-"Piranhas do Caribe": "QP 13-16位",
-"Mafiosos": "QP 3位",
-"Jade Lions": "QP 進出",
-"No Org No Problem": "QP 2位",
-"Mix My Miks": "Kickoff 進出",
-"Murash Gaming": "QP 進出",
-"FENNEL": "QP 進出",
-"REJECT": "QP 進出",
-"SCARZ": "QP 進出",
-"雨のち晴れ": "QP 進出",
-"Team Apanthe": "QP 7-8位",
-"GODX": "QP 進出",
-"Seventh Letter Gaming": "CQ 2位",
-"NEVERLAND713": "CQ 4位",
-"bONF1RE": "CQ 3位",
-"Salamander": "CQ 4位",
-"Team MIO": "CQ 2位",
-"Frankie's Friends": "CQ 4位",
-"Original Gaming": "CQ 2位",
-"SHANG": "CQ 3位",
-"AX ESPORTS": "CQ 4位",
-"XOXO-01": "CQ 3位",
-"OverPowered Youths": "CQ 2位",
-"Fourdaboy": "CQ 5-6位",
-"MC3D Esports": "CQ 5-6位",
-"Fortune Puwa": "CQ 5-6位",
-"Maxxing": "CQ 5-6位",
-"Vegetable Coconut Tree": "CQ 5-6位",
-"Chiiwa Gang": "CQ 7-8位",
-"Saigon Phantom": "CQ 5-6位",
-"Học Viện 96": "CQ 5-6位",
-"VOODOO ESPORTS": "CQ 3位",
-"ATC TEAM": "CQ 5-6位",
-"VALO 5 WAKTU": "CQ 5-6位",
-"FREE RR": "CQ 5-6位"
-},
-"res": {
-"LOUD": [
-"c",
-"Champions 優勝"
-],
-"Team Vitality": [
-"c",
-"Champions 準優勝"
-],
-"100 Thieves": [
-"c",
-"Champions 3位"
-],
-"G2 Esports": [
-"c",
-"Champions 4位"
-],
-"NRG": [
-"m",
-"Masters Santiago 3位"
-],
-"T1": [
-"c",
-"Champions 5-6位"
-],
-"Paper Rex": [
-"m",
-"Masters Santiago 準優勝"
-],
-"FUT Esports": [
-"m",
-"Masters London 5-6位"
-],
-"Team Liquid": [
-"c",
-"Champions 9-12位"
-],
-"Karmine Corp": [
-"c",
-"Champions 9-12位"
-],
-"JD Gaming": [
-"c",
-"Champions 13-16位"
-],
-"EDward Gaming": [
-"m",
-"Masters London 3位"
-],
-"TYLOO": [
-"c",
-"Champions 13-16位"
-],
-"LEVIATÁN": [
-"m",
-"Masters London 優勝"
-],
-"Xi Lai Gaming": [
-"m",
-"Masters London 5-6位"
-],
-"Team Heretics": [
-"m",
-"Masters London 7-8位"
-],
-"Dragon Ranger Gaming": [
-"m",
-"Masters London 11-12位"
-],
-"FULL SENSE": [
-"m",
-"Masters London 11-12位"
-],
-"All Gamers": [
-"m",
-"Masters Santiago 5-6位"
-],
-"BBL Esports": [
-"m",
-"Masters Santiago 5-6位"
-],
-"Gentle Mates": [
-"m",
-"Masters Santiago 7-8位"
-],
-"MIBR": [
-"v",
-"Americas Kickoff 4位"
-],
-"Sentinels": [
-"v",
-"Americas Kickoff 9-10位"
-],
-"KRÜ Esports": [
-"v",
-"Americas Stage 1 5-6位"
-],
-"Fnatic": [
-"v",
-"EMEA Kickoff 4位"
-],
-"Rex Regum Qeon": [
-"v",
-"Pacific Kickoff 4位"
-],
-"Gen.G": [
-"v",
-"Pacific Stage 2 5-6位"
-],
-"ZETA DIVISION": [
-"v",
-"Pacific Kickoff 9-10位"
-],
-"Bilibili Gaming": [
-"v",
-"China Stage 2 3位"
-],
-"Trace Esports": [
-"v",
-"China Stage 2 7-8位"
-],
-"Nova Esports": [
-"v",
-"China Stage 2 4位"
-],
-"Weibo Gaming": [
-"t1",
-"China Split Alpha 3位"
-],
-"Nongshim RedForce": [
-"m",
-"Masters Santiago 優勝"
-],
-"Cloud9": [
-"v",
-"Americas Kickoff 6位"
-],
-"ENVY": [
-"v",
-"Americas Stage 2 9-10位"
-],
-"GIANTX": [
-"v",
-"EMEA Kickoff 7-8位"
-],
-"Natus Vincere (NAVI)": [
-"v",
-"EMEA Kickoff 7-8位"
-],
-"PCIFIC Esports": [
-"v",
-"EMEA Kickoff 11-12位"
-],
-"Eternal Fire": [
-"v",
-"EMEA Stage 1 4位"
-],
-"DetonatioN FocusMe": [
-"v",
-"Pacific Kickoff 5位"
-],
-"KIWOOM DRX": [
-"v",
-"Pacific Stage 1 5-6位"
-],
-"VARREL": [
-"v",
-"Pacific Stage 2 4位"
-],
-"FURIA": [
-"m",
-"Masters Santiago 7-8位"
-],
-"Team Secret": [
-"v",
-"Pacific Kickoff 11-12位"
-],
-"Fire Flux Esports": [
-"v",
-"EMEA Stage 2 4位"
-],
-"Enterprise Esports": [
-"v",
-"EMEA Stage 2 5-6位"
-],
-"Eintracht Frankfurt": [
-"v",
-"EMEA Stage 2 7-8位"
-],
-"Joblife": [
-"v",
-"EMEA Stage 2 9-10位"
-],
-"ONSIDE GAMING": [
-"v",
-"Pacific Stage 2 7-8位"
-],
-"TOBE Gaming": [
-"v",
-"Pacific Stage 2 7-8位"
-],
-"Sharper Esports": [
-"v",
-"Pacific Stage 2 9-10位"
-],
-"QT DIG∞": [
-"v",
-"Pacific Stage 2 13-16位"
-],
-"Xipto Esports": [
-"v",
-"Pacific Stage 2 13-16位"
-],
-"A Team": [
-"v",
-"China Stage 2 13-14位"
-],
-"KeepBest Gaming": [
-"v",
-"China Stage 2 13-14位"
-],
-"Titan Esports Club": [
-"v",
-"China Stage 2 7-8位"
-],
-"FunPlus Phoenix": [
-"v",
-"China Stage 2 11-12位"
-],
-"M80": [
-"v",
-"Americas Stage 2 13-16位"
-],
-"2Game Esports": [
-"v",
-"Americas Stage 2 13-16位"
-],
-"Fluxo W7M": [
-"v",
-"Americas Stage 2 13-16位"
-],
-"BESTIA": [
-"v",
-"Americas Stage 2 11-12位"
-],
-"Oasis Gaming": [
-"t1",
-"SEA Split 2 5-6位"
-],
-"Dplus Esports": [
-"t1",
-"Korea Split 2 3位"
-],
-"Fancy United Esports": [
-"t1",
-"Pacific LCQ 準優勝"
-],
-"Revenant XSpark": [
-"t1",
-"South Asia Split 1 準優勝"
-],
-"SIGN Esports": [
-"t1",
-"South Asia Split 2 5位"
-],
-"STREAMER ARENA": [
-"t1",
-"LAN Stage 2 4位"
-],
-"Team Solid": [
-"t1",
-"Brazil Stage 1 優勝"
-],
-"ELEVATE": [
-"t1",
-"Brazil Stage 1 3位"
-],
-"SaD Esports": [
-"t1",
-"NA Stage 3 3位"
-],
-"QoR": [
-"t1",
-"NA Stage 1 優勝"
-],
-"FUEGO": [
-"t1",
-"LAN Stage 2 準優勝"
-],
-"Shopify Rebellion": [
-"t1",
-"Americas LCQ 準優勝"
-],
-"Shopify Rebellion Gold": [
-"t1",
-"NA Stage 2 16位"
-],
-"Chivas Esports": [
-"t1",
-"LAN Stage 1 4位"
-],
-"Contra": [
-"t1",
-"LAN Stage 2 優勝"
-],
-"KRÜ Blaze": [
-"t1",
-"LAS Masters 7-8位"
-],
-"University War": [
-"t1",
-"LAS Masters 優勝"
-],
-"9z Globant": [
-"t1",
-"LAS Stage 2 3位"
-],
-"Gamax Esports": [
-"t2",
-"NAF Pulse 4位"
-],
-"Barça eSports": [
-"t1",
-"EMEA LCQ 5-8位"
-],
-"CGN Esports": [
-"t1",
-"EMEA LCQ 3-4位"
-],
-"F9 EICAR": [
-"t2",
-"France Stage 2 4位"
-],
-"Pixel Lumina": [
-"t1",
-"EMEA LCQ 5-8位"
-],
-"WIP Esports": [
-"t2",
-"France Stage 2 準優勝"
-],
-"YFP": [
-"t1",
-"NA Stage 2 5-6位"
-],
-"FlyQuest": [
-"t1",
-"NA Stage 2 4位"
-],
-"Young Gaming": [
-"t1",
-"China Pro Qualifier 9位"
-],
-"Victory No Limits Gaming": [
-"t1",
-"China Split Alpha 5-6位"
-],
-"Any Questions Gaming": [
-"t1",
-"China 2025 Split Alpha 優勝"
-],
-"Unsettled Resentment": [
-"t1",
-"China Split Alpha 準優勝"
-],
-"UCAM Esports Club": [
-"t1",
-"EMEA Challengers Stage 2 3位"
-],
-"MIR": [
-"t1",
-"EMEA Challengers Stage 3 7-8位"
-],
-"Natus Vincere Junior": [
-"t1",
-"EMEA Challengers Stage 2 準優勝"
-],
-"Misa Esports": [
-"t1",
-"EMEA Challengers Stage 1 4位"
-],
-"Beşiktaş Esports": [
-"t1",
-"EMEA LCQ 13-16位"
-],
-"Winthrop University": [
-"t1",
-"NA Stage 1 14-15位"
-],
-"Stallions Esports": [
-"t2",
-"ME Kickoff 優勝"
-],
-"Galatasaray Esports": [
-"t2",
-"Türkiye Stage 2 5-6位"
-],
-"Jade Lions": [
-"t1",
-"SEA Split 2 3位"
-],
-"Finishers": [
-"t2",
-"Oceania Regional Finals 3位"
-],
-"Murash Gaming": [
-"t1",
-"Japan Split 1 7-8位"
-],
-"FENNEL": [
-"t1",
-"Japan Split 1 準優勝"
-],
-"REJECT": [
-"t1",
-"Japan Split 2 優勝"
-],
-"Mandatory": [
-"t1",
-"EMEA Challengers Stage 1 準優勝"
-],
-"Global Esports": [
-"c",
-"Champions 9-12位"
-]
-},
-"sub": {
-"Sentinels": [
-"Americas",
-"NA"
-],
-"100 Thieves": [
-"Americas",
-"NA"
-],
-"G2 Esports": [
-"Americas",
-"NA"
-],
-"NRG": [
-"Americas",
-"NA"
-],
-"ENVY": [
-"Americas",
-"NA"
-],
-"Shopify Rebellion Black": [
-"Americas",
-"NA"
-],
-"YFP": [
-"Americas",
-"NA"
-],
-"Cloud9": [
-"Americas",
-"NA"
-],
-"Oafs": [
-"Americas",
-"NA"
-],
-"Winthrop University": [
-"Americas",
-"NA"
-],
-"FlyQuest": [
-"Americas",
-"NA"
-],
-"Maryville University": [
-"Americas",
-"NA"
-],
-"Masterclass": [
-"Americas",
-"NA"
-],
-"Wildcard": [
-"Americas",
-"NA"
-],
-"counterfeit": [
-"Americas",
-"NA"
-],
-"SaD Esports": [
-"Americas",
-"NA"
-],
-"QoR": [
-"Americas",
-"NA"
-],
-"Shopify Rebellion Gold": [
-"Americas",
-"NA"
-],
-"Xora Esports": [
-"Americas",
-"NA"
-],
-"Yellow Dragon Gaming": [
-"Americas",
-"NA"
-],
-"MIBR": [
-"Americas",
-"BR"
-],
-"LOUD": [
-"Americas",
-"BR"
-],
-"2Game Esports": [
-"Americas",
-"BR"
-],
-"ELEVATE": [
-"Americas",
-"BR"
-],
-"Team Solid": [
-"Americas",
-"BR"
-],
-"Manticore": [
-"Americas",
-"BR"
-],
-"SÓ TEM VELHO": [
-"Americas",
-"BR"
-],
-"Mafiosos": [
-"Americas",
-"BR"
-],
-"Arashi": [
-"Americas",
-"BR"
-],
-"Fluxo W7M": [
-"Americas",
-"BR"
-],
-"Next": [
-"Americas",
-"BR"
-],
-"BRASIL2002": [
-"Americas",
-"BR"
-],
-"ARRANCA DREAMS": [
-"Americas",
-"BR"
-],
-"Master Bank": [
-"Americas",
-"BR"
-],
-"GANGUE": [
-"Americas",
-"BR"
-],
-"TIME DO B3M": [
-"Americas",
-"BR"
-],
-"Piranhas do Caribe": [
-"Americas",
-"BR"
-],
-"0 intelecto": [
-"Americas",
-"BR"
-],
-"La Masia": [
-"EMEA",
-"EU"
-],
-"Leones": [
-"Americas",
-"LAN"
-],
-"FUEGO": [
-"Americas",
-"LAN"
-],
-"Contra": [
-"Americas",
-"LAN"
-],
-"Chivas Esports": [
-"Americas",
-"LAN"
-],
-"STREAMER ARENA": [
-"Americas",
-"LAN"
-],
-"Squirtle Rangers": [
-"Americas",
-"LAN"
-],
-"505": [
-"Americas",
-"LAN"
-],
-"Old School Kr3w": [
-"Americas",
-"LAN"
-],
-"KRÜ Esports": [
-"Americas",
-"LAS"
-],
-"LEVIATÁN": [
-"Americas",
-"LAS"
-],
-"9z Globant": [
-"Americas",
-"LAS"
-],
-"University War": [
-"Americas",
-"LAS"
-],
-"EL LEGADO": [
-"Americas",
-"LAS"
-],
-"ARG.MIX": [
-"Americas",
-"LAS"
-],
-"TRAMITE": [
-"Americas",
-"LAS"
-],
-"KRÜ BLAZE": [
-"Americas",
-"LAS"
-],
-"MALAJUNTA": [
-"Americas",
-"LAS"
-],
-"fracasados ny": [
-"Americas",
-"LAS"
-],
-"Fnatic": [
-"EMEA",
-"EU"
-],
-"Gentle Mates": [
-"EMEA",
-"EU"
-],
-"Team Heretics": [
-"EMEA",
-"EU"
-],
-"Team Liquid": [
-"EMEA",
-"EU"
-],
-"Karmine Corp": [
-"EMEA",
-"EU"
-],
-"Team Vitality": [
-"EMEA",
-"EU"
-],
-"GIANTX": [
-"EMEA",
-"EU"
-],
-"Barça eSports": [
-"EMEA",
-"EU"
-],
-"CGN Esports": [
-"EMEA",
-"EU"
-],
-"Eintracht Frankfurt": [
-"EMEA",
-"EU"
-],
-"Natus Vincere Junior": [
-"EMEA",
-"EU"
-],
-"Enterprise Esports": [
-"EMEA",
-"EU"
-],
-"MIR": [
-"EMEA",
-"EU"
-],
-"Joblife": [
-"EMEA",
-"EU"
-],
-"UCAM Esports Club": [
-"EMEA",
-"EU"
-],
-"Mandatory": [
-"EMEA",
-"EU"
-],
-"WIP Esports": [
-"EMEA",
-"EU"
-],
-"F9 EICAR": [
-"EMEA",
-"EU"
-],
-"Pixel Lumina": [
-"EMEA",
-"EU"
-],
-"Aurora Gaming": [
-"EMEA",
-"EU"
-],
-"xXxMasterProMegaTeamxXx": [
-"EMEA",
-"EU"
-],
-"Eternal Fire": [
-"EMEA",
-"TR"
-],
-"FUT Esports": [
-"EMEA",
-"TR"
-],
-"BBL Esports": [
-"EMEA",
-"TR"
-],
-"Galatasaray Esports": [
-"EMEA",
-"TR"
-],
-"Beşiktaş Esports": [
-"EMEA",
-"TR"
-],
-"PCIFIC Esports": [
-"EMEA",
-"TR"
-],
-"Fire Flux Esports": [
-"EMEA",
-"TR"
-],
-"Trigon Titans": [
-"EMEA",
-"TR"
-],
-"Misa Esports": [
-"EMEA",
-"TR"
-],
-"team apanthe": [
-"EMEA",
-"TR"
-],
-"Stallions Esports": [
-"EMEA",
-"MENA"
-],
-"Gamax Esports": [
-"EMEA",
-"MENA"
-],
-"Mix My Miks": [
-"EMEA",
-"MENA"
-],
-"No Org No Problem": [
-"EMEA",
-"MENA"
-],
-"Paper Rex": [
-"Pacific",
-"SEA"
-],
-"Oasis Gaming": [
-"Pacific",
-"SEA"
-],
-"Jade Lions": [
-"Pacific",
-"SEA"
-],
-"Team Secret x BOOM": [
-"Pacific",
-"SEA"
-],
-"Rex Regum Qeon": [
-"Pacific",
-"ID"
-],
-"M&M": [
-"Pacific",
-"ID"
-],
-"GAM Esports": [
-"Pacific",
-"VN"
-],
-"Fancy United Esports": [
-"Pacific",
-"VN"
-],
-"FULL SENSE": [
-"Pacific",
-"TH"
-],
-"Xipto Esports": [
-"Pacific",
-"TH"
-],
-"GODX": [
-"Pacific",
-"TH"
-],
-"Sharper Esports": [
-"Pacific",
-"TH"
-],
-"T1": [
-"Pacific",
-"KR"
-],
-"Gen.G": [
-"Pacific",
-"KR"
-],
-"VARREL": [
-"Pacific",
-"KR"
-],
-"Nongshim RedForce": [
-"Pacific",
-"KR"
-],
-"KIWOOM DRX": [
-"Pacific",
-"KR"
-],
-"Dplus Esports": [
-"Pacific",
-"KR"
-],
-"Not Outdone Anywhere": [
-"Pacific",
-"KR"
-],
-"For You": [
-"Pacific",
-"KR"
-],
-"30 Attack": [
-"Pacific",
-"KR"
-],
-"ToBe Gaming": [
-"Pacific",
-"KR"
-],
-"Crazy Raccoon": [
-"Pacific",
-"JP"
-],
-"ZETA DIVISION": [
-"Pacific",
-"JP"
-],
-"Murash Gaming": [
-"Pacific",
-"JP"
-],
-"QT DIG∞": [
-"Pacific",
-"JP"
-],
-"SCARZ": [
-"Pacific",
-"JP"
-],
-"REJECT": [
-"Pacific",
-"JP"
-],
-"FENNEL": [
-"Pacific",
-"JP"
-],
-"amenochihare": [
-"Pacific",
-"JP"
-],
-"LFT": [
-"Pacific",
-"JP"
-],
-"DetonatioN FocusMe": [
-"Pacific",
-"JP"
-],
-"Revenant XSpark": [
-"Pacific",
-"SA"
-],
-"SIGN Esports": [
-"Pacific",
-"SA"
-],
-"Kryon Esports": [
-"Pacific",
-"SA"
-],
-"GodLike Esports": [
-"Pacific",
-"SA"
-],
-"GOC Esports": [
-"Pacific",
-"SA"
-],
-"Trigger Point Esports": [
-"Pacific",
-"SA"
-],
-"RANKERS": [
-"Pacific",
-"SA"
-],
-"ZEXAR ESPORTS": [
-"Pacific",
-"SA"
-],
-"MeatZn": [
-"Pacific",
-"OCE"
-],
-"Bonkers": [
-"Pacific",
-"OCE"
-],
-"Finishers": [
-"Pacific",
-"OCE"
-],
-"TROOPERS": [
-"Pacific",
-"OCE"
-],
-"All Gamers": [
-"China",
-"CN"
-],
-"Bilibili Gaming": [
-"China",
-"CN"
-],
-"JD Gaming": [
-"China",
-"CN"
-],
-"EDward Gaming": [
-"China",
-"CN"
-],
-"TYLOO": [
-"China",
-"CN"
-],
-"Xi Lai Gaming": [
-"China",
-"CN"
-],
-"Nova Esports": [
-"China",
-"CN"
-],
-"Dragon Ranger Gaming": [
-"China",
-"CN"
-],
-"Trace Esports": [
-"China",
-"CN"
-],
-"Weibo Gaming": [
-"China",
-"CN"
-]
-}
+ "P": [
+  "100 Thieves",
+  "G2 Esports",
+  "NRG",
+  "Sentinels",
+  "LOUD",
+  "MIBR",
+  "KRÜ Esports",
+  "LEVIATÁN",
+  "All Gamers",
+  "Bilibili Gaming",
+  "EDward Gaming",
+  "JD Gaming",
+  "Trace Esports",
+  "TYLOO",
+  "Weibo Gaming",
+  "Xi Lai Gaming",
+  "Dragon Ranger Gaming",
+  "Nova Esports",
+  "Fnatic",
+  "Gentle Mates",
+  "Karmine Corp",
+  "Team Heretics",
+  "Team Liquid",
+  "Team Vitality",
+  "BBL Esports",
+  "FUT Esports",
+  "Paper Rex",
+  "Rex Regum Qeon",
+  "Crazy Raccoon",
+  "ZETA DIVISION",
+  "Gen.G",
+  "T1",
+  "FULL SENSE",
+  "GAM Esports"
+ ],
+ "W": [
+  "FURIA",
+  "Evil Geniuses",
+  "Global Esports"
+ ],
+ "N": [
+  "Cloud9",
+  "ENVY",
+  "GIANTX",
+  "Natus Vincere (NAVI)",
+  "PCIFIC Esports",
+  "Eternal Fire",
+  "DetonatioN FocusMe",
+  "KIWOOM DRX",
+  "Nongshim RedForce",
+  "VARREL"
+ ],
+ "notes": {
+  "M&M": "QP 進出",
+  "LFT": "QP 進出",
+  "Oasis Gaming": "QP 進出",
+  "Dplus Esports": "QP 7-8位",
+  "30 Attack": "QP 5-6位",
+  "For You": "QP 7-8位",
+  "Not Outdone Anywhere": "QP 3位",
+  "Fancy United Esports": "QP 進出",
+  "MeatZn": "Kickoff LCQ 進出",
+  "Troopers": "QP 4位",
+  "GodLike Esports": "QP 3位",
+  "GOC Esports": "QP 5-6位",
+  "RANKERS": "QP 7-8位",
+  "Trigger Point Esports": "QP 5-6位",
+  "KRYON ESPORTS": "Kickoff LCQ 進出",
+  "Revenant XSpark": "Kickoff LCQ 進出",
+  "SIGN Esports": "QP 4位",
+  "ZEXAR ESPORTS": "QP 7-8位",
+  "xXxMasterProMegaTeamxXx": "QP 13-16位",
+  "Xipto Esports": "QP 進出",
+  "STREAMER ARENA": "QP 5-6位",
+  "Next": "QP 5-6位",
+  "Manticore": "QP 9-12位",
+  "Leones": "QP 1位 / LATAM Final 進出",
+  "Fluxo W7M": "QP 5-6位",
+  "2Game Esports": "Kickoff 進出",
+  "Team Solid": "QP 4位",
+  "ELEVATE": "Kickoff LCQ 進出",
+  "SaD Esports": "QP 9-12位",
+  "QoR": "QP 7-8位",
+  "FUEGO": "QP 2位",
+  "ENVY": "QP 3位",
+  "Cloud9": "QP 5-6位",
+  "Shopify Rebellion": "Kickoff 進出",
+  "Shopify Rebellion Gold": "QP 13-16位",
+  "Chivas Esports": "QP 4位",
+  "Contra": "QP 3位",
+  "KRÜ Blaze": "QP 7-8位",
+  "University War": "QP 3位",
+  "9z Globant": "QP 1位 / LATAM Final 進出",
+  "Gamax Esports": "QP 3-4位",
+  "Aurora Gaming": "QP 13-16位",
+  "Barça eSports": "Kickoff 進出",
+  "CGN Esports": "QP 3-4位",
+  "F9 EICAR": "QP 3-4位",
+  "Pixel Lumina": "QP 13-16位",
+  "WIP Esports": "QP 9-12位",
+  "YFP": "Kickoff LCQ 進出",
+  "FlyQuest": "QP 9-12位",
+  "Young Gaming": "QP 進出",
+  "Victory No Limits Gaming": "QP 進出",
+  "Any Questions Gaming": "QP 進出",
+  "A Team": "QP 進出",
+  "FunPlus Phoenix": "QP 進出",
+  "Unsettled Resentment": "QP 進出",
+  "UCAM Esports Club": "QP 5-8位",
+  "Eintracht Frankfurt": "QP 5-8位",
+  "MIR": "QP 5-8位",
+  "Joblife": "QP 9-12位",
+  "Natus Vincere Junior": "QP 5-8位",
+  "Mandatory": "Kickoff 進出",
+  "DetonatioN FocusMe": "QP 参加",
+  "QT DIG∞": "QP 参加",
+  "KIWOOM DRX": "QP 4位",
+  "Nongshim RedForce": "QP 2位",
+  "VARREL": "Kickoff 進出",
+  "TOBE Gaming": "QP 5-6位",
+  "Team Secret X BOOM Esports": "QP 参加",
+  "Sharper Esports": "QP 参加",
+  "GIANTX": "QP 9-12位",
+  "Enterprise Esports": "QP 9-12位",
+  "Eternal Fire": "QP 2位",
+  "PCIFIC Esports": "QP 3位",
+  "Fire Flux Esports": "QP 4位",
+  "Beşiktaş Esports": "QP 5-6位",
+  "Maryville Esports": "QP 9-12位",
+  "Winthrop University": "QP 9-12位",
+  "Stallions Esports": "QP 3-4位",
+  "Dragon Ranger Gaming": "Kickoff 進出",
+  "Nova Esports": "Kickoff 進出",
+  "Masterclass": "QP 13-16位",
+  "Xora Esports": "QP 13-16位",
+  "Oafs": "QP 4位",
+  "Yellow Dragon Gaming": "QP 13-16位",
+  "Wildcard": "QP 7-8位",
+  "counterfeit": "QP 5-6位",
+  "Squirtle Rangers": "QP 7-8位",
+  "TRAMITE": "QP 5-6位",
+  "EL LEGADO": "QP 2位",
+  "ARG.MIX": "QP 4位",
+  "Galatasaray Esports": "Kickoff 進出",
+  "Misa Esports": "QP 7-8位",
+  "Trigon Titans": "QP 5-6位",
+  "la Masia (France)": "QP 13-16位",
+  "Arashi": "QP 9-12位",
+  "TIME DO B3M": "QP 13-16位",
+  "GANGUE": "QP 13-16位",
+  "SÓ TEM VELHO": "QP 7-8位",
+  "BRASIL2002": "QP 7-8位",
+  "Master Bank": "QP 9-12位",
+  "Arranca Dreams": "QP 9-12位",
+  "0 intelecto": "QP 13-16位",
+  "MALAJUNTA": "QP 7-8位",
+  "fracasados ny": "QP 5-6位",
+  "505": "QP 5-6位",
+  "Old School Krew": "QP 7-8位",
+  "Finishers": "QP 3位",
+  "Bonkers": "QP 2位",
+  "Piranhas do Caribe": "QP 13-16位",
+  "Mafiosos": "QP 3位",
+  "Jade Lions": "QP 進出",
+  "No Org No Problem": "QP 2位",
+  "Mix My Miks": "Kickoff 進出",
+  "Murash Gaming": "QP 進出",
+  "FENNEL": "QP 進出",
+  "REJECT": "QP 進出",
+  "SCARZ": "QP 進出",
+  "雨のち晴れ": "QP 進出",
+  "Team Apanthe": "QP 7-8位",
+  "GODX": "QP 進出",
+  "Seventh Letter Gaming": "CQ 2位",
+  "NEVERLAND713": "CQ 4位",
+  "bONF1RE": "CQ 3位",
+  "Salamander": "CQ 4位",
+  "Team MIO": "CQ 2位",
+  "Frankie's Friends": "CQ 4位",
+  "Original Gaming": "CQ 2位",
+  "SHANG": "CQ 3位",
+  "AX ESPORTS": "CQ 4位",
+  "XOXO-01": "CQ 3位",
+  "OverPowered Youths": "CQ 2位",
+  "Fourdaboy": "CQ 5-6位",
+  "MC3D Esports": "CQ 5-6位",
+  "Fortune Puwa": "CQ 5-6位",
+  "Maxxing": "CQ 5-6位",
+  "Vegetable Coconut Tree": "CQ 5-6位",
+  "Chiiwa Gang": "CQ 7-8位",
+  "Saigon Phantom": "CQ 5-6位",
+  "Học Viện 96": "CQ 5-6位",
+  "VOODOO ESPORTS": "CQ 3位",
+  "ATC TEAM": "CQ 5-6位",
+  "VALO 5 WAKTU": "CQ 5-6位",
+  "FREE RR": "CQ 5-6位",
+  "KeepBest Gaming": "OQ 7-8位",
+  "Second E-sport Club": "OQ 7-8位",
+  "Titan Esports Club": "OQ 9-10位",
+  "Havoc & Yonder Gaming": "OQ 9-10位",
+  "Ambitious Legend Gaming": "OQ 11-12位",
+  "LNG Esports": "OQ 13-14位"
+ },
+ "res": {
+  "LOUD": [
+   "c",
+   "Champions 優勝"
+  ],
+  "Team Vitality": [
+   "c",
+   "Champions 準優勝"
+  ],
+  "100 Thieves": [
+   "c",
+   "Champions 3位"
+  ],
+  "G2 Esports": [
+   "c",
+   "Champions 4位"
+  ],
+  "NRG": [
+   "m",
+   "Masters Santiago 3位"
+  ],
+  "T1": [
+   "c",
+   "Champions 5-6位"
+  ],
+  "Paper Rex": [
+   "m",
+   "Masters Santiago 準優勝"
+  ],
+  "FUT Esports": [
+   "m",
+   "Masters London 5-6位"
+  ],
+  "Team Liquid": [
+   "c",
+   "Champions 9-12位"
+  ],
+  "Karmine Corp": [
+   "c",
+   "Champions 9-12位"
+  ],
+  "JD Gaming": [
+   "c",
+   "Champions 13-16位"
+  ],
+  "EDward Gaming": [
+   "m",
+   "Masters London 3位"
+  ],
+  "TYLOO": [
+   "c",
+   "Champions 13-16位"
+  ],
+  "LEVIATÁN": [
+   "m",
+   "Masters London 優勝"
+  ],
+  "Xi Lai Gaming": [
+   "m",
+   "Masters London 5-6位"
+  ],
+  "Team Heretics": [
+   "m",
+   "Masters London 7-8位"
+  ],
+  "Dragon Ranger Gaming": [
+   "m",
+   "Masters London 11-12位"
+  ],
+  "FULL SENSE": [
+   "m",
+   "Masters London 11-12位"
+  ],
+  "All Gamers": [
+   "m",
+   "Masters Santiago 5-6位"
+  ],
+  "BBL Esports": [
+   "m",
+   "Masters Santiago 5-6位"
+  ],
+  "Gentle Mates": [
+   "m",
+   "Masters Santiago 7-8位"
+  ],
+  "MIBR": [
+   "v",
+   "Americas Kickoff 4位"
+  ],
+  "Sentinels": [
+   "v",
+   "Americas Kickoff 9-10位"
+  ],
+  "KRÜ Esports": [
+   "v",
+   "Americas Stage 1 5-6位"
+  ],
+  "Fnatic": [
+   "v",
+   "EMEA Kickoff 4位"
+  ],
+  "Rex Regum Qeon": [
+   "v",
+   "Pacific Kickoff 4位"
+  ],
+  "Gen.G": [
+   "v",
+   "Pacific Stage 2 5-6位"
+  ],
+  "ZETA DIVISION": [
+   "v",
+   "Pacific Kickoff 9-10位"
+  ],
+  "Bilibili Gaming": [
+   "v",
+   "China Stage 2 3位"
+  ],
+  "Trace Esports": [
+   "v",
+   "China Stage 2 7-8位"
+  ],
+  "Nova Esports": [
+   "v",
+   "China Stage 2 4位"
+  ],
+  "Weibo Gaming": [
+   "t1",
+   "China Split Alpha 3位"
+  ],
+  "Nongshim RedForce": [
+   "m",
+   "Masters Santiago 優勝"
+  ],
+  "Cloud9": [
+   "v",
+   "Americas Kickoff 6位"
+  ],
+  "ENVY": [
+   "v",
+   "Americas Stage 2 9-10位"
+  ],
+  "GIANTX": [
+   "v",
+   "EMEA Kickoff 7-8位"
+  ],
+  "Natus Vincere (NAVI)": [
+   "v",
+   "EMEA Kickoff 7-8位"
+  ],
+  "PCIFIC Esports": [
+   "v",
+   "EMEA Kickoff 11-12位"
+  ],
+  "Eternal Fire": [
+   "v",
+   "EMEA Stage 1 4位"
+  ],
+  "DetonatioN FocusMe": [
+   "v",
+   "Pacific Kickoff 5位"
+  ],
+  "KIWOOM DRX": [
+   "v",
+   "Pacific Stage 1 5-6位"
+  ],
+  "VARREL": [
+   "v",
+   "Pacific Stage 2 4位"
+  ],
+  "FURIA": [
+   "m",
+   "Masters Santiago 7-8位"
+  ],
+  "Team Secret": [
+   "v",
+   "Pacific Kickoff 11-12位"
+  ],
+  "Fire Flux Esports": [
+   "v",
+   "EMEA Stage 2 4位"
+  ],
+  "Enterprise Esports": [
+   "v",
+   "EMEA Stage 2 5-6位"
+  ],
+  "Eintracht Frankfurt": [
+   "v",
+   "EMEA Stage 2 7-8位"
+  ],
+  "Joblife": [
+   "v",
+   "EMEA Stage 2 9-10位"
+  ],
+  "ONSIDE GAMING": [
+   "v",
+   "Pacific Stage 2 7-8位"
+  ],
+  "TOBE Gaming": [
+   "v",
+   "Pacific Stage 2 7-8位"
+  ],
+  "Sharper Esports": [
+   "v",
+   "Pacific Stage 2 9-10位"
+  ],
+  "QT DIG∞": [
+   "v",
+   "Pacific Stage 2 13-16位"
+  ],
+  "Xipto Esports": [
+   "v",
+   "Pacific Stage 2 13-16位"
+  ],
+  "A Team": [
+   "v",
+   "China Stage 2 13-14位"
+  ],
+  "KeepBest Gaming": [
+   "v",
+   "China Stage 2 13-14位"
+  ],
+  "Titan Esports Club": [
+   "v",
+   "China Stage 2 7-8位"
+  ],
+  "FunPlus Phoenix": [
+   "v",
+   "China Stage 2 11-12位"
+  ],
+  "M80": [
+   "v",
+   "Americas Stage 2 13-16位"
+  ],
+  "2Game Esports": [
+   "v",
+   "Americas Stage 2 13-16位"
+  ],
+  "Fluxo W7M": [
+   "v",
+   "Americas Stage 2 13-16位"
+  ],
+  "BESTIA": [
+   "v",
+   "Americas Stage 2 11-12位"
+  ],
+  "Oasis Gaming": [
+   "t1",
+   "SEA Split 2 5-6位"
+  ],
+  "Dplus Esports": [
+   "t1",
+   "Korea Split 2 3位"
+  ],
+  "Fancy United Esports": [
+   "t1",
+   "Pacific LCQ 準優勝"
+  ],
+  "Revenant XSpark": [
+   "t1",
+   "South Asia Split 1 準優勝"
+  ],
+  "SIGN Esports": [
+   "t1",
+   "South Asia Split 2 5位"
+  ],
+  "STREAMER ARENA": [
+   "t1",
+   "LAN Stage 2 4位"
+  ],
+  "Team Solid": [
+   "t1",
+   "Brazil Stage 1 優勝"
+  ],
+  "ELEVATE": [
+   "t1",
+   "Brazil Stage 1 3位"
+  ],
+  "SaD Esports": [
+   "t1",
+   "NA Stage 3 3位"
+  ],
+  "QoR": [
+   "t1",
+   "NA Stage 1 優勝"
+  ],
+  "FUEGO": [
+   "t1",
+   "LAN Stage 2 準優勝"
+  ],
+  "Shopify Rebellion": [
+   "t1",
+   "Americas LCQ 準優勝"
+  ],
+  "Shopify Rebellion Gold": [
+   "t1",
+   "NA Stage 2 16位"
+  ],
+  "Chivas Esports": [
+   "t1",
+   "LAN Stage 1 4位"
+  ],
+  "Contra": [
+   "t1",
+   "LAN Stage 2 優勝"
+  ],
+  "KRÜ Blaze": [
+   "t1",
+   "LAS Masters 7-8位"
+  ],
+  "University War": [
+   "t1",
+   "LAS Masters 優勝"
+  ],
+  "9z Globant": [
+   "t1",
+   "LAS Stage 2 3位"
+  ],
+  "Gamax Esports": [
+   "t2",
+   "NAF Pulse 4位"
+  ],
+  "Barça eSports": [
+   "t1",
+   "EMEA LCQ 5-8位"
+  ],
+  "CGN Esports": [
+   "t1",
+   "EMEA LCQ 3-4位"
+  ],
+  "F9 EICAR": [
+   "t2",
+   "France Stage 2 4位"
+  ],
+  "Pixel Lumina": [
+   "t1",
+   "EMEA LCQ 5-8位"
+  ],
+  "WIP Esports": [
+   "t2",
+   "France Stage 2 準優勝"
+  ],
+  "YFP": [
+   "t1",
+   "NA Stage 2 5-6位"
+  ],
+  "FlyQuest": [
+   "t1",
+   "NA Stage 2 4位"
+  ],
+  "Young Gaming": [
+   "t1",
+   "China Pro Q 9位"
+  ],
+  "Victory No Limits Gaming": [
+   "t1",
+   "China Split Alpha 5-6位"
+  ],
+  "Any Questions Gaming": [
+   "t1",
+   "China 2025 Split Alpha 優勝"
+  ],
+  "Unsettled Resentment": [
+   "t1",
+   "China Split Alpha 準優勝"
+  ],
+  "UCAM Esports Club": [
+   "t1",
+   "EMEA Challengers Stage 2 3位"
+  ],
+  "MIR": [
+   "t1",
+   "EMEA Challengers Stage 3 7-8位"
+  ],
+  "Natus Vincere Junior": [
+   "t1",
+   "EMEA Challengers Stage 2 準優勝"
+  ],
+  "Misa Esports": [
+   "t1",
+   "EMEA Challengers Stage 1 4位"
+  ],
+  "Beşiktaş Esports": [
+   "t1",
+   "EMEA LCQ 13-16位"
+  ],
+  "Winthrop University": [
+   "t1",
+   "NA Stage 1 14-15位"
+  ],
+  "Stallions Esports": [
+   "t2",
+   "ME Kickoff 優勝"
+  ],
+  "Galatasaray Esports": [
+   "t2",
+   "Türkiye Stage 2 5-6位"
+  ],
+  "Jade Lions": [
+   "t1",
+   "SEA Split 2 3位"
+  ],
+  "Finishers": [
+   "t2",
+   "Oceania Regional Finals 3位"
+  ],
+  "Murash Gaming": [
+   "t1",
+   "Japan Split 1 7-8位"
+  ],
+  "FENNEL": [
+   "t1",
+   "Japan Split 1 準優勝"
+  ],
+  "REJECT": [
+   "t1",
+   "Japan Split 2 優勝"
+  ],
+  "Mandatory": [
+   "t1",
+   "EMEA Challengers Stage 1 準優勝"
+  ],
+  "Global Esports": [
+   "c",
+   "Champions 9-12位"
+  ],
+  "Second E-sport Club": [
+   "t1",
+   "China 2025 Split Alpha 13-14位"
+  ],
+  "Havoc & Yonder Gaming": [
+   "t1",
+   "China Split Alpha 11-12位"
+  ],
+  "Ambitious Legend Gaming": [
+   "t1",
+   "China Split Alpha 9-10位"
+  ],
+  "LNG Esports": [
+   "t1",
+   "China Pro Q 14位"
+  ]
+ },
+ "sub": {
+  "Sentinels": [
+   "Americas",
+   "NA"
+  ],
+  "100 Thieves": [
+   "Americas",
+   "NA"
+  ],
+  "G2 Esports": [
+   "Americas",
+   "NA"
+  ],
+  "NRG": [
+   "Americas",
+   "NA"
+  ],
+  "ENVY": [
+   "Americas",
+   "NA"
+  ],
+  "Shopify Rebellion Black": [
+   "Americas",
+   "NA"
+  ],
+  "YFP": [
+   "Americas",
+   "NA"
+  ],
+  "Cloud9": [
+   "Americas",
+   "NA"
+  ],
+  "Oafs": [
+   "Americas",
+   "NA"
+  ],
+  "Winthrop University": [
+   "Americas",
+   "NA"
+  ],
+  "FlyQuest": [
+   "Americas",
+   "NA"
+  ],
+  "Maryville University": [
+   "Americas",
+   "NA"
+  ],
+  "Masterclass": [
+   "Americas",
+   "NA"
+  ],
+  "Wildcard": [
+   "Americas",
+   "NA"
+  ],
+  "counterfeit": [
+   "Americas",
+   "NA"
+  ],
+  "SaD Esports": [
+   "Americas",
+   "NA"
+  ],
+  "QoR": [
+   "Americas",
+   "NA"
+  ],
+  "Shopify Rebellion Gold": [
+   "Americas",
+   "NA"
+  ],
+  "Xora Esports": [
+   "Americas",
+   "NA"
+  ],
+  "Yellow Dragon Gaming": [
+   "Americas",
+   "NA"
+  ],
+  "MIBR": [
+   "Americas",
+   "BR"
+  ],
+  "LOUD": [
+   "Americas",
+   "BR"
+  ],
+  "2Game Esports": [
+   "Americas",
+   "BR"
+  ],
+  "ELEVATE": [
+   "Americas",
+   "BR"
+  ],
+  "Team Solid": [
+   "Americas",
+   "BR"
+  ],
+  "Manticore": [
+   "Americas",
+   "BR"
+  ],
+  "SÓ TEM VELHO": [
+   "Americas",
+   "BR"
+  ],
+  "Mafiosos": [
+   "Americas",
+   "BR"
+  ],
+  "Arashi": [
+   "Americas",
+   "BR"
+  ],
+  "Fluxo W7M": [
+   "Americas",
+   "BR"
+  ],
+  "Next": [
+   "Americas",
+   "BR"
+  ],
+  "BRASIL2002": [
+   "Americas",
+   "BR"
+  ],
+  "ARRANCA DREAMS": [
+   "Americas",
+   "BR"
+  ],
+  "Master Bank": [
+   "Americas",
+   "BR"
+  ],
+  "GANGUE": [
+   "Americas",
+   "BR"
+  ],
+  "TIME DO B3M": [
+   "Americas",
+   "BR"
+  ],
+  "Piranhas do Caribe": [
+   "Americas",
+   "BR"
+  ],
+  "0 intelecto": [
+   "Americas",
+   "BR"
+  ],
+  "La Masia": [
+   "EMEA",
+   "EU"
+  ],
+  "Leones": [
+   "Americas",
+   "LAN"
+  ],
+  "FUEGO": [
+   "Americas",
+   "LAN"
+  ],
+  "Contra": [
+   "Americas",
+   "LAN"
+  ],
+  "Chivas Esports": [
+   "Americas",
+   "LAN"
+  ],
+  "STREAMER ARENA": [
+   "Americas",
+   "LAN"
+  ],
+  "Squirtle Rangers": [
+   "Americas",
+   "LAN"
+  ],
+  "505": [
+   "Americas",
+   "LAN"
+  ],
+  "Old School Kr3w": [
+   "Americas",
+   "LAN"
+  ],
+  "KRÜ Esports": [
+   "Americas",
+   "LAS"
+  ],
+  "LEVIATÁN": [
+   "Americas",
+   "LAS"
+  ],
+  "9z Globant": [
+   "Americas",
+   "LAS"
+  ],
+  "University War": [
+   "Americas",
+   "LAS"
+  ],
+  "EL LEGADO": [
+   "Americas",
+   "LAS"
+  ],
+  "ARG.MIX": [
+   "Americas",
+   "LAS"
+  ],
+  "TRAMITE": [
+   "Americas",
+   "LAS"
+  ],
+  "KRÜ BLAZE": [
+   "Americas",
+   "LAS"
+  ],
+  "MALAJUNTA": [
+   "Americas",
+   "LAS"
+  ],
+  "fracasados ny": [
+   "Americas",
+   "LAS"
+  ],
+  "Fnatic": [
+   "EMEA",
+   "EU"
+  ],
+  "Gentle Mates": [
+   "EMEA",
+   "EU"
+  ],
+  "Team Heretics": [
+   "EMEA",
+   "EU"
+  ],
+  "Team Liquid": [
+   "EMEA",
+   "EU"
+  ],
+  "Karmine Corp": [
+   "EMEA",
+   "EU"
+  ],
+  "Team Vitality": [
+   "EMEA",
+   "EU"
+  ],
+  "GIANTX": [
+   "EMEA",
+   "EU"
+  ],
+  "Barça eSports": [
+   "EMEA",
+   "EU"
+  ],
+  "CGN Esports": [
+   "EMEA",
+   "EU"
+  ],
+  "Eintracht Frankfurt": [
+   "EMEA",
+   "EU"
+  ],
+  "Natus Vincere Junior": [
+   "EMEA",
+   "EU"
+  ],
+  "Enterprise Esports": [
+   "EMEA",
+   "EU"
+  ],
+  "MIR": [
+   "EMEA",
+   "EU"
+  ],
+  "Joblife": [
+   "EMEA",
+   "EU"
+  ],
+  "UCAM Esports Club": [
+   "EMEA",
+   "EU"
+  ],
+  "Mandatory": [
+   "EMEA",
+   "EU"
+  ],
+  "WIP Esports": [
+   "EMEA",
+   "EU"
+  ],
+  "F9 EICAR": [
+   "EMEA",
+   "EU"
+  ],
+  "Pixel Lumina": [
+   "EMEA",
+   "EU"
+  ],
+  "Aurora Gaming": [
+   "EMEA",
+   "EU"
+  ],
+  "xXxMasterProMegaTeamxXx": [
+   "EMEA",
+   "EU"
+  ],
+  "Eternal Fire": [
+   "EMEA",
+   "TR"
+  ],
+  "FUT Esports": [
+   "EMEA",
+   "TR"
+  ],
+  "BBL Esports": [
+   "EMEA",
+   "TR"
+  ],
+  "Galatasaray Esports": [
+   "EMEA",
+   "TR"
+  ],
+  "Beşiktaş Esports": [
+   "EMEA",
+   "TR"
+  ],
+  "PCIFIC Esports": [
+   "EMEA",
+   "TR"
+  ],
+  "Fire Flux Esports": [
+   "EMEA",
+   "TR"
+  ],
+  "Trigon Titans": [
+   "EMEA",
+   "TR"
+  ],
+  "Misa Esports": [
+   "EMEA",
+   "TR"
+  ],
+  "team apanthe": [
+   "EMEA",
+   "TR"
+  ],
+  "Stallions Esports": [
+   "EMEA",
+   "MENA"
+  ],
+  "Gamax Esports": [
+   "EMEA",
+   "MENA"
+  ],
+  "Mix My Miks": [
+   "EMEA",
+   "MENA"
+  ],
+  "No Org No Problem": [
+   "EMEA",
+   "MENA"
+  ],
+  "Paper Rex": [
+   "Pacific",
+   "SEA"
+  ],
+  "Oasis Gaming": [
+   "Pacific",
+   "SEA"
+  ],
+  "Jade Lions": [
+   "Pacific",
+   "SEA"
+  ],
+  "Team Secret x BOOM": [
+   "Pacific",
+   "SEA"
+  ],
+  "Rex Regum Qeon": [
+   "Pacific",
+   "ID"
+  ],
+  "M&M": [
+   "Pacific",
+   "ID"
+  ],
+  "GAM Esports": [
+   "Pacific",
+   "VN"
+  ],
+  "Fancy United Esports": [
+   "Pacific",
+   "VN"
+  ],
+  "FULL SENSE": [
+   "Pacific",
+   "TH"
+  ],
+  "Xipto Esports": [
+   "Pacific",
+   "TH"
+  ],
+  "GODX": [
+   "Pacific",
+   "TH"
+  ],
+  "Sharper Esports": [
+   "Pacific",
+   "TH"
+  ],
+  "T1": [
+   "Pacific",
+   "KR"
+  ],
+  "Gen.G": [
+   "Pacific",
+   "KR"
+  ],
+  "VARREL": [
+   "Pacific",
+   "KR"
+  ],
+  "Nongshim RedForce": [
+   "Pacific",
+   "KR"
+  ],
+  "KIWOOM DRX": [
+   "Pacific",
+   "KR"
+  ],
+  "Dplus Esports": [
+   "Pacific",
+   "KR"
+  ],
+  "Not Outdone Anywhere": [
+   "Pacific",
+   "KR"
+  ],
+  "For You": [
+   "Pacific",
+   "KR"
+  ],
+  "30 Attack": [
+   "Pacific",
+   "KR"
+  ],
+  "ToBe Gaming": [
+   "Pacific",
+   "KR"
+  ],
+  "Crazy Raccoon": [
+   "Pacific",
+   "JP"
+  ],
+  "ZETA DIVISION": [
+   "Pacific",
+   "JP"
+  ],
+  "Murash Gaming": [
+   "Pacific",
+   "JP"
+  ],
+  "QT DIG∞": [
+   "Pacific",
+   "JP"
+  ],
+  "SCARZ": [
+   "Pacific",
+   "JP"
+  ],
+  "REJECT": [
+   "Pacific",
+   "JP"
+  ],
+  "FENNEL": [
+   "Pacific",
+   "JP"
+  ],
+  "amenochihare": [
+   "Pacific",
+   "JP"
+  ],
+  "LFT": [
+   "Pacific",
+   "JP"
+  ],
+  "DetonatioN FocusMe": [
+   "Pacific",
+   "JP"
+  ],
+  "Revenant XSpark": [
+   "Pacific",
+   "SA"
+  ],
+  "SIGN Esports": [
+   "Pacific",
+   "SA"
+  ],
+  "Kryon Esports": [
+   "Pacific",
+   "SA"
+  ],
+  "GodLike Esports": [
+   "Pacific",
+   "SA"
+  ],
+  "GOC Esports": [
+   "Pacific",
+   "SA"
+  ],
+  "Trigger Point Esports": [
+   "Pacific",
+   "SA"
+  ],
+  "RANKERS": [
+   "Pacific",
+   "SA"
+  ],
+  "ZEXAR ESPORTS": [
+   "Pacific",
+   "SA"
+  ],
+  "MeatZn": [
+   "Pacific",
+   "OCE"
+  ],
+  "Bonkers": [
+   "Pacific",
+   "OCE"
+  ],
+  "Finishers": [
+   "Pacific",
+   "OCE"
+  ],
+  "TROOPERS": [
+   "Pacific",
+   "OCE"
+  ],
+  "All Gamers": [
+   "China",
+   "CN"
+  ],
+  "Bilibili Gaming": [
+   "China",
+   "CN"
+  ],
+  "JD Gaming": [
+   "China",
+   "CN"
+  ],
+  "EDward Gaming": [
+   "China",
+   "CN"
+  ],
+  "TYLOO": [
+   "China",
+   "CN"
+  ],
+  "Xi Lai Gaming": [
+   "China",
+   "CN"
+  ],
+  "Nova Esports": [
+   "China",
+   "CN"
+  ],
+  "Dragon Ranger Gaming": [
+   "China",
+   "CN"
+  ],
+  "Trace Esports": [
+   "China",
+   "CN"
+  ],
+  "Weibo Gaming": [
+   "China",
+   "CN"
+  ],
+  "FunPlus Phoenix": [
+   "China",
+   "CN"
+  ],
+  "A Team": [
+   "China",
+   "CN"
+  ],
+  "Any Questions Gaming": [
+   "China",
+   "CN"
+  ],
+  "Unsettled Resentment": [
+   "China",
+   "CN"
+  ],
+  "Victory No Limits Gaming": [
+   "China",
+   "CN"
+  ],
+  "Young Gaming": [
+   "China",
+   "CN"
+  ],
+  "KeepBest Gaming": [
+   "China",
+   "CN"
+  ],
+  "Second E-sport Club": [
+   "China",
+   "CN"
+  ],
+  "Titan Esports Club": [
+   "China",
+   "CN"
+  ],
+  "Havoc & Yonder Gaming": [
+   "China",
+   "CN"
+  ],
+  "Ambitious Legend Gaming": [
+   "China",
+   "CN"
+  ],
+  "LNG Esports": [
+   "China",
+   "CN"
+  ]
+ }
 }
