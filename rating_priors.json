@@ -813,5 +813,40 @@
   "prior": 10060.0,
   "event": "China Split Alpha Pro",
   "source": "players"
+ },
+ "Young Gaming": {
+  "prior": 9988.6,
+  "event": "China Split Omega Pro",
+  "source": "players"
+ },
+ "LGD Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Qian Xing Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Xunjing Esports": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Hyper Tide Gaming": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "LNG Esports": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
+ },
+ "Second E-sport Club": {
+  "prior": 10000.0,
+  "event": "China Split Omega Pro",
+  "source": "provisional"
  }
 }
