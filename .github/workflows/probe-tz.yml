@@ -1,5 +1,7 @@
 name: probe tz
-on: workflow_dispatch
+on:
+  push:
+    branches: [probe-tz2]
 jobs:
   p:
     runs-on: ubuntu-latest
