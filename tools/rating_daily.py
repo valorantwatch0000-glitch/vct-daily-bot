@@ -276,6 +276,34 @@ def fetch_rounds(href: str, cache: dict):
     return None
 
 
+BO: dict = {}  # match path -> 1/3/5 (rating_bo.json)
+
+
+def fetch_bo(href):
+    """VLR の試合ページから Bo1/Bo3/Bo5 を読む(試合の長さの目安用)。取れなければ None。"""
+    if not href:
+        return None
+    if href in BO:
+        return BO[href]
+    from bs4 import BeautifulSoup
+    import time
+    try:
+        time.sleep(0.4)
+        soup = BeautifulSoup(vb.fetch_html("https://www.vlr.gg" + href), "html.parser")
+        for el in soup.select(".match-header-vs-note, .match-header-vs"):
+            m = re.search(r"\bBo\s*([135])\b", el.get_text(" ", strip=True), re.I)
+            if m:
+                BO[href] = int(m.group(1))
+                return BO[href]
+    except Exception as e:  # noqa: BLE001
+        print("WARN bo", href, e)
+    return None
+
+
+def bo_guess(stage: str) -> int:
+    return 5 if re.search(r"grand final", stage or "", re.I) else 3
+
+
 def tier_weight(ev: dict) -> float:
     """大会のグレード(S+/S/A/B/C)から重みを引く。グレード未設定なら weight(既定1.0)。"""
     t = CFG.get("tiers", {}).get(ev.get("tier", ""))
@@ -366,9 +394,10 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
                 continue  # オフシーズン大会は、ロゴボードのチーム同士の試合だけ反映する
             if sf and not sf.search(m.stage or ""):
                 continue  # 例: オープン予選のステージを除外し、Closed Qualifier 相当だけ数える
-            ALLM.append(dict(ev=ev["label"], stage=m.stage or "", a=m.a, b=m.b, start=m.start, done=bool(m.done), live=bool(m.live), sa=m.sa, sb=m.sb))
+            href_ = hrefs[idx] if idx < len(hrefs) else None
+            ALLM.append(dict(ev=ev["label"], stage=m.stage or "", a=m.a, b=m.b, start=m.start, done=bool(m.done), live=bool(m.live), sa=m.sa, sb=m.sb, href=href_))
             if not m.done and not m.live and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):  # これからの試合(勝率予想用)
-                UPCOMING.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or ""))
+                UPCOMING.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=href_))
             if only_upcoming:
                 continue
             if m.done and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):
@@ -872,7 +901,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             continue
         seen_l.add(kl)
         pa_ = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / CFG.get("predict_div", PRM["div"])))
-        lives.append(dict(ev=m["ev"], start=m["start"], a=m["a"], b=m["b"], stage=m.get("stage", ""), pa=pa_, sa=m.get("sa"), sb=m.get("sb")))
+        lives.append(dict(ev=m["ev"], start=m["start"], a=m["a"], b=m["b"], stage=m.get("stage", ""), pa=pa_, sa=m.get("sa"), sb=m.get("sb"), href=m.get("href")))
     # ダブルエリミネーション(8チーム)のブラケットを最後(Grand Final)まで予想する。
     # まだ決まっていない枠は、入る可能性のあるチームの平均レートで予想する。
     pdiv = CFG.get("predict_div", PRM["div"])
@@ -949,7 +978,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if n.startswith("候補"):
             return "未定(" + n.partition(": ")[2] + ")"
         return n
-    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives))
+    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))))
                   for x in sorted(lives + [u for u in upc if not u.get("live")], key=lambda x: x["start"])]
     def side(name, fav, right, extra=""):
         if name.startswith("候補"):
@@ -1320,6 +1349,7 @@ def main() -> int:
     selftest = "--selftest" in sys.argv
     priors = load("tests/rating_priors_selftest.json" if selftest else "rating_priors.json", {})
     ROUNDS.update(load("rating_rounds.json", {}))
+    BO.update(load("rating_bo.json", {}))
     now = dt.datetime.now(dt.timezone.utc)
     ko = CFG.get("kickoff")
     if ko and not selftest:  # Kickoff 直接参加: 「QP を全勝した場合」と同じ値(init から n 連勝・2-0・平均相手)
@@ -1459,6 +1489,7 @@ def main() -> int:
     json.dump(hist, open(P("rating_history.json"), "w", encoding="utf8"), ensure_ascii=False)
     if not selftest:
         json.dump(ROUNDS, open(P("rating_rounds.json"), "w", encoding="utf8"), separators=(",", ":"))
+        json.dump(BO, open(P("rating_bo.json"), "w", encoding="utf8"), separators=(",", ":"))
     if unknown or ko or prior_notes:  # keep them listed on the next run as provisional teams
         json.dump(priors, open(P("rating_priors.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print("\n".join(notes), f"\nteams={len(teams)} matches={len(log)} unknown={unknown} missing_logos={sorted(t for t in vr.MISSING if not os.path.exists(P('logos_auto', auto_name(t) + '.png')))}", sep="")
