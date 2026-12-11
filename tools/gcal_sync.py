@@ -9,7 +9,7 @@ import sys
 import urllib.parse
 
 PFX = "【VALO】"
-DUR = dt.timedelta(hours=2)
+MIN = {1: 45, 3: 120, 5: 240}  # Bo1 / Bo3 / Bo5 の想定時間(分)
 API = "https://www.googleapis.com/calendar/v3/calendars/"
 
 
@@ -44,11 +44,12 @@ def main():
             title = f'{PFX}{evs[0]}: {v[0]["a"]} vs {v[0]["b"]}'
         else:
             title = f'{PFX}{evs[0]}{"ほか" if len(evs) > 1 else ""}({len(v)}試合)'
-        desc = "\n".join(f'・{m["ev"]} {m["stage"]}: {m["a"]} vs {m["b"]}' + (" (LIVE)" if m.get("live") else "") for m in v)
+        desc = "\n".join(f'・{m["ev"]} {m["stage"]} (Bo{m.get("bo", 3)}): {m["a"]} vs {m["b"]}' + (" (LIVE)" if m.get("live") else "") for m in v)
+        dur = dt.timedelta(minutes=max(MIN.get(m.get("bo", 3), 120) for m in v))
         t0 = dt.datetime.strptime(st, "%Y-%m-%dT%H:%M:%SZ")
         eid = "valo" + hashlib.sha1(st.encode()).hexdigest()[:24]
         want[eid] = {"id": eid, "summary": title, "description": desc,
-                     "start": {"dateTime": st, "timeZone": "Asia/Tokyo"}, "end": {"dateTime": (t0 + DUR).strftime("%Y-%m-%dT%H:%M:%SZ"), "timeZone": "Asia/Tokyo"},
+                     "start": {"dateTime": st, "timeZone": "Asia/Tokyo"}, "end": {"dateTime": (t0 + dur).strftime("%Y-%m-%dT%H:%M:%SZ"), "timeZone": "Asia/Tokyo"},
                      "extendedProperties": {"private": {"valo": "1"}}, "reminders": {"useDefault": True}}
     now = dt.datetime.now(dt.timezone.utc)
     r = ses.get(base, params={"q": PFX, "timeMin": (now - dt.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "maxResults": 250, "singleEvents": "true"})
@@ -74,8 +75,9 @@ def main():
                 r = ses.put(f"{base}/{eid}", json=dict(body, status="confirmed"))
             r.raise_for_status()
             ins += 1
-        elif ev.get("summary") != body["summary"] or (ev.get("description") or "") != body["description"]:
-            ses.patch(f"{base}/{eid}", json={"summary": body["summary"], "description": body["description"]}).raise_for_status()
+        elif (ev.get("summary") != body["summary"] or (ev.get("description") or "") != body["description"]
+              or dt.datetime.fromisoformat(ev["end"]["dateTime"]) != dt.datetime.fromisoformat(body["end"]["dateTime"].replace("Z", "+00:00"))):
+            ses.patch(f"{base}/{eid}", json={"summary": body["summary"], "description": body["description"], "end": body["end"]}).raise_for_status()
             upd += 1
     print(f"gcal: want={len(want)} insert={ins} update={upd} delete={dele}")
     return 0
