@@ -1362,8 +1362,27 @@ def main() -> int:
     if not matches:
         print("no finished matches fetched; leaving the page unchanged")
         return 0
-    hist = load("rating_history.json", {})
     today = now.astimezone(JST).date().isoformat()
+    # レートの推移は、毎回「今の方式」で過去の日ごとに計算し直す(方式を変えても過去の履歴が古い計算のまま残らない)
+    import copy
+    hist = {}
+    try:
+        days = sorted({m["start"].astimezone(JST).date() for m in matches})
+        d0, d1 = days[0], now.astimezone(JST).date() - dt.timedelta(days=1)
+        saved = getattr(replay, "region_offsets", None)
+        d_ = d0
+        while d_ <= d1:
+            cut = dt.datetime.combine(d_ + dt.timedelta(days=1), dt.time(0, 0), tzinfo=JST)
+            ms = [m for m in matches if m["start"] < cut]
+            tm, _, _ = replay(ms, copy.deepcopy(priors), PRM, region_of, base_off)
+            if tm:
+                sh = float(PRM["init"]) - sum(t["rating"] for t in tm.values()) / len(tm) if PRM.get("normalize_mean") else 0.0
+                hist[d_.isoformat()] = {t["team"]: round(t["rating"] + sh, 1) for t in tm.values()}
+            d_ += dt.timedelta(days=1)
+        replay.region_offsets = saved
+    except Exception as e:  # 失敗しても更新は止めない(従来の保存済み履歴を使う)
+        print("履歴の再計算に失敗:", e)
+        hist = load("rating_history.json", {})
     before = [d for d in sorted(hist) if d < today]
     prev = hist[before[-1]] if before else {}
     if prev and PRM.get("normalize_mean"):  # 過去の履歴も同じ基準(平均=基準値)にそろえて、順位変動・増減を比べられるようにする
