@@ -714,6 +714,20 @@
   "region_adj": -7.1
  },
  {
+  "team": "QT DIG∞",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9790.9,
+  "rating": 10145.6,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 2,
+  "games": 3,
+  "region": "Japan QP",
+  "region_adj": 11.8
+ },
+ {
   "team": "Trace Esports",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
@@ -796,20 +810,6 @@
   "games": 4,
   "region": "Korea QP",
   "region_adj": -7.1
- },
- {
-  "team": "Murash Gaming",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9798.3,
-  "rating": 10100.4,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2,
-  "region": "Japan QP",
-  "region_adj": 11.8
  },
  {
   "team": "Manticore",
@@ -1078,20 +1078,6 @@
   "region_adj": 4.9
  },
  {
-  "team": "QT DIG∞",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9790.9,
-  "rating": 9946.3,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 2,
-  "games": 2,
-  "region": "Japan QP",
-  "region_adj": 11.8
- },
- {
   "team": "Young Gaming",
   "event": "China Split Omega Pro",
   "source": "players",
@@ -1174,6 +1160,20 @@
   "games": 2,
   "region": "LATAM South QP",
   "region_adj": 223.2
+ },
+ {
+  "team": "Murash Gaming",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9798.3,
+  "rating": 9901.1,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 3,
+  "games": 3,
+  "region": "Japan QP",
+  "region_adj": 11.8
  },
  {
   "team": "Arashi",
