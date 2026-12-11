@@ -1,7 +1,7 @@
 name: Rating daily update
 on:
   schedule:
-    - cron: "0,30 * * * *"   # every 30 minutes (:00 and :30) (GitHub may delay scheduled runs)
+    - cron: "0,30 * * * *"   # backup only; the real timing comes from the self-chain (30 min, 15 min on QP/OQ days)
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,6 +16,8 @@ concurrency:
 jobs:
   rating:
     runs-on: ubuntu-latest
+    outputs:
+      fast: ${{ steps.fast.outputs.fast }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,6 +28,9 @@ jobs:
       - run: python tools/logo_inbox.py
       - run: python tools/rating_daily.py --selftest
       - run: python tools/rating_daily.py
+      - id: fast
+        name: QP/OQ の日は15分ごと
+        run: echo "fast=$(cat fast_mode.txt 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
       - name: Save the page and history
         run: |
           git config user.name "vct-daily-bot"
@@ -71,7 +76,9 @@ jobs:
       - name: Wait for the next full hour, then start the next run
         env:
           GH_TOKEN: ${{ github.token }}
+          FAST: ${{ needs.rating.outputs.fast }}
         run: |
-          now=$(date +%s); next=$(( (now/1800+1)*1800 )); sleep $((next-now))
+          step=1800; [ "$FAST" = "1" ] && step=900
+          now=$(date +%s); next=$(( (now/step+1)*step )); sleep $((next-now))
           newer=$(gh run list -R "$GITHUB_REPOSITORY" --workflow rating-daily.yml -L 20 --json databaseId,status --jq "[.[]|select(.databaseId>$GITHUB_RUN_ID and (.status==\"in_progress\" or .status==\"queued\" or .status==\"pending\" or .status==\"waiting\"))]|length")
           if [ "$newer" = "0" ]; then gh workflow run rating-daily.yml -R "$GITHUB_REPOSITORY" --ref main; else echo "newer run exists, skip"; fi
