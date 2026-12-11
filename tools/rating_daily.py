@@ -298,6 +298,7 @@ def is_elim(stage: str, ev: dict) -> bool:
 
 
 UPCOMING: list = []
+UPC_OUT: list = []  # カレンダー同期用(docs/rating/upcoming.json)
 ALLM: list = []  # 全試合(TBD含む)。ブラケット後半の予想用
 
 
@@ -942,6 +943,13 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     upc = [u for u in upc if u["ev"] not in brk_evs] + brk_rows
     upc.sort(key=lambda x: x["start"])
     upc = upc[:150]
+
+    def _cal_name(n):  # 確定していない側は「未定(候補)」と書く
+        if n.startswith("候補"):
+            return "未定(" + n.partition(": ")[2] + ")"
+        return n
+    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives))
+                  for x in sorted(lives + [u for u in upc if not u.get("live")], key=lambda x: x["start"])]
     def side(name, fav, right, extra=""):
         if name.startswith("候補"):
             head, _, lst = name.partition(": ")
@@ -1438,6 +1446,7 @@ def main() -> int:
     order = sorted(teams.values(), key=lambda t: -t["rating"])
     json.dump([{k: (round(v, 1) if isinstance(v, float) else v) for k, v in t.items()} for t in order],
               open(P("docs", "rating", "rating.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    json.dump(UPC_OUT, open(P("docs", "rating", "upcoming.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     with open(P("docs", "rating", "rating.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["rank", "team", "event", "rating", "initial", "wins", "losses", "map_wins", "map_losses"])
