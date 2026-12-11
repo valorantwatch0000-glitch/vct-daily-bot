@@ -1,7 +1,7 @@
 name: Rating daily update
 on:
   schedule:
-    - cron: "0 * * * *"   # every hour on the hour (GitHub may delay scheduled runs)
+    - cron: "0,30 * * * *"   # every 30 minutes (:00 and :30) (GitHub may delay scheduled runs)
   workflow_dispatch:
   push:
     branches: [main]
@@ -58,7 +58,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
   chain:
-    # GitHub の定期実行(schedule)は遅れたり飛ばされたりするので、毎時00分まで待って自分で次の実行を起こす。
+    # GitHub の定期実行(schedule)は遅れたり飛ばされたりするので、毎時00分・30分まで待って自分で次の実行を起こす。
     # 新しい実行が既にあるときは起こさない(重複した連鎖は、いちばん新しい1つに自然に集まる)。
     needs: rating
     if: ${{ always() && github.event_name != 'push' }}
@@ -72,6 +72,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          now=$(date +%s); next=$(( (now/3600+1)*3600 )); sleep $((next-now))
+          now=$(date +%s); next=$(( (now/1800+1)*1800 )); sleep $((next-now))
           newer=$(gh run list -R "$GITHUB_REPOSITORY" --workflow rating-daily.yml -L 20 --json databaseId,status --jq "[.[]|select(.databaseId>$GITHUB_RUN_ID and (.status==\"in_progress\" or .status==\"queued\" or .status==\"pending\" or .status==\"waiting\"))]|length")
           if [ "$newer" = "0" ]; then gh workflow run rating-daily.yml -R "$GITHUB_REPOSITORY" --ref main; else echo "newer run exists, skip"; fi
