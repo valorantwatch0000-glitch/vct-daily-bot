@@ -704,7 +704,7 @@ td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:c
 .bd{display:inline-block;border-radius:4px 10px 4px 10px;padding:3px 8px;font:700 12px/1.3 sans-serif;color:#fff;border:2px solid transparent}
 .bc{color:#2a1a00;background:linear-gradient(135deg,#ffe27a,#f0a500);border-color:#b07800}.bm{background:#7a35b8;border-color:#7a35b8}.bv{background:#c8243a;border-color:#8f1627}.bp{background:#e07b00;border-color:#a65a00}.ba{color:#2a2200;background:#f2c200;border-color:#a88900}.bb{background:#3f8f2a;border-color:#2c6a1c}.bt{background:#2563c9;border-color:#1a4a9c}.bab{color:#fff;background:linear-gradient(90deg,#c9a000,#2563c9);border-color:#8a8a8a}.bn{color:#ddd;background:transparent;border-color:#667}
 .prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
-.note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
+.clk{margin:2px 0 0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.02em}.clk span{color:#ff4655}.note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
 h2{font-size:17px;margin:28px 0 8px}
 tr.hid{display:none}
 h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3px solid #ff4655}
@@ -755,6 +755,7 @@ td{padding:7px 6px}td.rk{width:30px}.rt{font-size:16px}.mv{font-size:12px}
 @media (max-width:380px){.rt{font-size:14px}td.rk{width:24px}.res,.bd{font-size:11px}}
 """
 JS = """
+(function(){var e=document.getElementById('clk');function t(){var d=new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000),p=function(n){return String(n).padStart(2,'0')};e.textContent=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}t();setInterval(t,1000)})();
 const rows=[...document.querySelectorAll('#t tbody tr')];let ev='',sb='',q='';
 const ap=()=>rows.forEach(r=>r.classList.toggle('hid',!((!ev||r.dataset.ev===ev)&&(!sb||r.dataset.sub===sb)&&(!q||r.dataset.n.includes(q)))));
 const subs=document.getElementById('subs');
@@ -976,7 +977,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
-<p class="sub">更新: {now.astimezone(JST):%Y-%m-%d %H:%M} JST ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
+<p class="clk"><span id="clk">--:--:--</span> JST</p>
+<p class="sub">データ更新: {now.astimezone(JST).replace(minute=0, second=0, microsecond=0):%Y-%m-%d %H:%M} JST(1時間ごと・毎時00分) ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
 <div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">試合結果</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
