@@ -713,10 +713,10 @@ h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3
 .mg{display:grid;gap:6px}
 .mc{background:#171d24;border-radius:10px;padding:6px 12px}
 .mh{display:flex;gap:8px;align-items:baseline;color:#a3adb8;font-size:11px;margin-bottom:4px}.mh b{color:#f2f4f7;font-size:12px}
-.mb{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,200px) minmax(0,1fr);gap:12px;align-items:center}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,170px) minmax(0,1fr);gap:10px;align-items:center}
 .sd{display:flex;align-items:center;gap:10px;min-width:0;font-weight:600;color:#c9d1d9}.sd.fv{font-weight:900;color:#fff}
 .sd.rt2{flex-direction:row-reverse;text-align:right}.cn{min-width:0;overflow-wrap:anywhere}.cn small{display:block;color:#a3adb8;font-weight:500;font-size:11px;line-height:1.3}
-.mc .pbar{height:15px;font-size:11px;line-height:15px}.mc .pbar span{padding:0 8px;min-width:30px}.sc2{text-align:center}.sc2 b{font-size:15px}.sc2 b small{display:inline;color:#a3adb8;font-size:11px;font-weight:500;margin:0 0 0 4px}.sc2 small{display:block;color:#a3adb8;font-size:10px;margin-top:2px}.sc2 .pbar{margin-top:3px}.dl-up,.dl-dn{font-weight:800;font-size:12px;white-space:nowrap}.dl-up{color:#4cc98a}.dl-dn{color:#ff6b78}.mc .lg,.mc .ph{width:30px;height:30px;border-radius:8px}.mc .lg img{max-width:24px;max-height:24px}.mc .sd{font-size:13px;gap:8px}.mc .cn small{font-size:10px}
+#tp-rec .mg{max-width:720px}.sc2 .pw{font-style:normal;color:#a3adb8;font-size:11px;font-weight:600;margin-left:6px}.mc .pbar{height:15px;font-size:11px;line-height:15px}.mc .pbar span{padding:0 8px;min-width:30px}.sc2{text-align:center}.sc2 b{font-size:15px}.sc2 b small{display:inline;color:#a3adb8;font-size:11px;font-weight:500;margin:0 0 0 4px}.sc2 small{display:block;color:#a3adb8;font-size:10px;margin-top:2px}.sc2 .pbar{margin-top:3px}.dl-up,.dl-dn{font-weight:800;font-size:12px;white-space:nowrap}.dl-up{color:#4cc98a}.dl-dn{color:#ff6b78}.mc .lg,.mc .ph{width:30px;height:30px;border-radius:8px}.mc .lg img{max-width:24px;max-height:24px}.mc .sd{font-size:13px;gap:8px}.mc .cn small{font-size:10px}
 @media (max-width:640px){.mb{grid-template-columns:1fr 1fr;gap:8px}.mb .pbar,.mb>.sc2{grid-column:1/-1;grid-row:2}.mc{padding:10px}}
 .tabs{display:flex;gap:6px;margin:14px 0 6px;position:sticky;top:0;z-index:5;background:#0f1419;padding:8px 0;border-bottom:1px solid #26303b}.tabs button{flex:1;padding:10px 6px;border:0;border-radius:999px;background:#1a222c;color:#a3adb8;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.tabs button.on{background:linear-gradient(90deg,#ff4655,#c8243a);color:#fff}.tp[hidden]{display:none}
 .mc.gk{background:linear-gradient(90deg,#3a2f0c,#171d24 55%);box-shadow:0 0 0 1px #ffd70099,0 0 18px #ffd70040;animation:gkp 2.4s ease-in-out infinite}@keyframes gkp{50%{box-shadow:0 0 0 1px #ffd700,0 0 26px #ffd70070}}.gkb{margin-left:auto;color:#ffd700;font-weight:900;font-size:11px;white-space:nowrap;text-shadow:0 0 8px #ffd70088}
@@ -947,11 +947,11 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 
     def rcard(x):
         e = x["pw"]
-        gk = e <= 0.30
-        badge = '<span class="gkb">⚡ ジャイアントキリング</span>' if gk else ""
+        gk = e <= 0.35
+        badge = '<span class="gkb">⚡ GIANT KILLING</span>' if gk else ""
         return (f'<div class="mc{" gk" if gk else ""}"><div class="mh"><b>{x["start"].astimezone(JST):%m/%d %H:%M}</b><span>{H.escape(x["ev"])}</span>{badge}</div>'
                 f'<div class="mb">{side(x["w"], True, False, f"<span class=dl-up>+{x["dw"]:,.0f}</span>")}'
-                f'<div class="sc2"><b>{x["score"]}</b><div class="pbar"><span class="pa" style="width:{e*100:.1f}%"></span><span class="pz" style="width:{(1-e)*100:.1f}%"></span></div><small>勝者の事前予想 {e*100:.0f}%</small></div>'
+                f'<div class="sc2"><b>{x["score"]}<em class="pw">予想 {e*100:.0f}%</em></b><div class="pbar"><span class="pa" style="width:{e*100:.1f}%"></span><span class="pz" style="width:{(1-e)*100:.1f}%"></span></div></div>'
                 f'{side(x["l"], False, True, f"<span class=dl-dn>{x["dl"]:,.0f}</span>")}</div></div>')
 
     rl = "".join(rcard(x) for x in recent)
@@ -983,11 +983,9 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
-<ul class="note"><li>勝率予想は、現在のレート(地域補正を含む)の差から期待勝率の式で計算した、シリーズ全体の勝率。大会が始まる前の対戦カードは、組み合わせが確定したものだけ表示。</li><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × (結果値 − 期待勝率)。2-0 は 1.0、2-1 は 0.75。最初の{PRM['games1']}試合はK値{PRM['boost1']}倍、{PRM['games2']}試合目までは{PRM['boost2']}倍。</li>
-<li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
-<li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
-<li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
-<li>順位の変動・ポイントの増減は1週間(7日前)との比較(FIFAランキングと同じ見方)。NEW は1週間前の表に無かったチーム。{nt}{warn}</li></ul></div><div id="dm" hidden><div class="db"></div></div><script>window.TD={json.dumps(TD, ensure_ascii=False).replace("</", "<\\/")};</script><script>{JS}</script></body></html>"""
+<ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × 大会の重み × (結果値 − 期待勝率)。結果値はマップ勝敗とラウンド比を半々で混ぜた値。</li>
+<li>大会のグレードと重み: {GUIDE}</li>
+<li>順位の変動・ポイントの増減は1週間前との比較。NEW は1週間前の表に無かったチーム。</ul></div><div id="dm" hidden><div class="db"></div></div><script>window.TD={json.dumps(TD, ensure_ascii=False).replace("</", "<\\/")};</script><script>{JS}</script></body></html>"""
 
 
 def player_page_stat(pid: str, cache: dict, span: str = "90d"):
