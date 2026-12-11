@@ -704,7 +704,7 @@ td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:c
 .bd{display:inline-block;border-radius:4px 10px 4px 10px;padding:3px 8px;font:700 12px/1.3 sans-serif;color:#fff;border:2px solid transparent}
 .bc{color:#2a1a00;background:linear-gradient(135deg,#ffe27a,#f0a500);border-color:#b07800}.bm{background:#7a35b8;border-color:#7a35b8}.bv{background:#c8243a;border-color:#8f1627}.bp{background:#e07b00;border-color:#a65a00}.ba{color:#2a2200;background:#f2c200;border-color:#a88900}.bb{background:#3f8f2a;border-color:#2c6a1c}.bt{background:#2563c9;border-color:#1a4a9c}.bab{color:#fff;background:linear-gradient(90deg,#c9a000,#2563c9);border-color:#8a8a8a}.bn{color:#ddd;background:transparent;border-color:#667}
 .prov{font-size:11px;color:#ffb347;border:1px solid #ffb347;border-radius:999px;padding:1px 6px;margin-left:6px}
-.clk{margin:2px 0 0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.02em}.clk span{color:#ff4655}.note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
+.clk{margin:2px 0 0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.02em}.clk span{color:#ff4655}.mc.lv{box-shadow:0 0 0 1px #ff4655aa,0 0 14px #ff465540}.lvb{margin-left:auto;color:#ff4655;font-weight:900;font-size:11px;white-space:nowrap;animation:lvp 1.4s ease-in-out infinite}@keyframes lvp{50%{opacity:.4}}.note{color:#a3adb8;font-size:12.5px;margin:18px 0 0}.note li{margin:3px 0}
 h2{font-size:17px;margin:28px 0 8px}
 tr.hid{display:none}
 h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3px solid #ff4655}
@@ -717,7 +717,7 @@ h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3
 .sd{display:flex;align-items:center;gap:10px;min-width:0;font-weight:600;color:#c9d1d9}.sd.fv{font-weight:900;color:#fff}
 .sd.rt2{flex-direction:row-reverse;text-align:right}.cn{min-width:0;overflow-wrap:anywhere}.cn small{display:block;color:#a3adb8;font-weight:500;font-size:11px;line-height:1.3}
 .sc2 .pw{font-style:normal;color:#a3adb8;font-size:11px;font-weight:600;margin-left:6px}.mc .pbar{height:15px;font-size:11px;line-height:15px}.mc .pbar span{padding:0 8px;min-width:30px}.sc2{text-align:center}.sc2 b{font-size:15px}.sc2 b small{display:inline;color:#a3adb8;font-size:11px;font-weight:500;margin:0 0 0 4px}.sc2 small{display:block;color:#a3adb8;font-size:10px;margin-top:2px}.sc2 .pbar{margin-top:3px}.dl-up,.dl-dn{font-weight:800;font-size:12px;white-space:nowrap}.dl-up{color:#4cc98a}.dl-dn{color:#ff6b78}.mc .lg,.mc .ph{width:30px;height:30px;border-radius:8px}.mc .lg img{max-width:24px;max-height:24px}.mc .sd{font-size:13px;gap:8px}.mc .cn small{font-size:10px}
-@media (min-width:641px){.mc{display:flex;align-items:center;gap:14px;padding:5px 12px}.mc .mh{flex:0 0 138px;flex-direction:column;gap:0;margin:0;line-height:1.35}.mc .mh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:138px}.mc .gkb{margin:1px 0 0}.mc .mb{flex:1;min-width:0}}
+@media (min-width:641px){.mc{display:flex;align-items:center;gap:14px;padding:5px 12px}.mc .mh{flex:0 0 138px;flex-direction:column;gap:0;margin:0;line-height:1.35}.mc .mh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:138px}.mc .gkb,.mc .lvb{margin:1px 0 0}.mc .mb{flex:1;min-width:0}}
 @media (max-width:640px){.mb{grid-template-columns:1fr 1fr;gap:8px}.mb .pbar,.mb>.sc2{grid-column:1/-1;grid-row:2}.mc{padding:10px}}
 .tabs{display:flex;gap:6px;margin:14px 0 6px;position:sticky;top:0;z-index:5;background:#0f1419;padding:8px 0;border-bottom:1px solid #26303b}.tabs button{flex:1;padding:10px 6px;border:0;border-radius:999px;background:#1a222c;color:#a3adb8;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.tabs button.on{background:linear-gradient(90deg,#ff4655,#c8243a);color:#fff}.tp[hidden]{display:none}
 .mc.gk{background:linear-gradient(90deg,#3a2f0c,#171d24 55%);box-shadow:0 0 0 1px #ffd70099,0 0 18px #ffd70040;animation:gkp 2.4s ease-in-out infinite}@keyframes gkp{50%{box-shadow:0 0 0 1px #ffd700,0 0 26px #ffd70070}}.gkb{margin-left:auto;color:#ffd700;font-weight:900;font-size:11px;white-space:nowrap;text-shadow:0 0 8px #ffd70088}
@@ -859,6 +859,17 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         seen_u.add(ka)
         pa = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / CFG.get("predict_div", PRM["div"])))
         upc.append(dict(u, pa=pa))
+    lives, seen_l = [], set()
+    for m in ALLM:  # 試合中(LIVE)の試合: 勝率予想のタブの先頭に出す
+        if not m.get("live") or m.get("done"):
+            continue
+        ta, tb = teams.get(m["a"]), teams.get(m["b"])
+        kl = (nkey(m["a"]), nkey(m["b"]), m["start"])
+        if not ta or not tb or kl in seen_l:
+            continue
+        seen_l.add(kl)
+        pa_ = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / CFG.get("predict_div", PRM["div"])))
+        lives.append(dict(ev=m["ev"], start=m["start"], a=m["a"], b=m["b"], stage=m.get("stage", ""), pa=pa_, sa=m.get("sa"), sb=m.get("sb")))
     # ダブルエリミネーション(8チーム)のブラケットを最後(Grand Final)まで予想する。
     # まだ決まっていない枠は、入る可能性のあるチームの平均レートで予想する。
     pdiv = CFG.get("predict_div", PRM["div"])
@@ -940,9 +951,10 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             who, lg = f'<div class="cn">{H.escape(name)}</div>', logo_html(name)
         return f'<div class="sd{" fv" if fav else ""}{" rt2" if right else ""}">{lg}{who}{extra}</div>'
 
-    def urow(x):
+    def urow(x, live=False):
         pa = x["pa"]
-        return (f'<div class="mc"><div class="mh"><b>{x["start"].astimezone(JST):%m/%d %H:%M}</b><span>{H.escape(x["ev"])} ・ {H.escape(x["stage"])}</span></div>'
+        lv = f'<span class="lvb">● LIVE {x["sa"] if x.get("sa") is not None else 0}-{x["sb"] if x.get("sb") is not None else 0}</span>' if live else ""
+        return (f'<div class="mc{" lv" if live else ""}"><div class="mh"><b>{x["start"].astimezone(JST):%m/%d %H:%M}</b><span>{H.escape(x["ev"])} ・ {H.escape(x["stage"])}</span>{lv}</div>'
                 f'<div class="mb">{side(x["a"], pa >= 0.5, False)}'
                 f'<div class="pbar"><span class="pa" style="width:{pa*100:.1f}%">{pa*100:.0f}%</span><span class="pz" style="width:{(1-pa)*100:.1f}%">{(1-pa)*100:.0f}%</span></div>'
                 f'{side(x["b"], pa < 0.5, True)}</div></div>')
@@ -971,6 +983,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     up_html = '<div class="mg">' + "".join(urow(x) for x in upc) + "</div>" if upc else ""
     if up_html:
         up_html = '<h2>これからの試合 勝率予想</h2>' + up_html
+    if lives:
+        up_html = '<h2>試合中(LIVE)の試合</h2><div class="mg">' + "".join(urow(x, True) for x in lives) + "</div>" + up_html
     btn = '<button class="on" data-ev="">すべて</button>' + "".join(f'<button data-ev="{e}">{e}</button>' for e in ("Americas", "EMEA", "Pacific", "China"))
     nt = "".join(f"<li>{H.escape(n)}</li>" for n in notes)
     warn = f'<li>初期値が未登録で暫定(10000)のチーム: {H.escape(", ".join(unknown))}</li>' if unknown else ""
