@@ -1,7 +1,7 @@
 name: Rating daily update
 on:
   schedule:
-    - cron: "0 */2 * * *"   # every 2 hours on the hour (UTC even hours = JST odd hours: 1:00, 3:00, ... 23:00)
+    - cron: "0 * * * *"   # every hour on the hour (GitHub may delay scheduled runs)
   workflow_dispatch:
   push:
     branches: [main]
