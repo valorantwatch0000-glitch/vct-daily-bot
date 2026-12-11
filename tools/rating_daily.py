@@ -341,8 +341,9 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
         try:
             from bs4 import BeautifulSoup
             from zoneinfo import ZoneInfo
+            html0 = vb.fetch_html(vb.event_url(ev["id"]))  # 取得時にVLRの表示時間帯を判定して VLR_TZ に入れる
             tz = ZoneInfo(os.environ.get("VLR_TZ") or "America/New_York")
-            soup = BeautifulSoup(vb.fetch_html(vb.event_url(ev["id"])), "html.parser")
+            soup = BeautifulSoup(html0, "html.parser")
             for it in soup.select("a.match-item"):
                 # 開始時刻のない未確定の試合(TBD vs TBD など)で全体が失敗しないよう除く。終了試合には必ず時刻がある
                 if len(it.select(".match-item-vs-team")) >= 2 and vb._start_time(it, tz) is None:

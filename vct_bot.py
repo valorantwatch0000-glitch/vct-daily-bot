@@ -203,12 +203,58 @@ def detect_tz(event_html: str) -> ZoneInfo | None:
     return tz_from_text(BS(r.text, "html.parser").get_text(" "))
 
 
+_TZ_DONE = False
+_TZ_CANDIDATES = ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Phoenix", "UTC", "Europe/London", "Europe/Berlin", "Asia/Tokyo"]
+
+
+def _guess_vlr_tz(html: str) -> str | None:
+    """VLR.gg shows times in a zone chosen from the visitor's IP (it changes between GitHub runners).
+    The event page carries both the UTC stamp (data-utc-ts) and the displayed text, so the zone can be read off them."""
+    from zoneinfo import ZoneInfo
+
+    pairs = re.findall(r'data-utc-ts="(\d{9,11})"[^>]*>\s*<div>\s*(?:<span></span>)?\s*(\d{1,2}:\d{2} [ap]m), ([A-Z][a-z]{2} \d{1,2})', html)
+    if not pairs:
+        return None
+    for name in _TZ_CANDIDATES:
+        z = ZoneInfo(name)
+        ok = 0
+        for ts, tm, day in pairs[:12]:
+            t = dt.datetime.fromtimestamp(int(ts), z)
+            if t.strftime("%I:%M %p").lstrip("0").lower() == tm and t.strftime("%b %d").replace(" 0", " ") == day:
+                ok += 1
+        if ok == len(pairs[:12]):
+            return name
+    return None
+
+
+def _calibrate_tz(url: str, html: str) -> None:
+    global _TZ_DONE
+    if _TZ_DONE or os.environ.get("VLR_TZ"):
+        return
+    import requests
+
+    name = _guess_vlr_tz(html)
+    if not name:
+        m = re.search(r"/event/(?:matches/)?(\d+)", url)
+        if m:
+            try:
+                r = requests.get(f"https://www.vlr.gg/event/{m.group(1)}/", headers={"User-Agent": UA, "Accept-Language": "en"}, timeout=30)
+                name = _guess_vlr_tz(r.text) if r.status_code == 200 else None
+            except Exception:  # noqa: BLE001
+                name = None
+    if name:
+        os.environ["VLR_TZ"] = name
+        _TZ_DONE = True
+        print("VLR time zone:", name)
+
+
 def fetch_html(url: str) -> str:
     import requests
 
     r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "en"}, timeout=30)
     if r.status_code != 200:
         raise ParseError(f"VLR.gg returned HTTP {r.status_code}")
+    _calibrate_tz(url, r.text)
     return r.text
 
 
