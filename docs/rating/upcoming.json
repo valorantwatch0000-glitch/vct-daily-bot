@@ -5,7 +5,8 @@
   "stage": "Day 2 Main Event",
   "a": "ZETA DIVISION",
   "b": "LOUD",
-  "live": true
+  "live": true,
+  "bo": 3
  },
  {
   "start": "2026-12-12T00:00:00Z",
@@ -13,7 +14,8 @@
   "stage": "Day 2 Main Event",
   "a": "ENVY",
   "b": "G2 Esports",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-12T00:00:00Z",
@@ -21,7 +23,8 @@
   "stage": "Day 2 Main Event",
   "a": "Shopify Rebellion Black",
   "b": "Sentinels",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-12T03:00:00Z",
@@ -29,7 +32,8 @@
   "stage": "Day 2 Main Event",
   "a": "T1",
   "b": "YFP",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-12T03:00:00Z",
@@ -37,7 +41,8 @@
   "stage": "Day 2 Main Event",
   "a": "ZETA DIVISION",
   "b": "100 Thieves",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-12T05:00:00Z",
@@ -45,7 +50,8 @@
   "stage": "Grand Final Playoffs",
   "a": "QT DIG∞",
   "b": "Murash Gaming",
-  "live": false
+  "live": false,
+  "bo": 5
  },
  {
   "start": "2026-12-12T08:00:00Z",
@@ -53,7 +59,8 @@
   "stage": "Lower Final Main Event",
   "a": "Fancy United Esports",
   "b": "Sharper Esports",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-12T09:00:00Z",
@@ -61,7 +68,8 @@
   "stage": "Grand Final Main Event",
   "a": "LEVIATÁN",
   "b": "All Gamers",
-  "live": false
+  "live": false,
+  "bo": 5
  },
  {
   "start": "2026-12-13T08:00:00Z",
@@ -69,7 +77,8 @@
   "stage": "Grand Final Main Event・平均レートで予想",
   "a": "Xipto Esports",
   "b": "未定(Sharper Esports / Fancy United Esports)",
-  "live": false
+  "live": false,
+  "bo": 5
  },
  {
   "start": "2026-12-18T10:00:00Z",
@@ -77,7 +86,8 @@
   "stage": "Quarterfinals Phase 3",
   "a": "FUT Esports",
   "b": "Aurora Gaming",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-18T13:00:00Z",
@@ -85,7 +95,8 @@
   "stage": "Quarterfinals Phase 3",
   "a": "Eintracht Frankfurt",
   "b": "Mandatory",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-18T16:00:00Z",
@@ -93,7 +104,8 @@
   "stage": "Quarterfinals Phase 3",
   "a": "CGN Esports",
   "b": "Team Liquid",
-  "live": false
+  "live": false,
+  "bo": 3
  },
  {
   "start": "2026-12-18T19:00:00Z",
@@ -101,6 +113,7 @@
   "stage": "Quarterfinals Phase 3",
   "a": "BBL Esports",
   "b": "Gentle Mates",
-  "live": false
+  "live": false,
+  "bo": 3
  }
 ]
