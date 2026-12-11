@@ -57,3 +57,21 @@ jobs:
           enablement: true
       - id: deployment
         uses: actions/deploy-pages@v4
+  chain:
+    # GitHub の定期実行(schedule)は遅れたり飛ばされたりするので、毎時00分まで待って自分で次の実行を起こす。
+    # 新しい実行が既にあるときは起こさない(重複した連鎖は、いちばん新しい1つに自然に集まる)。
+    needs: rating
+    if: ${{ always() && github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Wait for the next full hour, then start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date +%s); next=$(( (now/3600+1)*3600 )); sleep $((next-now))
+          newer=$(gh run list -R "$GITHUB_REPOSITORY" --workflow rating-daily.yml -L 20 --json databaseId,status --jq "[.[]|select(.databaseId>$GITHUB_RUN_ID and (.status==\"in_progress\" or .status==\"queued\" or .status==\"pending\" or .status==\"waiting\"))]|length")
+          if [ "$newer" = "0" ]; then gh workflow run rating-daily.yml -R "$GITHUB_REPOSITORY" --ref main; else echo "newer run exists, skip"; fi
