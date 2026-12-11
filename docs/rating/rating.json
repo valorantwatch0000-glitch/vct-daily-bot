@@ -1008,6 +1008,20 @@
   "region_adj": 186.1
  },
  {
+  "team": "Murash Gaming",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9798.3,
+  "rating": 9966.6,
+  "w": 3,
+  "l": 1,
+  "mw": 6,
+  "ml": 3,
+  "games": 4,
+  "region": "Japan QP",
+  "region_adj": 11.8
+ },
+ {
   "team": "MIR",
   "event": "EU QP",
   "source": "players",
@@ -1092,20 +1106,6 @@
   "region_adj": -253.5
  },
  {
-  "team": "SCARZ",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9795.6,
-  "rating": 9927.9,
-  "w": 3,
-  "l": 1,
-  "mw": 7,
-  "ml": 4,
-  "games": 4,
-  "region": "Japan QP",
-  "region_adj": 11.8
- },
- {
   "team": "Maryville University",
   "event": "NA QP",
   "source": "players",
@@ -1160,20 +1160,6 @@
   "games": 2,
   "region": "LATAM South QP",
   "region_adj": 223.2
- },
- {
-  "team": "Murash Gaming",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9798.3,
-  "rating": 9901.1,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 3,
-  "games": 3,
-  "region": "Japan QP",
-  "region_adj": 11.8
  },
  {
   "team": "Arashi",
@@ -1342,6 +1328,20 @@
   "games": 3,
   "region": "LATAM North QP",
   "region_adj": 88.9
+ },
+ {
+  "team": "SCARZ",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9795.6,
+  "rating": 9862.4,
+  "w": 3,
+  "l": 2,
+  "mw": 7,
+  "ml": 6,
+  "games": 5,
+  "region": "Japan QP",
+  "region_adj": 11.8
  },
  {
   "team": "counterfeit",
