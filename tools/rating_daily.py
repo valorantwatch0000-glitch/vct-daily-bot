@@ -769,7 +769,7 @@ document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 tb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
 var dm=document.getElementById('dm'),db=dm.querySelector('.db');function cl(){dm.hidden=true;document.body.style.overflow=''}
 dm.addEventListener('click',function(e){if(e.target===dm||e.target.classList.contains('dx0'))cl()});document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
-document.querySelectorAll('#t tbody tr').forEach(function(r){r.style.cursor='pointer';r.addEventListener('click',function(){var h=window.TD[r.dataset.n];if(!h)return;db.innerHTML='<button class="dx0">×</button>'+h;dm.hidden=false;document.body.style.overflow='hidden';db.scrollTop=0})});
+document.querySelectorAll('#t tbody tr').forEach(function(r){r.style.cursor='pointer';r.addEventListener('click',function(){var h=window.TD[r.dataset.n];if(!h)return;db.innerHTML='<button class="dx0">×</button>'+h.replace('@@LOGO@@',r.querySelector('.tm').firstElementChild.outerHTML);dm.hidden=false;document.body.style.overflow='hidden';db.scrollTop=0})});
 var h=(location.hash||'').slice(1);if(['rank','pred','rec'].indexOf(h)>=0)show(h)})();
 """
 
@@ -819,7 +819,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             dlt = x["dw"] if win else x["dl"]
             ms.append(f'<div class="dm {"dw" if win else "dl"}"><span class="dr">{"勝" if win else "負"}</span><div class="dx"><b>{H.escape(opp)}</b><small>{x["start"].astimezone(JST):%m/%d} ・ {H.escape(x["ev"])} ・ 事前予想 {pe * 100:.0f}%</small></div><span class="ds2">{x["score"]}</span><span class="dd {"up" if win else "dn"}">{"+" if win else ""}{dlt:,.0f}</span></div>')
         ow = sum(1 for x in log if x["w"] == nm)
-        TD[nm.lower()] = (f'<div class="dh">{logo_html(nm)}<div><h3>{H.escape(nm)}</h3><small>{H.escape(t["event"])}</small></div></div>'
+        TD[nm.lower()] = (f'<div class="dh">@@LOGO@@<div><h3>{H.escape(nm)}</h3><small>{H.escape(t["event"])}</small></div></div>'
                           f'<div class="dk"><div><small>順位</small><b>{rank[nm]}</b></div><div><small>ポイント</small><b>{t["rating"]:,.0f}</b></div><div><small>勝敗</small><b>{t["w"]}-{t["l"]}</b></div><div><small>マップ</small><b>{t["mw"]}-{t["ml"]}</b></div></div>'
                           f'<div class="dh2">レートの推移</div>{spark or "<small>履歴はまだありません</small>"}'
                           f'<div class="dh2">試合結果({len(ms)}試合)</div>' + ("".join(ms) or "<small>レートに反映した試合はまだありません</small>"))
