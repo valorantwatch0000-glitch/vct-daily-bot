@@ -669,6 +669,15 @@ def logo_html(team: str) -> str:
     return out
 
 CSS = """
+#dm{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}#dm[hidden]{display:none}
+#dm .db{position:relative;background:#101722;border:1px solid #2a3547;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:18px}
+#dm .dx0{position:absolute;top:8px;right:10px;background:none;border:0;color:#9aa;font-size:26px;cursor:pointer}
+.dh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.dh h3{margin:0;font-size:20px}.dh small{color:#8a97a8}.dh .lg,.dh img{width:52px;height:52px;object-fit:contain}
+.dk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.dk div{background:#171f2d;border-radius:8px;padding:8px;text-align:center}.dk small{display:block;color:#8a97a8;font-size:11px}.dk b{font-size:18px}
+.dh2{margin:14px 0 6px;font-weight:700;color:#cfd8e3;font-size:13px}.spk{width:100%;height:auto;background:#171f2d;border-radius:8px}.spl{display:flex;justify-content:space-between;color:#8a97a8;font-size:11px;margin-top:4px}
+.dm{display:flex;gap:8px;align-items:center;background:#171f2d;border-radius:8px;padding:7px 9px;margin-bottom:5px;border-left:3px solid #3a4a63}.dm.dw{border-left-color:#3ddc97}.dm.dl{border-left-color:#ff4655}
+.dm .dr{font-weight:800;width:22px;text-align:center}.dm .dx{flex:1;min-width:0}.dm .dx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm .dx small{color:#8a97a8;font-size:11px}.dm .ds2{font-size:12px;color:#cfd8e3}.dm .dd{font-weight:700;min-width:44px;text-align:right}
+
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#0f1419;color:#f2f4f7;font:15px/1.45 'Noto Sans JP','Noto Sans CJK JP',system-ui,sans-serif;padding:24px max(16px,env(safe-area-inset-left))}
 .wrap{max-width:980px;margin:0 auto}
@@ -758,6 +767,9 @@ document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 
 (function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','rec'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});try{history.replaceState(null,'','#'+n)}catch(e){}window.scrollTo(0,0)}
 tb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
+var dm=document.getElementById('dm'),db=dm.querySelector('.db');function cl(){dm.hidden=true;document.body.style.overflow=''}
+dm.addEventListener('click',function(e){if(e.target===dm||e.target.classList.contains('dx0'))cl()});document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+document.querySelectorAll('#t tbody tr').forEach(function(r){r.style.cursor='pointer';r.addEventListener('click',function(){var h=window.TD[r.dataset.n];if(!h)return;db.innerHTML='<button class="dx0">×</button>'+h;dm.hidden=false;document.body.style.overflow='hidden';db.scrollTop=0})});
 var h=(location.hash||'').slice(1);if(['rank','pred','rec'].indexOf(h)>=0)show(h)})();
 """
 
@@ -767,6 +779,7 @@ GUIDE = " / ".join(f"{k}({v['name']}) ×{v['weight']:g}" for k, v in CFG.get("ti
 
 RESULTS: dict = {}
 PREVW: dict = {}
+HIST: dict = {}
 
 
 def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list, unknown: list) -> str:
@@ -784,6 +797,32 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     for i, (tn, pv) in enumerate(sorted(prev.items(), key=lambda kv: (-kv[1], kv[0])), 1):
         prank[tn] = prank[lastp] if lastp is not None and round(pv, 1) == round(prev[lastp], 1) else i
         lastp = tn
+    TD = {}
+    for t in order:
+        nm = t["team"]
+        pts = [(d_, h_[nm]) for d_, h_ in sorted(HIST.items()) if nm in h_] + [("今", round(t["rating"], 1))]
+        spark = ""
+        if len(pts) >= 2:
+            vs = [p[1] for p in pts]
+            lo, hi = min(vs), max(vs)
+            span = (hi - lo) or 1
+            xy = " ".join(f"{6 + i * 308 / (len(pts) - 1):.1f},{66 - (v - lo) / span * 56:.1f}" for i, v in enumerate(vs))
+            spark = (f'<svg viewBox="0 0 320 76" class="spk"><polyline points="{xy}" fill="none" stroke="#ff4655" stroke-width="2.2" stroke-linejoin="round"/></svg>'
+                     f'<div class="spl"><span>{H.escape(pts[0][0][5:])} {pts[0][1]:,.0f}</span><span>最高 {hi:,.0f} / 最低 {lo:,.0f}</span><span>{H.escape(pts[-1][0])} {pts[-1][1]:,.0f}</span></div>')
+        ms = []
+        for x in sorted(log, key=lambda x: x["start"], reverse=True):
+            if nm not in (x["w"], x["l"]):
+                continue
+            win = x["w"] == nm
+            opp = x["l"] if win else x["w"]
+            pe = x["pw"] if win else 1 - x["pw"]
+            dlt = x["dw"] if win else x["dl"]
+            ms.append(f'<div class="dm {"dw" if win else "dl"}"><span class="dr">{"勝" if win else "負"}</span><div class="dx"><b>{H.escape(opp)}</b><small>{x["start"].astimezone(JST):%m/%d} ・ {H.escape(x["ev"])} ・ 事前予想 {pe * 100:.0f}%</small></div><span class="ds2">{x["score"]}</span><span class="dd {"up" if win else "dn"}">{"+" if win else ""}{dlt:,.0f}</span></div>')
+        ow = sum(1 for x in log if x["w"] == nm)
+        TD[nm.lower()] = (f'<div class="dh">{logo_html(nm)}<div><h3>{H.escape(nm)}</h3><small>{H.escape(t["event"])}</small></div></div>'
+                          f'<div class="dk"><div><small>順位</small><b>{rank[nm]}</b></div><div><small>ポイント</small><b>{t["rating"]:,.0f}</b></div><div><small>勝敗</small><b>{t["w"]}-{t["l"]}</b></div><div><small>マップ</small><b>{t["mw"]}-{t["ml"]}</b></div></div>'
+                          f'<div class="dh2">レートの推移</div>{spark or "<small>履歴はまだありません</small>"}'
+                          f'<div class="dh2">試合結果({len(ms)}試合)</div>' + ("".join(ms) or "<small>レートに反映した試合はまだありません</small>"))
     rows = []
     for t in order:
         pr = prank.get(t["team"])
@@ -948,7 +987,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <li>大会のグレードと重み: 増減にかける係数(サッカーのEloのように大会が大きいほど変動が大きい)。{GUIDE}</li>
 <li>敗退戦(下ブラケット・決勝・スイスで規定の敗数に達する試合など)の負けは、減点を{int(PRM.get('elim_loss_factor', 1) * 100)}%にしている(FIFAランキングは決勝トーナメントの負けを減点しない)。</li>\n<li>勝者の得点 = マップ勝敗(2-0 は 1.0、2-1 は 0.75)とラウンド比を半々で混ぜた値。</li>
 <li>地域ごとの平均を基準にしているため、地域間のレート差は意味を持たない(同じ地域内の比較のみ有効)。</li>
-<li>順位の変動・ポイントの増減は1週間(7日前)との比較(FIFAランキングと同じ見方)。NEW は1週間前の表に無かったチーム。{nt}{warn}</li></ul></div><script>{JS}</script></body></html>"""
+<li>順位の変動・ポイントの増減は1週間(7日前)との比較(FIFAランキングと同じ見方)。NEW は1週間前の表に無かったチーム。{nt}{warn}</li></ul></div><div id="dm" hidden><div class="db"></div></div><script>window.TD={json.dumps(TD, ensure_ascii=False).replace("</", "<\\/")};</script><script>{JS}</script></body></html>"""
 
 
 def player_page_stat(pid: str, cache: dict, span: str = "90d"):
@@ -1347,6 +1386,8 @@ def main() -> int:
     notes += fetch_auto_logos(list(teams))
     global RESULTS
     RESULTS = fetch_placements(list(teams))
+    global HIST
+    HIST = hist
     page = build_page(teams, log, prev, now, notes, unknown)
     os.makedirs(P("docs", "rating"), exist_ok=True)
     open(P("docs", "rating", "index.html"), "w", encoding="utf8").write(page)
