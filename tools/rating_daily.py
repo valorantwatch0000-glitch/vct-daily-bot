@@ -996,13 +996,13 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">試合結果</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
-<div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(1週間)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(1週間)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(今週)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(今週)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × 大会の重み × (結果値 − 期待勝率)。結果値はマップ勝敗とラウンド比を半々で混ぜた値。</li>
 <li>大会のグレードと重み: {GUIDE}</li>
-<li>順位の変動・ポイントの増減は1週間前との比較。NEW は1週間前の表に無かったチーム。</ul></div><div id="dm" hidden><div class="db"></div></div><script>window.TD={json.dumps(TD, ensure_ascii=False).replace("</", "<\\/")};</script><script>{JS}</script></body></html>"""
+<li>順位の変動・ポイントの増減は今週(月曜〜日曜。日曜と月曜の間で切り替え)の初めとの比較。NEW は先週末の表に無かったチーム。</ul></div><div id="dm" hidden><div class="db"></div></div><script>window.TD={json.dumps(TD, ensure_ascii=False).replace("</", "<\\/")};</script><script>{JS}</script></body></html>"""
 
 
 def player_page_stat(pid: str, cache: dict, span: str = "90d"):
@@ -1404,9 +1404,10 @@ def main() -> int:
     if prev and PRM.get("normalize_mean"):  # 過去の履歴も同じ基準(平均=基準値)にそろえて、順位変動・増減を比べられるようにする
         pm = sum(prev.values()) / len(prev)
         prev = {k: v + float(PRM["init"]) - pm for k, v in prev.items()}
-    # 増減は1週間の合計: 7日前以前の最後の履歴(無ければいちばん古い履歴)と比べる。そのチームがまだ履歴に無い日は、現れた最初の日から
+    # 増減は今週(日曜と月曜の間で区切る)の合計: 直前の日曜日以前の最後の履歴(無ければいちばん古い履歴)と比べる。そのチームがまだ履歴に無い日は、現れた最初の日から
     global PREVW
-    wk = (now.astimezone(JST).date() - dt.timedelta(days=7)).isoformat()
+    td_ = now.astimezone(JST).date()  # 週の区切りは日曜日と月曜日の間(基準は直前の日曜日の終わり)
+    wk = (td_ - dt.timedelta(days=((td_.weekday() + 1) % 7) or 7)).isoformat()
     cand = [d for d in sorted(hist) if d <= wk] or sorted(hist)[:1]
     PREVW = {}
     if cand:
