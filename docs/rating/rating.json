@@ -658,6 +658,20 @@
   "region_adj": -8.8
  },
  {
+  "team": "Xipto Esports",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9813.4,
+  "rating": 10189.3,
+  "w": 3,
+  "l": 0,
+  "mw": 6,
+  "ml": 1,
+  "games": 3,
+  "region": "SEA QP",
+  "region_adj": 4.8
+ },
+ {
   "team": "Eintracht Frankfurt",
   "event": "EU QP",
   "source": "players",
@@ -840,20 +854,6 @@
   "region_adj": -253.5
  },
  {
-  "team": "Fancy United Esports",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9873.7,
-  "rating": 10053.0,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 2,
-  "games": 2,
-  "region": "SEA QP",
-  "region_adj": 4.8
- },
- {
   "team": "SÓ TEM VELHO",
   "event": "Brazil QP",
   "source": "players",
@@ -866,20 +866,6 @@
   "games": 4,
   "region": "Brazil QP",
   "region_adj": 123.5
- },
- {
-  "team": "Xipto Esports",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9813.4,
-  "rating": 10042.8,
-  "w": 2,
-  "l": 0,
-  "mw": 4,
-  "ml": 1,
-  "games": 2,
-  "region": "SEA QP",
-  "region_adj": 4.8
  },
  {
   "team": "ARG.MIX",
@@ -1146,6 +1132,20 @@
   "games": 12,
   "region": "China",
   "region_adj": -253.5
+ },
+ {
+  "team": "Fancy United Esports",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9873.7,
+  "rating": 9906.5,
+  "w": 2,
+  "l": 1,
+  "mw": 4,
+  "ml": 4,
+  "games": 3,
+  "region": "SEA QP",
+  "region_adj": 4.8
  },
  {
   "team": "MALAJUNTA",
