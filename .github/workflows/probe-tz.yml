@@ -1,0 +1,20 @@
+name: probe tz
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install requests beautifulsoup4 >/dev/null
+          python - <<'PY'
+          import requests,re
+          h={"User-Agent":"Mozilla/5.0","Accept-Language":"en"}
+          for u in ["https://www.vlr.gg/event/matches/3210/?series_id=all","https://www.vlr.gg/event/3210/"]:
+              r=requests.get(u,headers=h,timeout=30)
+              print(u,r.status_code,dict(r.headers).get("Set-Cookie"),r.headers.get("CF-IPCountry"),r.headers.get("Date"))
+              t=r.text
+              for m in re.finditer(r"(?i)(time ?zone|tz|utc|moment)[^\n]{0,120}",t):
+                  print("  HIT",m.group(0)[:160]); 
+              print("  times:",re.findall(r'match-item-time">\s*([^<]+?)\s*<',t)[:6])
+              print("  data-utc:",re.findall(r'data-utc-ts="([^"]+)"',t)[:4])
+          PY
