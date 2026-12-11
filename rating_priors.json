@@ -1,6 +1,6 @@
 {
  "100 Thieves": {
-  "prior": 10948.5,
+  "prior": 10948.6,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -15,12 +15,12 @@
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11046.5,
+  "prior": 11045.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "LOUD": {
-  "prior": 10874.4,
+  "prior": 10874.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -45,7 +45,7 @@
   "source": "kickoff"
  },
  "Bilibili Gaming": {
-  "prior": 10896.6,
+  "prior": 10896.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -55,7 +55,7 @@
   "source": "kickoff"
  },
  "JD Gaming": {
-  "prior": 10896.3,
+  "prior": 10896.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -70,7 +70,7 @@
   "source": "kickoff"
  },
  "Weibo Gaming": {
-  "prior": 10745.2,
+  "prior": 10745.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -90,17 +90,17 @@
   "source": "kickoff"
  },
  "Fnatic": {
-  "prior": 10954.6,
+  "prior": 10954.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gentle Mates": {
-  "prior": 10901.6,
+  "prior": 10901.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Karmine Corp": {
-  "prior": 10874.6,
+  "prior": 10874.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -115,7 +115,7 @@
   "source": "kickoff"
  },
  "Team Vitality": {
-  "prior": 10874.0,
+  "prior": 10874.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -130,7 +130,7 @@
   "source": "kickoff"
  },
  "Paper Rex": {
-  "prior": 10998.9,
+  "prior": 10999.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -145,12 +145,12 @@
   "source": "kickoff"
  },
  "ZETA DIVISION": {
-  "prior": 10760.1,
+  "prior": 10760.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gen.G": {
-  "prior": 10938.1,
+  "prior": 10938.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -160,7 +160,7 @@
   "source": "kickoff"
  },
  "FULL SENSE": {
-  "prior": 10808.2,
+  "prior": 10808.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
