@@ -228,7 +228,7 @@ def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None, base_of
         if m.get("elim"):  # 敗退戦の負けは減点を少なくする(サッカーのFIFAランキングは敗退戦の負けを減点しない)
             dl *= float(prm.get("elim_loss_factor", 1.0))
             dw *= float(prm.get("elim_gain_factor", 1.0))  # 勝者の加点も同じ割合にして、増減の合計が偏らないようにする
-        log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else "") + (" 敗退戦" if m.get("elim") else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({rw}-{rl})</small>" if rw is not None else ""), exp=e, pw=pw, dw=dw, dl=-dl))
+        log.append(dict(start=m["start"], ev=m["ev"] + (f" [{m['tier']}]" if m.get("tier") else "") + (f" ×{wt:g}" if wt != 1 else "") + (" 敗退戦" if m.get("elim") else ""), w=w["team"], l=l["team"], score=f"{sw}-{sl}" + (f" <small>({', '.join(f'{x}-{y}' for x, y in maps)})</small>" if maps else ""), exp=e, pw=pw, dw=dw, dl=-dl))
         if cross:  # 加点・減点の一部(region_share)は両チームの地域全体の補正へ、残りをそのチームへ
             off[rwn] = off.get(rwn, 0.0) + share * dw
             off[rln] = off.get(rln, 0.0) - share * dl
