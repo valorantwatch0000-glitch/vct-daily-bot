@@ -1429,6 +1429,9 @@ def main() -> int:
     FAST = any((m["live"] or m["start"].astimezone(JST).date() == td0) for m in ALLM
                if not m["done"] and re.search(CFG.get("fast_pattern", r"\bQP\b|\bOQ\b|Qualifier"), m["ev"]))
     open(P("fast_mode.txt"), "w").write("1" if FAST else "0")
+    for m in ALLM:  # 予選の試合の状態(確認用ログ)
+        if re.search(r"SEA QP|Japan QP", m["ev"]):
+            print("  QP試合:", m["ev"], m["stage"], m["a"], "vs", m["b"], m["start"].astimezone(JST).strftime("%m/%d %H:%M"), "終了" if m["done"] else ("LIVE" if m["live"] else "予定"), f'{m["sa"]}-{m["sb"]}')
     page = build_page(teams, log, prev, now, notes, unknown)
     os.makedirs(P("docs", "rating"), exist_ok=True)
     open(P("docs", "rating", "index.html"), "w", encoding="utf8").write(page)
