@@ -1,0 +1,114 @@
+[
+ {
+  "start": "2026-12-11T17:50:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Day 2 Main Event",
+  "a": "100 Thieves",
+  "b": "Sentinels",
+  "live": true
+ },
+ {
+  "start": "2026-12-11T22:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Day 2 Main Event",
+  "a": "ENVY",
+  "b": "G2 Esports",
+  "live": false
+ },
+ {
+  "start": "2026-12-11T22:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Day 2 Main Event",
+  "a": "ZETA DIVISION",
+  "b": "LOUD",
+  "live": false
+ },
+ {
+  "start": "2026-12-11T22:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Day 2 Main Event",
+  "a": "Shopify Rebellion Black",
+  "b": "Sentinels",
+  "live": false
+ },
+ {
+  "start": "2026-12-12T01:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Day 2 Main Event",
+  "a": "T1",
+  "b": "YFP",
+  "live": false
+ },
+ {
+  "start": "2026-12-12T01:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Day 2 Main Event",
+  "a": "ZETA DIVISION",
+  "b": "100 Thieves",
+  "live": false
+ },
+ {
+  "start": "2026-12-12T03:00:00Z",
+  "ev": "Japan QP",
+  "stage": "Grand Final Playoffs",
+  "a": "QT DIG∞",
+  "b": "Murash Gaming",
+  "live": false
+ },
+ {
+  "start": "2026-12-12T06:00:00Z",
+  "ev": "SEA QP",
+  "stage": "Lower Final Main Event",
+  "a": "Fancy United Esports",
+  "b": "Sharper Esports",
+  "live": false
+ },
+ {
+  "start": "2026-12-12T07:00:00Z",
+  "ev": "オフ: Radiant International Invitational",
+  "stage": "Grand Final Main Event",
+  "a": "LEVIATÁN",
+  "b": "All Gamers",
+  "live": false
+ },
+ {
+  "start": "2026-12-13T06:00:00Z",
+  "ev": "SEA QP",
+  "stage": "Grand Final Main Event・平均レートで予想",
+  "a": "Xipto Esports",
+  "b": "未定(Sharper Esports / Fancy United Esports)",
+  "live": false
+ },
+ {
+  "start": "2026-12-18T08:00:00Z",
+  "ev": "オフ: Project Blender",
+  "stage": "Quarterfinals Phase 3",
+  "a": "FUT Esports",
+  "b": "Aurora Gaming",
+  "live": false
+ },
+ {
+  "start": "2026-12-18T11:00:00Z",
+  "ev": "オフ: Project Blender",
+  "stage": "Quarterfinals Phase 3",
+  "a": "Eintracht Frankfurt",
+  "b": "Mandatory",
+  "live": false
+ },
+ {
+  "start": "2026-12-18T14:00:00Z",
+  "ev": "オフ: Project Blender",
+  "stage": "Quarterfinals Phase 3",
+  "a": "CGN Esports",
+  "b": "Team Liquid",
+  "live": false
+ },
+ {
+  "start": "2026-12-18T17:00:00Z",
+  "ev": "オフ: Project Blender",
+  "stage": "Quarterfinals Phase 3",
+  "a": "BBL Esports",
+  "b": "Gentle Mates",
+  "live": false
+ }
+]
