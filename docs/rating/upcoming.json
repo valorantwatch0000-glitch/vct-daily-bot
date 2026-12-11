@@ -9,20 +9,20 @@
   "bo": 3
  },
  {
-  "start": "2026-12-12T00:00:00Z",
+  "start": "2026-12-11T22:00:00Z",
   "ev": "オフ: Red Bull Home Ground",
   "stage": "Day 2 Main Event",
-  "a": "ENVY",
-  "b": "G2 Esports",
-  "live": false,
+  "a": "Shopify Rebellion Black",
+  "b": "Sentinels",
+  "live": true,
   "bo": 3
  },
  {
   "start": "2026-12-12T00:00:00Z",
   "ev": "オフ: Red Bull Home Ground",
   "stage": "Day 2 Main Event",
-  "a": "Shopify Rebellion Black",
-  "b": "Sentinels",
+  "a": "ENVY",
+  "b": "G2 Esports",
   "live": false,
   "bo": 3
  },
