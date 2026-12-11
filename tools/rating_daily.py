@@ -989,7 +989,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     nt = "".join(f"<li>{H.escape(n)}</li>" for n in notes)
     warn = f'<li>初期値が未登録で暫定(10000)のチーム: {H.escape(", ".join(unknown))}</li>' if unknown else ""
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1923'/%3E%3Crect x='11' y='36' width='12' height='17' rx='2' fill='%23ece8e1'/%3E%3Crect x='26' y='24' width='12' height='29' rx='2' fill='%23ff4655'/%3E%3Crect x='41' y='12' width='12' height='41' rx='2' fill='%23ffd700'/%3E%3C/svg%3E"><title>{H.escape(CFG['title'])}</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="clk"><span id="clk">--:--:--</span> JST</p>
 <p class="sub">データ更新: {now.astimezone(JST).replace(minute=0, second=0, microsecond=0):%Y-%m-%d %H:%M} JST(1時間ごと・毎時00分) ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
