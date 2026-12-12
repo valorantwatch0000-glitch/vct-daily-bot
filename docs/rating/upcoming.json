@@ -15,7 +15,7 @@
   "stage": "Grand Final Main Event",
   "a": "LEVIATÁN",
   "b": "All Gamers",
-  "live": false,
+  "live": true,
   "bo": 5,
   "reg": "China"
  },
