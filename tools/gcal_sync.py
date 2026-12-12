@@ -26,34 +26,22 @@ def main():
     ses = AuthorizedSession(cred)
     base = API + urllib.parse.quote(cal, safe="") + "/events"
     ms = json.load(open(os.path.join(os.path.dirname(__file__), "..", "docs", "rating", "upcoming.json"), encoding="utf8"))
-    groups: dict = {}
     seen = set()
+    want = {}
     for m in ms:
         k = (m["start"], m["a"], m["b"])
         if k in seen:
             continue
         seen.add(k)
-        groups.setdefault(m["start"], []).append(m)
-    want = {}
-    for st, v in groups.items():
-        evs = []
-        for m in v:
-            e = m["ev"].replace("オフ: ", "")
-            if e not in evs:
-                evs.append(e)
-        if len(v) == 1:
-            title = f'{PFX}{evs[0]}: {v[0]["a"]} vs {v[0]["b"]}'
-        else:
-            title = f'{PFX}{evs[0]}{"ほか" if len(evs) > 1 else ""}({len(v)}試合)'
-        desc = "\n".join(f'・{m["ev"]} {m["stage"]} (Bo{m.get("bo", 3)}): {m["a"]} vs {m["b"]}' + (" (LIVE)" if m.get("live") else "") for m in v)
-        zs = {m.get("reg", "Other") for m in v}
-        col = COLOR["Champions" if "Champions" in zs else "Masters" if "Masters" in zs else zs.pop() if len(zs) == 1 else "Mixed"]
-        dur = dt.timedelta(minutes=max(MIN.get(m.get("bo", 3), 120) for m in v))
-        t0 = dt.datetime.strptime(st, "%Y-%m-%dT%H:%M:%SZ")
-        eid = "valo" + hashlib.sha1(st.encode()).hexdigest()[:24]
-        want[eid] = {"id": eid, "summary": title, "description": desc,
-                     "start": {"dateTime": st, "timeZone": "Asia/Tokyo"}, "end": {"dateTime": (t0 + dur).strftime("%Y-%m-%dT%H:%M:%SZ"), "timeZone": "Asia/Tokyo"},
-                     "colorId": col, "extendedProperties": {"private": {"valo": "1"}}, "reminders": {"useDefault": True}}
+        bo = m.get("bo", 3)
+        t0 = dt.datetime.strptime(m["start"], "%Y-%m-%dT%H:%M:%SZ")
+        eid = "valo" + hashlib.sha1("|".join(k).encode()).hexdigest()[:24]  # 1試合ごとに別の予定
+        want[eid] = {"id": eid, "summary": f'{PFX}{m["ev"].replace("オフ: ", "")}: {m["a"]} vs {m["b"]}',
+                     "description": f'{m["ev"]} {m["stage"]} (Bo{bo})' + (" (LIVE)" if m.get("live") else ""),
+                     "start": {"dateTime": m["start"], "timeZone": "Asia/Tokyo"},
+                     "end": {"dateTime": (t0 + dt.timedelta(minutes=MIN.get(bo, 120))).strftime("%Y-%m-%dT%H:%M:%SZ"), "timeZone": "Asia/Tokyo"},
+                     "colorId": COLOR.get(m.get("reg", "Other"), "7"),
+                     "extendedProperties": {"private": {"valo": "1"}}, "reminders": {"useDefault": True}}
     now = dt.datetime.now(dt.timezone.utc)
     r = ses.get(base, params={"q": PFX, "timeMin": (now - dt.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), "maxResults": 250, "singleEvents": "true"})
     r.raise_for_status()
