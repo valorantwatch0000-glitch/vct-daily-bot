@@ -701,8 +701,8 @@ def logo_html(team: str) -> str:
     _LOGO_CACHE[team] = out
     return out
 
-CSS = """.ce.sh{display:flex;align-items:center;gap:4px;padding:1px 4px}.ce.sh b{display:inline;margin:0}.ce.sh .cl{margin:0}.ce.sh .lg,.ce.sh .ph{width:20px;height:20px}.ce.sh .lg img{max-width:16px;max-height:16px}
-.cl{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;margin-top:2px}.cl i,.cl em{font-style:normal;font-size:9px;color:#c9d1da;font-weight:700}.cl em{color:#fff;font-size:10px}.ce .lg,.ai .lg{width:26px;height:26px;border-radius:6px}.ce .lg img,.ai .lg img{max-width:21px;max-height:21px}.ce .ph,.ai .ph{width:26px;height:26px;border-radius:6px}.ce .ph span,.ai .ph span{font-size:9px!important}.lgx{font-size:9px;font-weight:700;max-width:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai .cl{margin:0 8px 0 0}.ai{align-items:center}
+CSS = """.ce.sh{display:flex;align-items:center;gap:4px;padding:1px 4px}.ce.sh b{display:inline;margin:0}.ce.sh .cl{margin:0}.ce.sh .lg,.ce.sh .ph{width:22px;height:22px}.ce.sh .lg img{max-width:18px;max-height:18px}
+.cl{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;margin-top:2px}.cl i,.cl em{font-style:normal;font-size:9px;color:#c9d1da;font-weight:700}.cl em{color:#fff;font-size:10px}.ce .lg,.ai .lg{width:30px;height:30px;border-radius:7px}.ce .lg img,.ai .lg img{max-width:25px;max-height:25px}.ce .ph,.ai .ph{width:30px;height:30px;border-radius:7px}.ce .ph span,.ai .ph span{font-size:9px!important}.lgx{font-size:9px;font-weight:700;max-width:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai .cl{margin:0 8px 0 0}.ai{align-items:center}
 
 .calbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.calbar button{padding:6px 14px;border:0;border-radius:999px;background:#1a222c;color:#e8edf2;font:inherit;font-weight:700;cursor:pointer}.calbar b{font-size:15px;margin-left:6px}.cleg{margin-left:auto;font-size:11px;color:#a3adb8}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.cleg i.zA{background:#3ecf8e}.cleg i.zE{background:#4c8dff}.cleg i.zP{background:#ff9f43}.cleg i.zC{background:#ff5c8a}.cleg i.zO{background:#2dd4d4}.cleg i.zM{background:#a78bfa}.cleg i.zG{background:#ffd700}.cleg i.zX{background:#8a94a0}.cleg i.l{background:#ff4655}
 .cs{max-height:72vh;overflow:auto;border:1px solid #26303b;border-radius:12px;background:#141a21}.ch{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:sticky;top:0;z-index:3;background:#1a222c;border-bottom:1px solid #26303b}.ch div{text-align:center;padding:7px 0;font-size:12px;color:#a3adb8}.ch .tdy{color:#fff;font-weight:800}.ch .tdy span{background:#ff4655;border-radius:999px;padding:1px 7px}
@@ -815,12 +815,15 @@ function lay(L){L.sort(function(x,y){return x.s-y.s});var cols=[],cl=[],end=0;fu
 L.forEach(function(g){var e=g.s+g.d*60000;if(cl.length&&g.s>=end)fl();var i=0;while(i<cols.length&&cols[i]>g.s)i++;cols[i]=e;g.c=i;cl.push(g);end=Math.max(end,e)});fl()}
 function render(){var we=ws+7*864e5,now=Date.now(),wk=C.filter(function(g){return g.s>=ws&&g.s<we});
 document.getElementById('crange').textContent=md(ws)+' – '+md(we-864e5);
-var h='<div class="cs" id="cs"><div class="ch"><div></div>',i,d;
+var DL=[],cw=[],tw=44,i,d;
+for(i=0;i<7;i++){d=ws+i*864e5;var L0=wk.filter(function(g){return g.s>=d&&g.s<d+864e5});lay(L0);var nm=1;L0.forEach(function(g){if(g.n>nm)nm=g.n});DL.push(L0);var wpx=Math.max(110,nm*108);cw.push('minmax('+wpx+'px,1fr)');tw+=wpx}
+var gt='grid-template-columns:44px '+cw.join(' ')+';min-width:'+tw+'px';
+var h='<div class="cs" id="cs"><div class="ch" style="'+gt+'"><div></div>';
 for(i=0;i<7;i++){d=ws+i*864e5;var t=ds(now)===d;h+='<div class="'+(t?'tdy':'')+'">'+DN[i]+' '+(t?'<span>'+md(d)+'</span>':md(d))+'</div>'}
-h+='</div><div class="cb"><div class="ct">';for(i=0;i<24;i++)h+='<div>'+(i?i+':00':'')+'</div>';h+='</div>';
-for(i=0;i<7;i++){d=ws+i*864e5;var L=wk.filter(function(g){return g.s>=d&&g.s<d+864e5});lay(L);
+h+='</div><div class="cb" style="'+gt+'"><div class="ct">';for(i=0;i<24;i++)h+='<div>'+(i?i+':00':'')+'</div>';h+='</div>';
+for(i=0;i<7;i++){d=ws+i*864e5;var L=DL[i];
 h+='<div class="cc" style="height:'+H*24+'px">';
-L.forEach(function(g){var top=(g.s-d)/6e4*H/60,ht=Math.max(g.d*H/60-2,22),w=100/g.n;
+L.forEach(function(g){var top=(g.s-d)/6e4*H/60,ht=Math.max(g.d*H/60-2,28),w=100/g.n;
 h+='<div class="ce '+cls(g)+(ht<44?' sh':'')+'" data-i="'+g.i+'" style="top:'+top+'px;height:'+ht+'px;left:'+g.c*w+'%;width:calc('+w+'% - 2px)" title="'+esc(ttl(g)).replace(/"/g,'&quot;')+'"><b>'+fm(g.s)+(g.m.some(function(m){return m.live})?' LIVE':'')+'</b>'+lgs(g)+'</div>'});
 if(now>=d&&now<d+864e5)h+='<div class="nowl" style="top:'+(now-d)/6e4*H/60+'px"></div>';
 h+='</div>'}
