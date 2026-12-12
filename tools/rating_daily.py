@@ -388,6 +388,8 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
             print("WARN", ev["label"], e)
             continue
         n = 0
+        if only_upcoming:
+            print("  予定取得:", ev["label"], "試合数", len(ms), [(m.a, m.b, m.start and m.start.isoformat(), m.done, m.live) for m in ms[:4]])
         sf = re.compile(ev["stage"], re.I) if ev.get("stage") else None
         for idx, m in enumerate(ms):
             if ev.get("offseason") and not (on_board(m.a) and on_board(m.b)):
