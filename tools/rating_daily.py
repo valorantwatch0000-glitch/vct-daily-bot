@@ -700,10 +700,10 @@ def logo_html(team: str) -> str:
     return out
 
 CSS = """
-.calbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.calbar button{padding:6px 14px;border:0;border-radius:999px;background:#1a222c;color:#e8edf2;font:inherit;font-weight:700;cursor:pointer}.calbar b{font-size:15px;margin-left:6px}.cleg{margin-left:auto;font-size:11px;color:#a3adb8}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.cleg i.zA{background:#3ecf8e}.cleg i.zE{background:#4c8dff}.cleg i.zP{background:#ff9f43}.cleg i.zC{background:#ff5c8a}.cleg i.zO{background:#a78bfa}.cleg i.zM{background:#8a94a0}.cleg i.l{background:#ff4655}
+.calbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.calbar button{padding:6px 14px;border:0;border-radius:999px;background:#1a222c;color:#e8edf2;font:inherit;font-weight:700;cursor:pointer}.calbar b{font-size:15px;margin-left:6px}.cleg{margin-left:auto;font-size:11px;color:#a3adb8}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.cleg i.zA{background:#3ecf8e}.cleg i.zE{background:#4c8dff}.cleg i.zP{background:#ff9f43}.cleg i.zC{background:#ff5c8a}.cleg i.zO{background:#2dd4d4}.cleg i.zM{background:#a78bfa}.cleg i.zG{background:#ffd700}.cleg i.zX{background:#8a94a0}.cleg i.l{background:#ff4655}
 .cs{max-height:72vh;overflow:auto;border:1px solid #26303b;border-radius:12px;background:#141a21}.ch{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:sticky;top:0;z-index:3;background:#1a222c;border-bottom:1px solid #26303b}.ch div{text-align:center;padding:7px 0;font-size:12px;color:#a3adb8}.ch .tdy{color:#fff;font-weight:800}.ch .tdy span{background:#ff4655;border-radius:999px;padding:1px 7px}
 .cb{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:relative}.ct div{height:44px;box-sizing:border-box;font-size:10px;color:#7d8794;text-align:right;padding-right:6px}.cc{position:relative;border-left:1px solid #26303b;background-image:linear-gradient(#26303b 1px,transparent 1px);background-size:100% 44px}
-.ce{position:absolute;box-sizing:border-box;border-radius:6px;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;cursor:pointer;border-left:3px solid}.ce b{display:block;font-size:10px;opacity:.85}.zA{--zc:#3ecf8e}.zE{--zc:#4c8dff}.zP{--zc:#ff9f43}.zC{--zc:#ff5c8a}.zO{--zc:#a78bfa}.zM{--zc:#8a94a0}.ce,.ai{background:color-mix(in srgb,var(--zc) 26%,#141a21);border-color:var(--zc);color:#eef2f6}.ce.p,.ai.p{opacity:.5}.ce.l,.ai.l{box-shadow:0 0 0 1px #ff4655,0 0 8px #ff465566}.nowl{position:absolute;left:0;right:0;height:2px;background:#ff4655;z-index:2;pointer-events:none}
+.ce{position:absolute;box-sizing:border-box;border-radius:6px;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;cursor:pointer;border-left:3px solid}.ce b{display:block;font-size:10px;opacity:.85}.zA{--zc:#3ecf8e}.zE{--zc:#4c8dff}.zP{--zc:#ff9f43}.zC{--zc:#ff5c8a}.zO{--zc:#2dd4d4}.zM{--zc:#a78bfa}.zG{--zc:#ffd700}.zX{--zc:#8a94a0}.ce,.ai{background:color-mix(in srgb,var(--zc) 26%,#141a21);border-color:var(--zc);color:#eef2f6}.ce.p,.ai.p{opacity:.5}.ce.l,.ai.l{box-shadow:0 0 0 1px #ff4655,0 0 8px #ff465566}.nowl{position:absolute;left:0;right:0;height:2px;background:#ff4655;z-index:2;pointer-events:none}
 .ca{display:none}.ca h3{margin:14px 0 6px;font-size:14px;color:#a3adb8}.ca h3.tdy{color:#fff}.ai{display:flex;gap:10px;padding:8px 10px;margin:4px 0;border-radius:8px;border-left:3px solid;cursor:pointer;font-size:13px}.ai time{flex:0 0 92px;font-weight:700}.cm{padding:8px 0;border-top:1px solid #26303b}.cm small{display:block;color:#a3adb8;margin-top:2px}
 @media (max-width:640px){.cs{display:none}.ca{display:block}}
 
@@ -1026,8 +1026,17 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if n.startswith("候補"):
             return "未定(" + n.partition(": ")[2] + ")"
         return n
+    OFF_VENUE = {d["label"]: d["venue"] for d in CFG.get("event_discover", []) if d.get("venue")}  # オフシーズン大会は開催地の地域
+
     def _reg(ev_, a_, b_):
-        r = LEAGUE_OF_GROUP.get(ev_)
+        base = re.sub(r"\s*[\[×敗].*$", "", ev_)
+        if not base.startswith("オフ") and re.search(r"\bMasters\b", base):
+            return "Masters"  # 地域に関係なく紫
+        if not base.startswith("オフ") and re.search(r"Champions(?! Tour)", base):
+            return "Champions"  # 地域に関係なく金
+        if base in OFF_VENUE:
+            return OFF_VENUE[base]
+        r = LEAGUE_OF_GROUP.get(base)
         if not r:
             for t in (a_, b_):
                 if t in teams:
@@ -1084,7 +1093,9 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         fut = any(m["bo"] for m in v)
         dur = max(({1: 45, 3: 120, 5: 240}.get(m["bo"], 120) for m in v), default=120)
         zs = {m["z"] for m in v}
-        CAL.append(dict(s=t0 * 1000, d=dur, p=0 if fut else 1, z=zs.pop() if len(zs) == 1 else "Mixed", m=[{k: m[k] for k in ("e", "g", "a", "b", "bo", "live", "r")} for m in v]))
+        zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
+        zg = "G" if "Champions" in zs else "M" if "Masters" in zs else zc[zs.pop()] if len(zs) == 1 else "X"
+        CAL.append(dict(s=t0 * 1000, d=dur, p=0 if fut else 1, z=zg, m=[{k: m[k] for k in ("e", "g", "a", "b", "bo", "live", "r")} for m in v]))
 
     def reg_of(x):
         r = LEAGUE_OF_GROUP.get(x["ev"])
@@ -1115,7 +1126,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(今週)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(今週)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
-<div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><b id="crange"></b><span class="cleg"><i class="zA"></i>Americas <i class="zE"></i>EMEA <i class="zP"></i>Pacific <i class="zC"></i>China <i class="zO"></i>その他 <i class="zM"></i>複数地域 <i class="l"></i>LIVE(赤枠) ・ 薄い=終了</span></div><div id="cal"></div></div>
+<div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><b id="crange"></b><span class="cleg"><i class="zA"></i>Americas <i class="zE"></i>EMEA <i class="zP"></i>Pacific <i class="zC"></i>China <i class="zM"></i>Masters <i class="zG"></i>Champions <i class="zO"></i>その他 <i class="zX"></i>複数 <i class="l"></i>LIVE(赤枠) ・ 薄い=終了</span></div><div id="cal"></div></div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × 大会の重み × (結果値 − 期待勝率)。結果値はマップ勝敗とラウンド比を半々で混ぜた値。</li>
 <li>大会のグレードと重み: {GUIDE}</li>
