@@ -1082,6 +1082,9 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 
     def _short_ev(e):
         return re.sub(r"\s*[\[×敗].*$", "", e.replace("オフ: ", ""))
+    def _bo_of(sc):  # 終わった試合は、勝者のマップ数から形式を推定(1→Bo1、2→Bo3、3→Bo5)
+        m_ = re.match(r"\s*(\d+)-(\d+)", sc)
+        return {1: 1, 2: 3, 3: 5}.get(int(m_.group(1)), 3) if m_ else 3
     cal_ms = []
     for x in UPC_OUT:
         t0 = dt.datetime.strptime(x["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
@@ -1089,12 +1092,12 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     for x in recent:
         if x["start"] < now_utc - dt.timedelta(days=14):
             continue
-        cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=0, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
+        cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=_bo_of(re.sub(r"<[^>]+>", "", x["score"])), past=1, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
     zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
     CAL = []  # 同じ時刻の試合も、1試合ずつ別の予定にする
     for m in sorted(cal_ms, key=lambda m: (m["t"], m["a"])):
         dur = {1: 40, 3: 120, 5: 240}.get(m["bo"], 120)
-        CAL.append(dict(s=m["t"] * 1000, d=dur, p=0 if m["bo"] else 1, z=zc[m["z"]], m=[{k_: m[k_] for k_ in ("e", "g", "a", "b", "bo", "live", "r")}]))
+        CAL.append(dict(s=m["t"] * 1000, d=dur, p=1 if m.get("past") else 0, z=zc[m["z"]], m=[{k_: m[k_] for k_ in ("e", "g", "a", "b", "bo", "live", "r")}]))
 
     def reg_of(x):
         r = LEAGUE_OF_GROUP.get(x["ev"])
