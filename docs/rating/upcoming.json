@@ -1,15 +1,5 @@
 [
  {
-  "start": "2026-12-12T05:00:00Z",
-  "ev": "Japan QP",
-  "stage": "Grand Final Playoffs",
-  "a": "QT DIG∞",
-  "b": "Murash Gaming",
-  "live": true,
-  "bo": 5,
-  "reg": "Pacific"
- },
- {
   "start": "2026-12-12T08:00:00Z",
   "ev": "SEA QP",
   "stage": "Lower Final Main Event",

@@ -644,6 +644,20 @@
   "region_adj": 99.0
  },
  {
+  "team": "QT DIG∞",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9798.0,
+  "rating": 10218.8,
+  "w": 4,
+  "l": 0,
+  "mw": 9,
+  "ml": 2,
+  "games": 4,
+  "region": "Japan QP",
+  "region_adj": 11.8
+ },
+ {
   "team": "Eternal Fire",
   "event": "Türkiye QP",
   "source": "players",
@@ -712,20 +726,6 @@
   "games": 21,
   "region": "China",
   "region_adj": -251.3
- },
- {
-  "team": "QT DIG∞",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9798.0,
-  "rating": 10152.7,
-  "w": 3,
-  "l": 0,
-  "mw": 6,
-  "ml": 2,
-  "games": 3,
-  "region": "Japan QP",
-  "region_adj": 11.8
  },
  {
   "team": "Trace Esports",
@@ -952,20 +952,6 @@
   "region_adj": -251.3
  },
  {
-  "team": "Murash Gaming",
-  "event": "Japan QP",
-  "source": "players",
-  "init": 9805.4,
-  "rating": 9973.8,
-  "w": 3,
-  "l": 1,
-  "mw": 6,
-  "ml": 3,
-  "games": 4,
-  "region": "Japan QP",
-  "region_adj": 11.8
- },
- {
   "team": "Kryon Esports",
   "event": "South Asia QP",
   "source": "players",
@@ -1160,6 +1146,20 @@
   "games": 2,
   "region": "LATAM South QP",
   "region_adj": 223.2
+ },
+ {
+  "team": "Murash Gaming",
+  "event": "Japan QP",
+  "source": "players",
+  "init": 9805.4,
+  "rating": 9907.7,
+  "w": 3,
+  "l": 2,
+  "mw": 6,
+  "ml": 6,
+  "games": 5,
+  "region": "Japan QP",
+  "region_adj": 11.8
  },
  {
   "team": "Chivas Esports",
