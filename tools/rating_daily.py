@@ -1090,17 +1090,11 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if x["start"] < now_utc - dt.timedelta(days=14):
             continue
         cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=0, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
-    gm: dict = {}
-    for m in cal_ms:
-        gm.setdefault(m["t"], []).append(m)
-    CAL = []
-    for t0, v in sorted(gm.items()):
-        fut = any(m["bo"] for m in v)
-        dur = max(({1: 45, 3: 120, 5: 240}.get(m["bo"], 120) for m in v), default=120)
-        zs = {m["z"] for m in v}
-        zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
-        zg = "G" if "Champions" in zs else "M" if "Masters" in zs else zc[zs.pop()] if len(zs) == 1 else "X"
-        CAL.append(dict(s=t0 * 1000, d=dur, p=0 if fut else 1, z=zg, m=[{k: m[k] for k in ("e", "g", "a", "b", "bo", "live", "r")} for m in v]))
+    zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
+    CAL = []  # 同じ時刻の試合も、1試合ずつ別の予定にする
+    for m in sorted(cal_ms, key=lambda m: (m["t"], m["a"])):
+        dur = {1: 45, 3: 120, 5: 240}.get(m["bo"], 120)
+        CAL.append(dict(s=m["t"] * 1000, d=dur, p=0 if m["bo"] else 1, z=zc[m["z"]], m=[{k_: m[k_] for k_ in ("e", "g", "a", "b", "bo", "live", "r")}]))
 
     def reg_of(x):
         r = LEAGUE_OF_GROUP.get(x["ev"])
