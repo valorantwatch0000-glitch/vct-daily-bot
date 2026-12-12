@@ -361,5 +361,12 @@
   "Ambitious Legend Gaming",
   "LNG Esports"
  ],
- "offseason_factor": 0.5
+ "offseason_factor": 0.5,
+ "predict_events": [
+  {
+   "id": "3188",
+   "label": "Americas Kickoff LATAM Final",
+   "region": "Americas"
+  }
+ ]
 }
