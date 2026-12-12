@@ -1,14 +1,5 @@
 [
  {
-  "start": "2026-12-11T22:00:00Z",
-  "ev": "オフ: Red Bull Home Ground",
-  "stage": "Day 2 Main Event",
-  "a": "Shopify Rebellion Black",
-  "b": "Sentinels",
-  "live": true,
-  "bo": 3
- },
- {
   "start": "2026-12-11T22:50:00Z",
   "ev": "オフ: Red Bull Home Ground",
   "stage": "Day 2 Main Event",
@@ -23,7 +14,7 @@
   "stage": "Day 2 Main Event",
   "a": "T1",
   "b": "YFP",
-  "live": false,
+  "live": true,
   "bo": 3
  },
  {

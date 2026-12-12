@@ -15,7 +15,7 @@
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11045.1,
+  "prior": 11044.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -40,7 +40,7 @@
   "source": "kickoff"
  },
  "All Gamers": {
-  "prior": 10958.8,
+  "prior": 10958.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -125,7 +125,7 @@
   "source": "kickoff"
  },
  "FUT Esports": {
-  "prior": 10926.2,
+  "prior": 10926.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
