@@ -1061,6 +1061,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if base in OFF_VENUE:
             return OFF_VENUE[base]
         r = LEAGUE_OF_GROUP.get(base)
+        if not r and not base.startswith("オフ") and re.search(r"\bChina\b", base):
+            r = "China"  # 中国の大会(下位チームはボードに無くても中国)
         if not r:
             for t in (a_, b_):
                 if t in teams:
