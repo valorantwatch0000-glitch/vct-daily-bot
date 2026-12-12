@@ -1,15 +1,5 @@
 [
  {
-  "start": "2026-12-12T08:00:00Z",
-  "ev": "SEA QP",
-  "stage": "Lower Final Main Event",
-  "a": "Fancy United Esports",
-  "b": "Sharper Esports",
-  "live": true,
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
   "start": "2026-12-12T09:00:00Z",
   "ev": "オフ: Radiant International Invitational",
   "stage": "Grand Final Main Event",
@@ -42,9 +32,9 @@
  {
   "start": "2026-12-13T08:00:00Z",
   "ev": "SEA QP",
-  "stage": "Grand Final Main Event・平均レートで予想",
+  "stage": "Grand Final Main Event",
   "a": "Xipto Esports",
-  "b": "未定(Sharper Esports / Fancy United Esports)",
+  "b": "Sharper Esports",
   "live": false,
   "bo": 5,
   "reg": "Pacific"

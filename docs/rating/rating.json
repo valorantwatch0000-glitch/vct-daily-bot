@@ -924,6 +924,20 @@
   "region_adj": 142.0
  },
  {
+  "team": "Sharper Esports",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9863.2,
+  "rating": 9999.6,
+  "w": 4,
+  "l": 1,
+  "mw": 10,
+  "ml": 5,
+  "games": 5,
+  "region": "SEA QP",
+  "region_adj": 4.8
+ },
+ {
   "team": "Contra",
   "event": "LATAM North QP",
   "source": "players",
@@ -1104,34 +1118,6 @@
   "games": 12,
   "region": "China",
   "region_adj": -251.3
- },
- {
-  "team": "Sharper Esports",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9863.2,
-  "rating": 9922.0,
-  "w": 3,
-  "l": 1,
-  "mw": 7,
-  "ml": 5,
-  "games": 4,
-  "region": "SEA QP",
-  "region_adj": 4.8
- },
- {
-  "team": "Fancy United Esports",
-  "event": "SEA QP",
-  "source": "players",
-  "init": 9880.8,
-  "rating": 9913.6,
-  "w": 2,
-  "l": 1,
-  "mw": 4,
-  "ml": 4,
-  "games": 3,
-  "region": "SEA QP",
-  "region_adj": 4.8
  },
  {
   "team": "MALAJUNTA",
@@ -1468,6 +1454,20 @@
   "games": 4,
   "region": "China",
   "region_adj": -251.3
+ },
+ {
+  "team": "Fancy United Esports",
+  "event": "SEA QP",
+  "source": "players",
+  "init": 9880.8,
+  "rating": 9836.0,
+  "w": 2,
+  "l": 2,
+  "mw": 4,
+  "ml": 7,
+  "games": 4,
+  "region": "SEA QP",
+  "region_adj": 4.8
  },
  {
   "team": "Wildcard",

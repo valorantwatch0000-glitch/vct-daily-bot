@@ -65,45 +65,45 @@
 64,Enterprise Esports,EU QP,10010,10009,2,3,7,7
 65,Natus Vincere Junior,EU QP,10004,9790,3,3,7,9
 66,Mafiosos,Brazil QP,10001,9804,5,3,12,8
-67,Contra,LATAM North QP,9994,9869,3,3,8,8
-68,Unsettled Resentment,China Season 7 Finals,9988,9986,16,6,32,24
-69,Kryon Esports,South Asia QP,9971,9830,4,2,10,7
-70,MIR,EU QP,9970,9806,3,3,8,7
-71,TRAMITE,LATAM South QP,9965,9927,1,2,2,4
-72,SIGN Esports,South Asia QP,9958,9811,2,2,5,4
-73,Young Gaming,China Split Omega Pro,9947,9902,10,7,22,16
-74,Fluxo W7M,Brazil QP,9944,9784,3,2,6,6
-75,Winthrop University,NA QP,9941,9931,1,2,2,4
-76,Not Outdone Anywhere,Korea QP,9940,9813,3,2,7,5
-77,Oafs,NA QP,9932,9758,4,3,9,7
-78,Arashi,Brazil QP,9924,9898,1,2,3,4
-79,KeepBest Gaming,China Split Omega Pro,9924,9886,6,6,17,12
-80,Sharper Esports,SEA QP,9922,9863,3,1,7,5
-81,Fancy United Esports,SEA QP,9914,9881,2,1,4,4
-82,MALAJUNTA,LATAM South QP,9908,9897,0,2,0,4
-83,Murash Gaming,Japan QP,9908,9805,3,2,6,6
-84,Chivas Esports,LATAM North QP,9900,9928,2,3,5,6
-85,Mix My Miks,MENA QP,9897,9797,3,0,6,3
-86,FlyQuest,NA QP,9891,9880,1,2,3,5
-87,Joblife,EU QP,9889,9958,2,5,6,10
-88,Oasis Gaming,SEA QP,9884,9823,1,2,4,4
-89,MeatZn,Oceania QP,9883,9797,3,1,7,5
-90,F9 EICAR,EU QP,9881,9829,4,3,9,9
-91,505,LATAM North QP,9871,9889,1,2,2,4
-92,SCARZ,Japan QP,9870,9803,3,2,7,6
-93,GIANTX,EU QP,9869,9992,1,3,4,6
-94,No Org No Problem,MENA QP,9865,9837,1,1,4,4
-95,GodLike Esports,South Asia QP,9863,9862,2,2,5,6
-96,STREAMER ARENA,LATAM North QP,9860,9942,1,2,3,5
-97,BRASIL2002,Brazil QP,9854,9769,2,3,6,7
-98,fracasados ny,LATAM South QP,9853,9798,1,2,2,4
-99,ARRANCA DREAMS,Brazil QP,9851,9878,1,2,3,5
-100,FunPlus Phoenix,China Season 7 Finals,9850,9925,9,8,18,17
-101,UCAM Esports Club,EU QP,9849,9823,3,2,6,7
-102,Mandatory,EU QP,9848,9910,5,2,11,8
-103,REJECT,Japan QP,9848,9867,2,2,5,4
-104,Maryville University,NA QP,9842,9869,1,2,2,4
-105,World Sports Invictus Gaming,VCT 2026 China Threshold,9841,10086,2,2,5,5
+67,Sharper Esports,SEA QP,10000,9863,4,1,10,5
+68,Contra,LATAM North QP,9994,9869,3,3,8,8
+69,Unsettled Resentment,China Season 7 Finals,9988,9986,16,6,32,24
+70,Kryon Esports,South Asia QP,9971,9830,4,2,10,7
+71,MIR,EU QP,9970,9806,3,3,8,7
+72,TRAMITE,LATAM South QP,9965,9927,1,2,2,4
+73,SIGN Esports,South Asia QP,9958,9811,2,2,5,4
+74,Young Gaming,China Split Omega Pro,9947,9902,10,7,22,16
+75,Fluxo W7M,Brazil QP,9944,9784,3,2,6,6
+76,Winthrop University,NA QP,9941,9931,1,2,2,4
+77,Not Outdone Anywhere,Korea QP,9940,9813,3,2,7,5
+78,Oafs,NA QP,9932,9758,4,3,9,7
+79,Arashi,Brazil QP,9924,9898,1,2,3,4
+80,KeepBest Gaming,China Split Omega Pro,9924,9886,6,6,17,12
+81,MALAJUNTA,LATAM South QP,9908,9897,0,2,0,4
+82,Murash Gaming,Japan QP,9908,9805,3,2,6,6
+83,Chivas Esports,LATAM North QP,9900,9928,2,3,5,6
+84,Mix My Miks,MENA QP,9897,9797,3,0,6,3
+85,FlyQuest,NA QP,9891,9880,1,2,3,5
+86,Joblife,EU QP,9889,9958,2,5,6,10
+87,Oasis Gaming,SEA QP,9884,9823,1,2,4,4
+88,MeatZn,Oceania QP,9883,9797,3,1,7,5
+89,F9 EICAR,EU QP,9881,9829,4,3,9,9
+90,505,LATAM North QP,9871,9889,1,2,2,4
+91,SCARZ,Japan QP,9870,9803,3,2,7,6
+92,GIANTX,EU QP,9869,9992,1,3,4,6
+93,No Org No Problem,MENA QP,9865,9837,1,1,4,4
+94,GodLike Esports,South Asia QP,9863,9862,2,2,5,6
+95,STREAMER ARENA,LATAM North QP,9860,9942,1,2,3,5
+96,BRASIL2002,Brazil QP,9854,9769,2,3,6,7
+97,fracasados ny,LATAM South QP,9853,9798,1,2,2,4
+98,ARRANCA DREAMS,Brazil QP,9851,9878,1,2,3,5
+99,FunPlus Phoenix,China Season 7 Finals,9850,9925,9,8,18,17
+100,UCAM Esports Club,EU QP,9849,9823,3,2,6,7
+101,Mandatory,EU QP,9848,9910,5,2,11,8
+102,REJECT,Japan QP,9848,9867,2,2,5,4
+103,Maryville University,NA QP,9842,9869,1,2,2,4
+104,World Sports Invictus Gaming,VCT 2026 China Threshold,9841,10086,2,2,5,5
+105,Fancy United Esports,SEA QP,9836,9881,2,2,4,7
 106,Wildcard,NA QP,9815,9840,2,3,6,7
 107,Master Bank,Brazil QP,9813,9844,1,2,2,4
 108,GANGUE,Brazil QP,9805,9868,0,2,1,4
