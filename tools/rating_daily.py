@@ -700,6 +700,13 @@ def logo_html(team: str) -> str:
     return out
 
 CSS = """
+.calbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.calbar button{padding:6px 14px;border:0;border-radius:999px;background:#1a222c;color:#e8edf2;font:inherit;font-weight:700;cursor:pointer}.calbar b{font-size:15px;margin-left:6px}.cleg{margin-left:auto;font-size:11px;color:#a3adb8}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.cleg i.u{background:#4c8dff}.cleg i.l{background:#ff4655}.cleg i.p{background:#5a6573}
+.cs{max-height:72vh;overflow:auto;border:1px solid #26303b;border-radius:12px;background:#141a21}.ch{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:sticky;top:0;z-index:3;background:#1a222c;border-bottom:1px solid #26303b}.ch div{text-align:center;padding:7px 0;font-size:12px;color:#a3adb8}.ch .tdy{color:#fff;font-weight:800}.ch .tdy span{background:#ff4655;border-radius:999px;padding:1px 7px}
+.cb{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:relative}.ct div{height:44px;box-sizing:border-box;font-size:10px;color:#7d8794;text-align:right;padding-right:6px}.cc{position:relative;border-left:1px solid #26303b;background-image:linear-gradient(#26303b 1px,transparent 1px);background-size:100% 44px}
+.ce{position:absolute;box-sizing:border-box;border-radius:6px;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;cursor:pointer;border-left:3px solid}.ce b{display:block;font-size:10px;opacity:.85}.ce.u{background:#1f3a5f;border-color:#4c8dff;color:#dbe8ff}.ce.l{background:#5a1f27;border-color:#ff4655;color:#ffd9dd}.ce.p{background:#262d36;border-color:#5a6573;color:#a3adb8}.nowl{position:absolute;left:0;right:0;height:2px;background:#ff4655;z-index:2;pointer-events:none}
+.ca{display:none}.ca h3{margin:14px 0 6px;font-size:14px;color:#a3adb8}.ca h3.tdy{color:#fff}.ai{display:flex;gap:10px;padding:8px 10px;margin:4px 0;border-radius:8px;border-left:3px solid;cursor:pointer;font-size:13px}.ai.u{background:#1f3a5f;border-color:#4c8dff}.ai.l{background:#5a1f27;border-color:#ff4655}.ai.p{background:#262d36;border-color:#5a6573;color:#a3adb8}.ai time{flex:0 0 92px;font-weight:700}.cm{padding:8px 0;border-top:1px solid #26303b}.cm small{display:block;color:#a3adb8;margin-top:2px}
+@media (max-width:640px){.cs{display:none}.ca{display:block}}
+
 #dm{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}#dm[hidden]{display:none}
 #dm .db{position:relative;background:#101722;border:1px solid #2a3547;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:18px}
 #dm .dx0{position:absolute;top:8px;right:10px;background:none;border:0;color:#9aa;font-size:26px;cursor:pointer}
@@ -785,6 +792,47 @@ td{padding:7px 6px}td.rk{width:30px}.rt{font-size:16px}.mv{font-size:12px}
 }
 @media (max-width:380px){.rt{font-size:14px}td.rk{width:24px}.res,.bd{font-size:11px}}
 """
+CAL_JS = """
+(function(){var C=window.CAL||[],H=44,DN=['月','火','水','木','金','土','日'];
+C.forEach(function(g,i){g.i=i});
+function jd(ms){return new Date(ms+32400000)}function pad(n){return(n<10?'0':'')+n}
+function fm(ms){var d=jd(ms);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())}
+function ds(ms){return Math.floor((ms+32400000)/86400000)*86400000-32400000}
+function mon(ms){var d0=ds(ms);return d0-((jd(d0).getUTCDay()+6)%7)*86400000}
+function md(ms){var d=jd(ms);return(d.getUTCMonth()+1)+'/'+d.getUTCDate()}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function ttl(g){return g.m.length==1?g.m[0].a+' vs '+g.m[0].b:g.m[0].e+' '+g.m.length+'試合'}
+function cls(g){return g.m.some(function(m){return m.live})?'l':g.p?'p':'u'}
+var ws=mon(Date.now()),el=document.getElementById('cal');
+function lay(L){L.sort(function(x,y){return x.s-y.s});var cols=[],cl=[],end=0;function fl(){cl.forEach(function(g){g.n=cols.length});cols=[];cl=[];end=0}
+L.forEach(function(g){var e=g.s+g.d*60000;if(cl.length&&g.s>=end)fl();var i=0;while(i<cols.length&&cols[i]>g.s)i++;cols[i]=e;g.c=i;cl.push(g);end=Math.max(end,e)});fl()}
+function render(){var we=ws+7*864e5,now=Date.now(),wk=C.filter(function(g){return g.s>=ws&&g.s<we});
+document.getElementById('crange').textContent=md(ws)+' – '+md(we-864e5);
+var h='<div class="cs" id="cs"><div class="ch"><div></div>',i,d;
+for(i=0;i<7;i++){d=ws+i*864e5;var t=ds(now)===d;h+='<div class="'+(t?'tdy':'')+'">'+DN[i]+' '+(t?'<span>'+md(d)+'</span>':md(d))+'</div>'}
+h+='</div><div class="cb"><div class="ct">';for(i=0;i<24;i++)h+='<div>'+(i?i+':00':'')+'</div>';h+='</div>';
+for(i=0;i<7;i++){d=ws+i*864e5;var L=wk.filter(function(g){return g.s>=d&&g.s<d+864e5});lay(L);
+h+='<div class="cc" style="height:'+H*24+'px">';
+L.forEach(function(g){var top=(g.s-d)/6e4*H/60,ht=Math.max(g.d*H/60-2,22),w=100/g.n;
+h+='<div class="ce '+cls(g)+'" data-i="'+g.i+'" style="top:'+top+'px;height:'+ht+'px;left:'+g.c*w+'%;width:calc('+w+'% - 2px)"><b>'+fm(g.s)+(g.m.some(function(m){return m.live})?' LIVE':'')+'</b>'+esc(ttl(g))+'</div>'});
+if(now>=d&&now<d+864e5)h+='<div class="nowl" style="top:'+(now-d)/6e4*H/60+'px"></div>';
+h+='</div>'}
+h+='</div></div><div class="ca">';
+for(i=0;i<7;i++){d=ws+i*864e5;var A=wk.filter(function(g){return g.s>=d&&g.s<d+864e5}).sort(function(x,y){return x.s-y.s});if(!A.length)continue;
+h+='<h3 class="'+(ds(now)===d?'tdy':'')+'">'+md(d)+'('+DN[i]+')</h3>';
+A.forEach(function(g){h+='<div class="ai '+cls(g)+'" data-i="'+g.i+'"><time>'+fm(g.s)+'–'+fm(g.s+g.d*6e4)+'</time><span>'+esc(ttl(g))+'</span></div>'})}
+if(!wk.length)h+='<p>この週の試合はありません</p>';
+h+='</div>';el.innerHTML=h;
+var cs=document.getElementById('cs');if(cs){var first=wk.length?Math.min.apply(null,wk.map(function(g){return(g.s-ds(g.s))/6e4})):480;if(ws<=now&&now<we)first=Math.min(first,(now-ds(now))/6e4);cs.scrollTop=Math.max(0,first*H/60-H)}}
+window.calRender=render;
+document.getElementById('cprev').onclick=function(){ws-=7*864e5;render()};document.getElementById('cnext').onclick=function(){ws+=7*864e5;render()};document.getElementById('ctoday').onclick=function(){ws=mon(Date.now());render()};
+el.addEventListener('click',function(e){var n=e.target.closest('[data-i]');if(!n)return;var g=C[+n.dataset.i],dm=document.getElementById('dm'),db=dm.querySelector('.db');
+var h='<button class="dx0">×</button><h3 style="margin:0 0 4px">'+esc(ttl(g))+'</h3><p style="margin:0 0 8px;color:#a3adb8">'+md(g.s)+' '+fm(g.s)+(g.p?'':'–'+fm(g.s+g.d*6e4)+'(想定)')+'</p>';
+g.m.forEach(function(m){h+='<div class="cm"><b>'+esc(m.a)+(m.r?' '+esc(m.r)+' ':' vs ')+esc(m.b)+'</b><small>'+esc(m.e)+(m.g?' ・ '+esc(m.g):'')+(m.bo?' ・ Bo'+m.bo:'')+(m.live?' ・ LIVE':'')+'</small></div>'});
+db.innerHTML=h;dm.hidden=false;document.body.style.overflow='hidden';db.scrollTop=0});
+})();
+"""
+
 JS = """
 (function(){var e=document.getElementById('clk');function t(){var d=new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000),p=function(n){return String(n).padStart(2,'0')};e.textContent=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}t();setInterval(t,1000)})();
 const rows=[...document.querySelectorAll('#t tbody tr')];let ev='',sb='',q='';
@@ -798,12 +846,12 @@ const mk=()=>{subs.innerHTML='';sb='';if(!ev){return}
 document.querySelectorAll('#rg button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));mk();ap()});
 document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 
-(function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','rec'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});try{history.replaceState(null,'','#'+n)}catch(e){}window.scrollTo(0,0)}
+(function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','cal','rec'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});if(n==='cal'&&window.calRender)window.calRender();try{history.replaceState(null,'','#'+n)}catch(e){}window.scrollTo(0,0)}
 tb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
 var dm=document.getElementById('dm'),db=dm.querySelector('.db');function cl(){dm.hidden=true;document.body.style.overflow=''}
 dm.addEventListener('click',function(e){if(e.target===dm||e.target.classList.contains('dx0'))cl()});document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 document.querySelectorAll('#t tbody tr').forEach(function(r){r.style.cursor='pointer';r.addEventListener('click',function(){var h=window.TD[r.dataset.n];if(!h)return;db.innerHTML='<button class="dx0">×</button>'+h.replace('@@LOGO@@',r.querySelector('.tm').firstElementChild.outerHTML);dm.hidden=false;document.body.style.overflow='hidden';db.scrollTop=0})});
-var h=(location.hash||'').slice(1);if(['rank','pred','rec'].indexOf(h)>=0)show(h)})();
+var h=(location.hash||'').slice(1);if(['rank','pred','cal','rec'].indexOf(h)>=0)show(h)})();
 """
 
 
@@ -1009,6 +1057,25 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 
     rl = "".join(rcard(x) for x in recent)
 
+    def _short_ev(e):
+        return re.sub(r"\s*\[.*$", "", e.replace("オフ: ", ""))
+    cal_ms = []
+    for x in UPC_OUT:
+        t0 = dt.datetime.strptime(x["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        cal_ms.append(dict(t=int(t0.timestamp()), e=_short_ev(x["ev"]), g=x["stage"], a=x["a"], b=x["b"], bo=x.get("bo", 3), live=1 if x.get("live") else 0, r=""))
+    for x in recent:
+        if x["start"] < now_utc - dt.timedelta(days=14):
+            continue
+        cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=0, live=0, r=re.sub(r"<[^>]+>", "", x["score"])))
+    gm: dict = {}
+    for m in cal_ms:
+        gm.setdefault(m["t"], []).append(m)
+    CAL = []
+    for t0, v in sorted(gm.items()):
+        fut = any(m["bo"] for m in v)
+        dur = max(({1: 45, 3: 120, 5: 240}.get(m["bo"], 120) for m in v), default=120)
+        CAL.append(dict(s=t0 * 1000, d=dur, p=0 if fut else 1, m=[{k: m[k] for k in ("e", "g", "a", "b", "bo", "live", "r")} for m in v]))
+
     def reg_of(x):
         r = LEAGUE_OF_GROUP.get(x["ev"])
         if not r:
@@ -1032,16 +1099,17 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="clk"><span id="clk">--:--:--</span> JST</p>
 <p class="sub">データ更新: {now.astimezone(JST).replace(minute=now.astimezone(JST).minute // (15 if FAST else 30) * (15 if FAST else 30), second=0, microsecond=0):%Y-%m-%d %H:%M} JST({"予選(QP/OQ)の日は15分ごと" if FAST else "30分ごと・毎時00分と30分"}) ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
-<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="rec">試合結果</button></div>
+<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="cal">日程</button><button data-tab="rec">試合結果</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(今週)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(今週)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
+<div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><b id="crange"></b><span class="cleg"><i class="u"></i>予定 <i class="l"></i>LIVE <i class="p"></i>終了</span></div><div id="cal"></div></div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × 大会の重み × (結果値 − 期待勝率)。結果値はマップ勝敗とラウンド比を半々で混ぜた値。</li>
 <li>大会のグレードと重み: {GUIDE}</li>
-<li>順位の変動・ポイントの増減は今週(月曜〜日曜。日曜と月曜の間で切り替え)の初めとの比較。NEW は先週末の表に無かったチーム。</ul></div><div id="dm" hidden><div class="db"></div></div><script>window.TD={json.dumps(TD, ensure_ascii=False).replace("</", "<\\/")};</script><script>{JS}</script></body></html>"""
+<li>順位の変動・ポイントの増減は今週(月曜〜日曜。日曜と月曜の間で切り替え)の初めとの比較。NEW は先週末の表に無かったチーム。</ul></div><div id="dm" hidden><div class="db"></div></div><script>window.TD={json.dumps(TD, ensure_ascii=False).replace("</", "<\\/")};</script><script>window.CAL={json.dumps(CAL, ensure_ascii=False).replace("</", "<\\/")};</script><script>{JS}{CAL_JS}</script></body></html>"""
 
 
 def player_page_stat(pid: str, cache: dict, span: str = "90d"):
