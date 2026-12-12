@@ -935,7 +935,10 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         ka = (nkey(u["a"]), nkey(u["b"]), u["start"])
         if ka in seen_u or u["start"] < now_utc - dt.timedelta(hours=1):
             continue
-        ta, tb = teams.get(u["a"]), teams.get(u["b"])
+        byk = {nkey(n): n for n in teams}  # 大文字・小文字だけ違う表記(LEONES / Leones)を同じチームとして扱う
+        ua, ub = (u["a"] if u["a"] in teams else byk.get(nkey(u["a"]), u["a"])), (u["b"] if u["b"] in teams else byk.get(nkey(u["b"]), u["b"]))
+        u = dict(u, a=ua, b=ub)
+        ta, tb = teams.get(ua), teams.get(ub)
         if not ta or not tb:
             continue
         seen_u.add(ka)
