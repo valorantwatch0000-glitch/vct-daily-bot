@@ -1067,7 +1067,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     rl = "".join(rcard(x) for x in recent)
 
     def _short_ev(e):
-        return re.sub(r"\s*\[.*$", "", e.replace("オフ: ", ""))
+        return re.sub(r"\s*[\[×敗].*$", "", e.replace("オフ: ", ""))
     cal_ms = []
     for x in UPC_OUT:
         t0 = dt.datetime.strptime(x["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
