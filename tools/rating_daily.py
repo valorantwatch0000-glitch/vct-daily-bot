@@ -700,11 +700,11 @@ def logo_html(team: str) -> str:
     return out
 
 CSS = """
-.calbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.calbar button{padding:6px 14px;border:0;border-radius:999px;background:#1a222c;color:#e8edf2;font:inherit;font-weight:700;cursor:pointer}.calbar b{font-size:15px;margin-left:6px}.cleg{margin-left:auto;font-size:11px;color:#a3adb8}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.cleg i.u{background:#4c8dff}.cleg i.l{background:#ff4655}.cleg i.p{background:#5a6573}
+.calbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.calbar button{padding:6px 14px;border:0;border-radius:999px;background:#1a222c;color:#e8edf2;font:inherit;font-weight:700;cursor:pointer}.calbar b{font-size:15px;margin-left:6px}.cleg{margin-left:auto;font-size:11px;color:#a3adb8}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.cleg i.zA{background:#3ecf8e}.cleg i.zE{background:#4c8dff}.cleg i.zP{background:#ff9f43}.cleg i.zC{background:#ff5c8a}.cleg i.zO{background:#a78bfa}.cleg i.zM{background:#8a94a0}.cleg i.l{background:#ff4655}
 .cs{max-height:72vh;overflow:auto;border:1px solid #26303b;border-radius:12px;background:#141a21}.ch{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:sticky;top:0;z-index:3;background:#1a222c;border-bottom:1px solid #26303b}.ch div{text-align:center;padding:7px 0;font-size:12px;color:#a3adb8}.ch .tdy{color:#fff;font-weight:800}.ch .tdy span{background:#ff4655;border-radius:999px;padding:1px 7px}
 .cb{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:relative}.ct div{height:44px;box-sizing:border-box;font-size:10px;color:#7d8794;text-align:right;padding-right:6px}.cc{position:relative;border-left:1px solid #26303b;background-image:linear-gradient(#26303b 1px,transparent 1px);background-size:100% 44px}
-.ce{position:absolute;box-sizing:border-box;border-radius:6px;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;cursor:pointer;border-left:3px solid}.ce b{display:block;font-size:10px;opacity:.85}.ce.u{background:#1f3a5f;border-color:#4c8dff;color:#dbe8ff}.ce.l{background:#5a1f27;border-color:#ff4655;color:#ffd9dd}.ce.p{background:#262d36;border-color:#5a6573;color:#a3adb8}.nowl{position:absolute;left:0;right:0;height:2px;background:#ff4655;z-index:2;pointer-events:none}
-.ca{display:none}.ca h3{margin:14px 0 6px;font-size:14px;color:#a3adb8}.ca h3.tdy{color:#fff}.ai{display:flex;gap:10px;padding:8px 10px;margin:4px 0;border-radius:8px;border-left:3px solid;cursor:pointer;font-size:13px}.ai.u{background:#1f3a5f;border-color:#4c8dff}.ai.l{background:#5a1f27;border-color:#ff4655}.ai.p{background:#262d36;border-color:#5a6573;color:#a3adb8}.ai time{flex:0 0 92px;font-weight:700}.cm{padding:8px 0;border-top:1px solid #26303b}.cm small{display:block;color:#a3adb8;margin-top:2px}
+.ce{position:absolute;box-sizing:border-box;border-radius:6px;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;cursor:pointer;border-left:3px solid}.ce b{display:block;font-size:10px;opacity:.85}.zA{--zc:#3ecf8e}.zE{--zc:#4c8dff}.zP{--zc:#ff9f43}.zC{--zc:#ff5c8a}.zO{--zc:#a78bfa}.zM{--zc:#8a94a0}.ce,.ai{background:color-mix(in srgb,var(--zc) 26%,#141a21);border-color:var(--zc);color:#eef2f6}.ce.p,.ai.p{opacity:.5}.ce.l,.ai.l{box-shadow:0 0 0 1px #ff4655,0 0 8px #ff465566}.nowl{position:absolute;left:0;right:0;height:2px;background:#ff4655;z-index:2;pointer-events:none}
+.ca{display:none}.ca h3{margin:14px 0 6px;font-size:14px;color:#a3adb8}.ca h3.tdy{color:#fff}.ai{display:flex;gap:10px;padding:8px 10px;margin:4px 0;border-radius:8px;border-left:3px solid;cursor:pointer;font-size:13px}.ai time{flex:0 0 92px;font-weight:700}.cm{padding:8px 0;border-top:1px solid #26303b}.cm small{display:block;color:#a3adb8;margin-top:2px}
 @media (max-width:640px){.cs{display:none}.ca{display:block}}
 
 #dm{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}#dm[hidden]{display:none}
@@ -802,7 +802,7 @@ function mon(ms){var d0=ds(ms);return d0-((jd(d0).getUTCDay()+6)%7)*86400000}
 function md(ms){var d=jd(ms);return(d.getUTCMonth()+1)+'/'+d.getUTCDate()}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function ttl(g){return g.m.length==1?g.m[0].a+' vs '+g.m[0].b:g.m[0].e+' '+g.m.length+'試合'}
-function cls(g){return g.m.some(function(m){return m.live})?'l':g.p?'p':'u'}
+function cls(g){return 'z'+g.z.charAt(0)+(g.m.some(function(m){return m.live})?' l':g.p?' p':'')}
 var ws=mon(Date.now()),el=document.getElementById('cal');
 function lay(L){L.sort(function(x,y){return x.s-y.s});var cols=[],cl=[],end=0;function fl(){cl.forEach(function(g){g.n=cols.length});cols=[];cl=[];end=0}
 L.forEach(function(g){var e=g.s+g.d*60000;if(cl.length&&g.s>=end)fl();var i=0;while(i<cols.length&&cols[i]>g.s)i++;cols[i]=e;g.c=i;cl.push(g);end=Math.max(end,e)});fl()}
@@ -1026,7 +1026,16 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if n.startswith("候補"):
             return "未定(" + n.partition(": ")[2] + ")"
         return n
-    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))))
+    def _reg(ev_, a_, b_):
+        r = LEAGUE_OF_GROUP.get(ev_)
+        if not r:
+            for t in (a_, b_):
+                if t in teams:
+                    r = board_region(t, "")[0]
+                    if r:
+                        break
+        return r if r in ("Americas", "EMEA", "Pacific", "China") else "Other"
+    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))), reg=_reg(x["ev"], x["a"], x["b"]))
                   for x in sorted(lives + [u for u in upc if not u.get("live")], key=lambda x: x["start"])]
     def side(name, fav, right, extra=""):
         if name.startswith("候補"):
@@ -1062,11 +1071,11 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     cal_ms = []
     for x in UPC_OUT:
         t0 = dt.datetime.strptime(x["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-        cal_ms.append(dict(t=int(t0.timestamp()), e=_short_ev(x["ev"]), g=x["stage"], a=x["a"], b=x["b"], bo=x.get("bo", 3), live=1 if x.get("live") else 0, r=""))
+        cal_ms.append(dict(t=int(t0.timestamp()), e=_short_ev(x["ev"]), g=x["stage"], a=x["a"], b=x["b"], bo=x.get("bo", 3), live=1 if x.get("live") else 0, r="", z=x.get("reg", "Other")))
     for x in recent:
         if x["start"] < now_utc - dt.timedelta(days=14):
             continue
-        cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=0, live=0, r=re.sub(r"<[^>]+>", "", x["score"])))
+        cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=0, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
     gm: dict = {}
     for m in cal_ms:
         gm.setdefault(m["t"], []).append(m)
@@ -1074,7 +1083,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     for t0, v in sorted(gm.items()):
         fut = any(m["bo"] for m in v)
         dur = max(({1: 45, 3: 120, 5: 240}.get(m["bo"], 120) for m in v), default=120)
-        CAL.append(dict(s=t0 * 1000, d=dur, p=0 if fut else 1, m=[{k: m[k] for k in ("e", "g", "a", "b", "bo", "live", "r")} for m in v]))
+        zs = {m["z"] for m in v}
+        CAL.append(dict(s=t0 * 1000, d=dur, p=0 if fut else 1, z=zs.pop() if len(zs) == 1 else "Mixed", m=[{k: m[k] for k in ("e", "g", "a", "b", "bo", "live", "r")} for m in v]))
 
     def reg_of(x):
         r = LEAGUE_OF_GROUP.get(x["ev"])
@@ -1105,7 +1115,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(今週)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(今週)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
-<div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><b id="crange"></b><span class="cleg"><i class="u"></i>予定 <i class="l"></i>LIVE <i class="p"></i>終了</span></div><div id="cal"></div></div>
+<div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><b id="crange"></b><span class="cleg"><i class="zA"></i>Americas <i class="zE"></i>EMEA <i class="zP"></i>Pacific <i class="zC"></i>China <i class="zO"></i>その他 <i class="zM"></i>複数地域 <i class="l"></i>LIVE(赤枠) ・ 薄い=終了</span></div><div id="cal"></div></div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × 大会の重み × (結果値 − 期待勝率)。結果値はマップ勝敗とラウンド比を半々で混ぜた値。</li>
 <li>大会のグレードと重み: {GUIDE}</li>
