@@ -15,7 +15,7 @@
   "stage": "Lower Final Main Event",
   "a": "Fancy United Esports",
   "b": "Sharper Esports",
-  "live": false,
+  "live": true,
   "bo": 3,
   "reg": "Pacific"
  },
