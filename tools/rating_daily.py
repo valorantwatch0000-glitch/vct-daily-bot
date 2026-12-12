@@ -701,7 +701,9 @@ def logo_html(team: str) -> str:
     _LOGO_CACHE[team] = out
     return out
 
-CSS = """
+CSS = """.ce.sh{display:flex;align-items:center;gap:4px;padding:1px 4px}.ce.sh b{display:inline;margin:0}.ce.sh .cl{margin:0}.ce.sh .lg,.ce.sh .ph{width:20px;height:20px}.ce.sh .lg img{max-width:16px;max-height:16px}
+.cl{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;margin-top:2px}.cl i,.cl em{font-style:normal;font-size:9px;color:#c9d1da;font-weight:700}.cl em{color:#fff;font-size:10px}.ce .lg,.ai .lg{width:26px;height:26px;border-radius:6px}.ce .lg img,.ai .lg img{max-width:21px;max-height:21px}.ce .ph,.ai .ph{width:26px;height:26px;border-radius:6px}.ce .ph span,.ai .ph span{font-size:9px!important}.lgx{font-size:9px;font-weight:700;max-width:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai .cl{margin:0 8px 0 0}.ai{align-items:center}
+
 .calbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.calbar button{padding:6px 14px;border:0;border-radius:999px;background:#1a222c;color:#e8edf2;font:inherit;font-weight:700;cursor:pointer}.calbar b{font-size:15px;margin-left:6px}.cleg{margin-left:auto;font-size:11px;color:#a3adb8}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.cleg i.zA{background:#3ecf8e}.cleg i.zE{background:#4c8dff}.cleg i.zP{background:#ff9f43}.cleg i.zC{background:#ff5c8a}.cleg i.zO{background:#2dd4d4}.cleg i.zM{background:#a78bfa}.cleg i.zG{background:#ffd700}.cleg i.zX{background:#8a94a0}.cleg i.l{background:#ff4655}
 .cs{max-height:72vh;overflow:auto;border:1px solid #26303b;border-radius:12px;background:#141a21}.ch{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:sticky;top:0;z-index:3;background:#1a222c;border-bottom:1px solid #26303b}.ch div{text-align:center;padding:7px 0;font-size:12px;color:#a3adb8}.ch .tdy{color:#fff;font-weight:800}.ch .tdy span{background:#ff4655;border-radius:999px;padding:1px 7px}
 .cb{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));position:relative}.ct div{height:44px;box-sizing:border-box;font-size:10px;color:#7d8794;text-align:right;padding-right:6px}.cc{position:relative;border-left:1px solid #26303b;background-image:linear-gradient(#26303b 1px,transparent 1px);background-size:100% 44px}
@@ -803,6 +805,9 @@ function ds(ms){return Math.floor((ms+32400000)/86400000)*86400000-32400000}
 function mon(ms){var d0=ds(ms);return d0-((jd(d0).getUTCDay()+6)%7)*86400000}
 function md(ms){var d=jd(ms);return(d.getUTCMonth()+1)+'/'+d.getUTCDate()}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var LM={};document.querySelectorAll('#t tbody tr').forEach(function(r){var t=r.querySelector('.tm');if(t&&t.firstElementChild)LM[r.dataset.n]=t.firstElementChild.outerHTML});
+function tl(n){return LM[String(n).toLowerCase()]||'<span class="lgx">'+esc(String(n).slice(0,10))+'</span>'}
+function lgs(g){if(g.m.length!=1)return esc(ttl(g));var m=g.m[0];return '<div class="cl">'+tl(m.a)+(m.r?'<em>'+esc(m.r.split(' ')[0])+'</em>':'<i>vs</i>')+tl(m.b)+'</div>'}
 function ttl(g){return g.m.length==1?g.m[0].a+' vs '+g.m[0].b:g.m[0].e+' '+g.m.length+'試合'}
 function cls(g){return 'z'+g.z.charAt(0)+(g.m.some(function(m){return m.live})?' l':g.p?' p':'')}
 var ws=mon(Date.now()),el=document.getElementById('cal');
@@ -816,13 +821,13 @@ h+='</div><div class="cb"><div class="ct">';for(i=0;i<24;i++)h+='<div>'+(i?i+':0
 for(i=0;i<7;i++){d=ws+i*864e5;var L=wk.filter(function(g){return g.s>=d&&g.s<d+864e5});lay(L);
 h+='<div class="cc" style="height:'+H*24+'px">';
 L.forEach(function(g){var top=(g.s-d)/6e4*H/60,ht=Math.max(g.d*H/60-2,22),w=100/g.n;
-h+='<div class="ce '+cls(g)+'" data-i="'+g.i+'" style="top:'+top+'px;height:'+ht+'px;left:'+g.c*w+'%;width:calc('+w+'% - 2px)"><b>'+fm(g.s)+(g.m.some(function(m){return m.live})?' LIVE':'')+'</b>'+esc(ttl(g))+'</div>'});
+h+='<div class="ce '+cls(g)+(ht<44?' sh':'')+'" data-i="'+g.i+'" style="top:'+top+'px;height:'+ht+'px;left:'+g.c*w+'%;width:calc('+w+'% - 2px)" title="'+esc(ttl(g)).replace(/"/g,'&quot;')+'"><b>'+fm(g.s)+(g.m.some(function(m){return m.live})?' LIVE':'')+'</b>'+lgs(g)+'</div>'});
 if(now>=d&&now<d+864e5)h+='<div class="nowl" style="top:'+(now-d)/6e4*H/60+'px"></div>';
 h+='</div>'}
 h+='</div></div><div class="ca">';
 for(i=0;i<7;i++){d=ws+i*864e5;var A=wk.filter(function(g){return g.s>=d&&g.s<d+864e5}).sort(function(x,y){return x.s-y.s});if(!A.length)continue;
 h+='<h3 class="'+(ds(now)===d?'tdy':'')+'">'+md(d)+'('+DN[i]+')</h3>';
-A.forEach(function(g){h+='<div class="ai '+cls(g)+'" data-i="'+g.i+'"><time>'+fm(g.s)+'–'+fm(g.s+g.d*6e4)+'</time><span>'+esc(ttl(g))+'</span></div>'})}
+A.forEach(function(g){h+='<div class="ai '+cls(g)+'" data-i="'+g.i+'"><time>'+fm(g.s)+'–'+fm(g.s+g.d*6e4)+'</time><span class="al">'+lgs(g)+'</span><span>'+esc(ttl(g))+'</span></div>'})}
 if(!wk.length)h+='<p>この週の試合はありません</p>';
 h+='</div>';el.innerHTML=h;
 var cs=document.getElementById('cs');if(cs){var first=wk.length?Math.min.apply(null,wk.map(function(g){return(g.s-ds(g.s))/6e4})):480;if(ws<=now&&now<we)first=Math.min(first,(now-ds(now))/6e4);cs.scrollTop=Math.max(0,first*H/60-H)}}
