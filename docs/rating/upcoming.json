@@ -6,7 +6,8 @@
   "a": "QT DIG∞",
   "b": "Murash Gaming",
   "live": true,
-  "bo": 5
+  "bo": 5,
+  "reg": "Pacific"
  },
  {
   "start": "2026-12-12T08:00:00Z",
@@ -15,7 +16,8 @@
   "a": "Fancy United Esports",
   "b": "Sharper Esports",
   "live": false,
-  "bo": 3
+  "bo": 3,
+  "reg": "Pacific"
  },
  {
   "start": "2026-12-12T09:00:00Z",
@@ -24,7 +26,8 @@
   "a": "LEVIATÁN",
   "b": "All Gamers",
   "live": false,
-  "bo": 5
+  "bo": 5,
+  "reg": "Americas"
  },
  {
   "start": "2026-12-12T22:00:00Z",
@@ -33,7 +36,8 @@
   "a": "LOUD",
   "b": "ENVY",
   "live": false,
-  "bo": 1
+  "bo": 1,
+  "reg": "Americas"
  },
  {
   "start": "2026-12-12T23:00:00Z",
@@ -42,7 +46,8 @@
   "a": "G2 Esports",
   "b": "ZETA DIVISION",
   "live": false,
-  "bo": 1
+  "bo": 1,
+  "reg": "Americas"
  },
  {
   "start": "2026-12-13T08:00:00Z",
@@ -51,7 +56,8 @@
   "a": "Xipto Esports",
   "b": "未定(Sharper Esports / Fancy United Esports)",
   "live": false,
-  "bo": 5
+  "bo": 5,
+  "reg": "Pacific"
  },
  {
   "start": "2026-12-18T10:00:00Z",
@@ -60,7 +66,8 @@
   "a": "FUT Esports",
   "b": "Aurora Gaming",
   "live": false,
-  "bo": 3
+  "bo": 3,
+  "reg": "EMEA"
  },
  {
   "start": "2026-12-18T13:00:00Z",
@@ -69,7 +76,8 @@
   "a": "Eintracht Frankfurt",
   "b": "Mandatory",
   "live": false,
-  "bo": 3
+  "bo": 3,
+  "reg": "EMEA"
  },
  {
   "start": "2026-12-18T16:00:00Z",
@@ -78,7 +86,8 @@
   "a": "CGN Esports",
   "b": "Team Liquid",
   "live": false,
-  "bo": 3
+  "bo": 3,
+  "reg": "EMEA"
  },
  {
   "start": "2026-12-18T19:00:00Z",
@@ -87,6 +96,7 @@
   "a": "BBL Esports",
   "b": "Gentle Mates",
   "live": false,
-  "bo": 3
+  "bo": 3,
+  "reg": "EMEA"
  }
 ]
