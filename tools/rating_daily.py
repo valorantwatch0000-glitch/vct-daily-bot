@@ -1085,6 +1085,16 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     def _bo_of(sc):  # 終わった試合は、勝者のマップ数から形式を推定(1→Bo1、2→Bo3、3→Bo5)
         m_ = re.match(r"\s*(\d+)-(\d+)", sc)
         return {1: 1, 2: 3, 3: 5}.get(int(m_.group(1)), 3) if m_ else 3
+    href_of = {(m_["start"], frozenset((m_["a"], m_["b"]))): m_.get("href") for m_ in ALLM if m_.get("href") and m_.get("start")}
+    fetched = [0]
+
+    def _bo_past(x):  # 終わった試合も、VLRの試合ページの Bo を優先して読む(1回に最大80件、読んだ分は保存して次から使う)
+        h = href_of.get((x["start"], frozenset((x["w"], x["l"]))))
+        if h and h not in BO and fetched[0] < 80:
+            fetched[0] += 1
+        elif h and h not in BO:
+            h = None
+        return (fetch_bo(h) if h else None) or _bo_of(re.sub(r"<[^>]+>", "", x["score"]))
     cal_ms = []
     for x in UPC_OUT:
         t0 = dt.datetime.strptime(x["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
@@ -1092,7 +1102,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     for x in recent:
         if x["start"] < now_utc - dt.timedelta(days=14):
             continue
-        cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=_bo_of(re.sub(r"<[^>]+>", "", x["score"])), past=1, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
+        cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=_bo_past(x), past=1, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
     zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
     CAL = []  # 同じ時刻の試合も、1試合ずつ別の予定にする
     for m in sorted(cal_ms, key=lambda m: (m["t"], m["a"])):
