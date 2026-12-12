@@ -60,6 +60,16 @@
   "reg": "Pacific"
  },
  {
+  "start": "2026-12-16T18:00:00Z",
+  "ev": "Americas Kickoff LATAM Final",
+  "stage": "Grand Final Final",
+  "a": "9z Globant",
+  "b": "Leones",
+  "live": false,
+  "bo": 5,
+  "reg": "Americas"
+ },
+ {
   "start": "2026-12-18T10:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
