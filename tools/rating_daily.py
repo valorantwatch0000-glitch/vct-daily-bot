@@ -712,6 +712,12 @@ CSS = """.ce.sh{display:flex;align-items:center;gap:4px;padding:1px 4px}.ce.sh b
 .ce.n2 .lg,.ce.n2 .ph{width:22px;height:22px}.ce.n2 .lg img{max-width:18px;max-height:18px}.ce.n2 .cl{gap:2px}.ce.n2 .cl i{display:none}.ce.n2,.ce.n3,.ce.n4{padding-left:2px;padding-right:1px}
 .ce.n3 .lg,.ce.n3 .ph{width:17px;height:17px;border-radius:4px}.ce.n3 .lg img{max-width:14px;max-height:14px}.ce.n3 .cl{gap:1px}.ce.n3 .cl i,.ce.n3 .cl em{display:none}.ce.n3 b{font-size:9px}
 .ce.n4 .lg,.ce.n4 .ph{width:14px;height:14px;border-radius:3px}.ce.n4 .lg img{max-width:11px;max-height:11px}.ce.n4 .cl{gap:1px;flex-direction:column;margin-top:0}.ce.sh.n3 b,.ce.sh.n4 b,.ce.n4 b{display:none}.ce.sh.n4{display:block;padding-top:1px}.ce.n4 .cl i,.ce.n4 .cl em{display:none}.ce.n4 b{font-size:8px}
+.ce{display:flex;align-items:center;justify-content:center}.ce b{display:none!important}.ce .cl{margin:0}
+.ce .lg,.ce .ph{width:34px;height:34px}.ce .lg img{max-width:28px;max-height:28px}
+.ce.sh .lg,.ce.sh .ph{width:26px;height:26px}.ce.sh .lg img{max-width:21px;max-height:21px}
+.ce.n2 .lg,.ce.n2 .ph{width:26px;height:26px}.ce.n2 .lg img{max-width:21px;max-height:21px}
+.ce.n3 .lg,.ce.n3 .ph{width:20px;height:20px}.ce.n3 .lg img{max-width:16px;max-height:16px}
+.ce.n4 .lg,.ce.n4 .ph{width:16px;height:16px}.ce.n4 .lg img{max-width:13px;max-height:13px}.ce.sh.n4{display:flex;padding-top:1px}
 @media (max-width:640px){.cs{display:none}.ca{display:block}}
 
 #dm{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}#dm[hidden]{display:none}
@@ -826,7 +832,7 @@ for(i=0;i<7;i++){d=ws+i*864e5;var t=ds(now)===d;h+='<div class="'+(t?'tdy':'')+'
 h+='</div><div class="cb"><div class="ct">';for(i=0;i<24;i++)h+='<div>'+(i?i+':00':'')+'</div>';h+='</div>';
 for(i=0;i<7;i++){d=ws+i*864e5;var L=DL[i];
 h+='<div class="cc" style="height:'+H*24+'px">';
-L.forEach(function(g){var top=(g.s-d)/6e4*H/60,ht=Math.max(g.d*H/60-2,g.n>=4?32:28),w=100/g.n;
+L.forEach(function(g){var top=(g.s-d)/6e4*H/60,ht=Math.max(g.d*H/60-2,g.n>=4?36:28),w=100/g.n;
 h+='<div class="ce '+cls(g)+(ht<44?' sh':'')+(g.n>=4?' n4':g.n==3?' n3':g.n==2?' n2':'')+'" data-i="'+g.i+'" style="top:'+top+'px;height:'+ht+'px;left:'+g.c*w+'%;width:calc('+w+'% - 2px)" title="'+esc(ttl(g)).replace(/"/g,'&quot;')+'"><b>'+fm(g.s)+(g.m.some(function(m){return m.live})?' LIVE':'')+'</b>'+lgs(g)+'</div>'});
 if(now>=d&&now<d+864e5)h+='<div class="nowl" style="top:'+(now-d)/6e4*H/60+'px"></div>';
 h+='</div>'}
