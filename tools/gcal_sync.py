@@ -10,7 +10,7 @@ import urllib.parse
 
 PFX = "【VALO】"
 COLOR = {"Americas": "10", "EMEA": "9", "Pacific": "6", "China": "11", "Other": "7", "Masters": "3", "Champions": "5", "Mixed": "8"}  # 色: Basil/Blueberry/Tangerine/Tomato/Peacock/Grape(Masters)/Banana(Champions)/Graphite(複数)
-MIN = {1: 45, 3: 120, 5: 240}  # Bo1 / Bo3 / Bo5 の想定時間(分)
+MIN = {1: 40, 3: 120, 5: 240}  # Bo1 / Bo3 / Bo5 の想定時間(分)
 API = "https://www.googleapis.com/calendar/v3/calendars/"
 
 

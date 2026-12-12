@@ -1093,7 +1093,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
     CAL = []  # 同じ時刻の試合も、1試合ずつ別の予定にする
     for m in sorted(cal_ms, key=lambda m: (m["t"], m["a"])):
-        dur = {1: 45, 3: 120, 5: 240}.get(m["bo"], 120)
+        dur = {1: 40, 3: 120, 5: 240}.get(m["bo"], 120)
         CAL.append(dict(s=m["t"] * 1000, d=dur, p=0 if m["bo"] else 1, z=zc[m["z"]], m=[{k_: m[k_] for k_ in ("e", "g", "a", "b", "bo", "live", "r")}]))
 
     def reg_of(x):
