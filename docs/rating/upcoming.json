@@ -1,14 +1,5 @@
 [
  {
-  "start": "2026-12-12T01:10:00Z",
-  "ev": "オフ: Red Bull Home Ground",
-  "stage": "Day 2 Main Event",
-  "a": "ZETA DIVISION",
-  "b": "100 Thieves",
-  "live": true,
-  "bo": 3
- },
- {
   "start": "2026-12-12T05:00:00Z",
   "ev": "Japan QP",
   "stage": "Grand Final Playoffs",
@@ -34,6 +25,24 @@
   "b": "All Gamers",
   "live": false,
   "bo": 5
+ },
+ {
+  "start": "2026-12-12T22:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Quarterfinals Main Event",
+  "a": "LOUD",
+  "b": "ENVY",
+  "live": false,
+  "bo": 1
+ },
+ {
+  "start": "2026-12-12T23:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Quarterfinals Main Event",
+  "a": "G2 Esports",
+  "b": "ZETA DIVISION",
+  "live": false,
+  "bo": 1
  },
  {
   "start": "2026-12-13T08:00:00Z",
