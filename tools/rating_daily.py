@@ -744,13 +744,13 @@ h1{margin:4px 0 6px;font-size:30px;font-weight:900}
 .bar input{flex:1 1 180px;min-width:0}
 #subs:empty{display:none}
 table{width:100%;border-collapse:separate;border-spacing:0 6px}
-#t{table-layout:fixed;min-width:560px}#t th:nth-child(1){width:50px}#t th:nth-child(2){width:76px}#t th:nth-child(4){width:190px}#t th:nth-child(5){width:128px}#t th:nth-child(6){width:92px}#t th:nth-child(7){width:84px}#t th:nth-child(8){width:66px}#t th:nth-child(9){width:66px}
+#t{table-layout:fixed;min-width:560px}#t th:nth-child(1){width:50px}#t th:nth-child(2){width:70px}#t th:nth-child(4){width:190px}#t th:nth-child(5){width:128px}#t th:nth-child(6){width:86px}#t th:nth-child(7){width:76px}#t th:nth-child(8){width:60px}#t th:nth-child(9){width:60px}
 th{font-size:12px;color:#a3adb8;font-weight:600;text-align:right;padding:0 10px}th.l{text-align:left}
 td{background:#171d24;padding:8px 10px;text-align:right;white-space:nowrap}
 td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}
 td.l{text-align:left}td.rk{width:44px;font-weight:900;color:#a3adb8;text-align:center}
-.tm{display:flex;align-items:center;gap:12px;font-weight:700;white-space:normal}
-.tm small{display:block;color:#a3adb8;font-weight:500;font-size:12px}
+.tm{display:flex;align-items:center;gap:12px;font-weight:700;white-space:nowrap}.tm .tn{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis}.tm .lg,.tm .ph{flex-shrink:0}
+.tm small{display:block;color:#a3adb8;font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lg,.ph{width:44px;height:44px;border-radius:10px;background:#26303b;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .lg img{max-width:36px;max-height:36px;object-fit:contain}
 .ph{font-weight:900;color:#7c8696}.ph span{font-size:14px!important}
@@ -951,7 +951,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         prov = '<span class="prov">暫定</span>' if t["source"] == "provisional" else ""
         rows.append(
             f'<tr data-ev="{H.escape(board_region(t["team"], t.get("region", ""))[0])}" data-sub="{H.escape(board_region(t["team"], t.get("region", ""))[1])}" data-n="{H.escape(t["team"].lower())}"><td class="rk">{rank[t["team"]]}</td><td class="{mc} mv">{ms}</td>'
-            f'<td class="l"><div class="tm">{logo_html(t["team"])}<div>{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
+            f'<td class="l"><div class="tm">{logo_html(t["team"])}<div class="tn">{H.escape(t["team"])}{prov}<small>{H.escape(t["event"])}</small></div></div></td>'
             f'<td class="opt l res">{board_2026(t["team"], (RESULTS.get(nkey(t["team"]), {}).get("best26", "") or ""))}</td><td class="opt l res">{H.escape(RESULTS.get(nkey(t["team"]), {}).get("k27", "")) or board_kickoff(t["team"]) or "–"}</td><td class="rt">{t["rating"]:,.0f}</td><td class="{dc}">{ds}</td>'
             f'<td>{t["w"]}-{t["l"]}</td><td class="opt">{t["mw"]}-{t["ml"]}</td></tr>')
     recent = sorted(log, key=lambda x: x["start"], reverse=True)
