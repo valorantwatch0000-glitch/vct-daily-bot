@@ -1,15 +1,5 @@
 [
  {
-  "start": "2026-12-13T03:20:00Z",
-  "ev": "オフ: Red Bull Home Ground",
-  "stage": "Semifinals Main Event",
-  "a": "Sentinels",
-  "b": "G2 Esports",
-  "live": true,
-  "bo": 3,
-  "reg": "Americas"
- },
- {
   "start": "2026-12-13T08:00:00Z",
   "ev": "SEA QP",
   "stage": "Grand Final Main Event",
@@ -18,6 +8,16 @@
   "live": false,
   "bo": 5,
   "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-14T01:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Grand Final Main Event",
+  "a": "Fnatic",
+  "b": "G2 Esports",
+  "live": false,
+  "bo": 5,
+  "reg": "Americas"
  },
  {
   "start": "2026-12-16T18:00:00Z",
