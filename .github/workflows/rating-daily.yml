@@ -28,6 +28,7 @@ jobs:
       - run: python tools/logo_inbox.py
       - run: python tools/rating_daily.py --selftest
       - run: python tools/rating_daily.py
+      - run: python tools/build_board.py
       - id: fast
         name: QP/OQ の日は15分ごと
         run: echo "fast=$(cat fast_mode.txt 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
