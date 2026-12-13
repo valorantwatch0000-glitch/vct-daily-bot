@@ -5,7 +5,7 @@
   "stage": "Semifinals Main Event",
   "a": "Sentinels",
   "b": "G2 Esports",
-  "live": false,
+  "live": true,
   "bo": 3,
   "reg": "Americas"
  },
