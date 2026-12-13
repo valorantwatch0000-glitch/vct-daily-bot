@@ -877,12 +877,12 @@ const mk=()=>{subs.innerHTML='';sb='';if(!ev){return}
 document.querySelectorAll('#rg button').forEach(b=>b.onclick=()=>{ev=b.dataset.ev;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));mk();ap()});
 document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();ap()};
 
-(function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','cal','rec'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});if(n==='cal'&&window.calRender)window.calRender();try{history.replaceState(null,'','#'+n)}catch(e){}window.scrollTo(0,0)}
+(function(){var tb=document.querySelectorAll('#tabs button');function show(n){tb.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});['rank','pred','cal','rec','board'].forEach(function(x){document.getElementById('tp-'+x).hidden=(x!==n)});if(n==='board'){var bp=document.getElementById('tp-board');if(!bp.firstChild){var fr=document.createElement('iframe');fr.src='https://valorantwatch0000-glitch.github.io/vct-daily-bot/board/';fr.title='ロゴボード';fr.style.cssText='width:100%;height:calc(100vh - 76px);border:0;border-radius:8px;background:#fff;margin-top:6px';bp.appendChild(fr)}}if(n==='cal'&&window.calRender)window.calRender();try{history.replaceState(null,'','#'+n)}catch(e){}window.scrollTo(0,0)}
 tb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
 var dm=document.getElementById('dm'),db=dm.querySelector('.db');function cl(){dm.hidden=true;document.body.style.overflow=''}
 dm.addEventListener('click',function(e){if(e.target===dm||e.target.classList.contains('dx0'))cl()});document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 document.querySelectorAll('#t tbody tr').forEach(function(r){r.style.cursor='pointer';r.addEventListener('click',function(){var h=window.TD[r.dataset.n];if(!h)return;db.innerHTML='<button class="dx0">×</button>'+h.replace('@@LOGO@@',r.querySelector('.tm').firstElementChild.outerHTML);dm.hidden=false;document.body.style.overflow='hidden';db.scrollTop=0})});
-var h=(location.hash||'').slice(1);if(['rank','pred','cal','rec'].indexOf(h)>=0)show(h)})();
+var h=(location.hash||'').slice(1);if(['rank','pred','cal','rec','board'].indexOf(h)>=0)show(h)})();
 """
 
 
@@ -1165,13 +1165,14 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="clk"><span id="clk">--:--:--</span> JST</p>
 <p class="sub">データ更新: {now.astimezone(JST).replace(minute=now.astimezone(JST).minute // (15 if FAST else 30) * (15 if FAST else 30), second=0, microsecond=0):%Y-%m-%d %H:%M} JST({"予選(QP/OQ)の日は15分ごと" if FAST else "30分ごと・毎時00分と30分"}) ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
-<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="cal">日程</button><button data-tab="rec">試合結果</button></div>
+<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="cal">日程</button><button data-tab="rec">試合結果</button><button data-tab="board">ロゴボード</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(今週)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(今週)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
 <div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><span class="cmode"><button id="cmw" class="on">週</button><button id="cmd">日</button></span><b id="crange"></b><span class="cleg"><i class="zA"></i>Americas <i class="zE"></i>EMEA <i class="zP"></i>Pacific <i class="zC"></i>China <i class="zM"></i>Masters <i class="zG"></i>Champions <i class="zO"></i>その他 <i class="zX"></i>複数 <i class="l"></i>LIVE(赤枠) ・ 薄い=終了</span></div><div id="cal"></div></div>
+<div class="tp" id="tp-board" hidden></div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × 大会の重み × (結果値 − 期待勝率)。結果値はマップ勝敗とラウンド比を半々で混ぜた値。</li>
 <li>大会のグレードと重み: {GUIDE}</li>
