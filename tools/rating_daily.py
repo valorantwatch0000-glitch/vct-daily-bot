@@ -1126,8 +1126,6 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         t0 = dt.datetime.strptime(x["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
         cal_ms.append(dict(t=int(t0.timestamp()), e=_short_ev(x["ev"]), g=x["stage"], a=x["a"], b=x["b"], bo=x.get("bo", 3), live=1 if x.get("live") else 0, r="", z=x.get("reg", "Other")))
     for x in recent:
-        if x["start"] < now_utc - dt.timedelta(days=14):
-            continue
         cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g="", a=x["w"], b=x["l"], bo=_bo_past(x), past=1, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
     zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
     CAL = []  # 同じ時刻の試合も、1試合ずつ別の予定にする
