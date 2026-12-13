@@ -58,7 +58,7 @@ def map_round_value(maps, gain: float) -> float:
 def final_value(sw: int, sl: int, rw, rl, prm: dict, maps=None) -> float:
     """Series result of the winner = (1-w) x map score + w x round value.
     ラウンドの値は、マップごとのラウンド差を平均する(maps があるとき)。無ければ合計ラウンドの割合。ラウンド不明なら試合のマップ数だけ。"""
-    sm = series_result(sw, sl)
+    sm = series_result(sw, sl, float(prm.get("map_diff_power", 1.0)))
     wgt = float(prm.get("round_weight", 0))
     if not wgt or (rw is None and not maps):
         return sm
@@ -67,9 +67,10 @@ def final_value(sw: int, sl: int, rw, rl, prm: dict, maps=None) -> float:
     return (1 - wgt) * sm + wgt * rv
 
 
-def series_result(sw: int, sl: int) -> float:
-    """Result value of the winner: 2-0 -> 1.0, 2-1 -> 0.75 (loser gets 1 - value)."""
-    return 0.5 + 0.5 * (sw - sl) / sw
+def series_result(sw: int, sl: int, power: float = 1.0) -> float:
+    """Result value of the winner by map difference: 2-0 -> 1.0, 2-1 -> 0.75 (power=1; loser gets 1 - value).
+    power>1 widens the gap between a clean sweep and a close series (3-0 vs 3-2)."""
+    return 0.5 + 0.5 * ((sw - sl) / sw) ** power
 
 
 COUNTRY_GROUP = {
