@@ -744,6 +744,7 @@ h1{margin:4px 0 6px;font-size:30px;font-weight:900}
 .bar input{flex:1 1 180px;min-width:0}
 #subs:empty{display:none}
 table{width:100%;border-collapse:separate;border-spacing:0 6px}
+#t{table-layout:fixed;min-width:560px}#t th:nth-child(1){width:50px}#t th:nth-child(2){width:76px}#t th:nth-child(4){width:190px}#t th:nth-child(5){width:128px}#t th:nth-child(6){width:92px}#t th:nth-child(7){width:84px}#t th:nth-child(8){width:66px}#t th:nth-child(9){width:66px}
 th{font-size:12px;color:#a3adb8;font-weight:600;text-align:right;padding:0 10px}th.l{text-align:left}
 td{background:#171d24;padding:8px 10px;text-align:right;white-space:nowrap}
 td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}
@@ -786,7 +787,7 @@ h3{font-size:14px;color:#c9d1d9;margin:14px 0 2px;padding-left:8px;border-left:3
 #t tbody tr:nth-child(-n+3) td:first-child{border-left:1px solid currentColor}
 #t tbody tr:nth-child(1) td.rk{color:#ffd700;font-size:26px;text-shadow:0 0 12px #ffd700}#t tbody tr:nth-child(2) td.rk{color:#e3e8ee;font-size:24px;text-shadow:0 0 10px #c9d1d9}#t tbody tr:nth-child(3) td.rk{color:#e59a55;font-size:22px;text-shadow:0 0 10px #cd7f32}
 #t tbody tr:nth-child(1) .rt{font-size:28px;color:#ffd700;text-shadow:0 0 14px #ffd70099}#t tbody tr:nth-child(2) .rt{font-size:25px;color:#e3e8ee}#t tbody tr:nth-child(3) .rt{font-size:23px;color:#e59a55}
-#t tbody tr:nth-child(-n+3) .tm{font-size:17px}#t tbody tr:nth-child(1) .lg,#t tbody tr:nth-child(1) .ph{box-shadow:0 0 0 2px #ffd700,0 0 16px #ffd70088}
+#t tbody tr:nth-child(1) .lg,#t tbody tr:nth-child(1) .ph{box-shadow:0 0 0 2px #ffd700,0 0 16px #ffd70088}
 #t tbody tr:nth-child(2) .lg,#t tbody tr:nth-child(2) .ph{box-shadow:0 0 0 2px #c9d1d9}#t tbody tr:nth-child(3) .lg,#t tbody tr:nth-child(3) .ph{box-shadow:0 0 0 2px #cd7f32}
 #t tbody tr:nth-child(n+4):nth-child(-n+10) .rt{color:#fff}
 .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -798,7 +799,7 @@ body{padding:14px 10px;font-size:14px}h1{font-size:23px}h2{font-size:15px}
 td{padding:7px 6px}td.rk{width:30px}.rt{font-size:16px}.mv{font-size:12px}
 .lg,.ph{width:34px;height:34px}.lg img{max-width:28px;max-height:28px}.tm{gap:8px}
 #t tbody tr:nth-child(1) .rt{font-size:20px}#t tbody tr:nth-child(2) .rt{font-size:19px}#t tbody tr:nth-child(3) .rt{font-size:18px}
-#t tbody tr:nth-child(-n+3) .tm{font-size:15px}
+
 .bar input{flex-basis:100%}
 .pt,.pt thead,.pt tbody,.pt tr,.pt td{display:block}.pt thead{display:none}
 .pt tr{background:#171d24;border-radius:14px;padding:8px 10px;margin:0 0 8px}
