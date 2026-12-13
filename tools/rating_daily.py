@@ -973,7 +973,10 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     for m in ALLM:  # 試合中(LIVE)の試合: 勝率予想のタブの先頭に出す
         if not m.get("live") or m.get("done"):
             continue
-        ta, tb = teams.get(m["a"]), teams.get(m["b"])
+        byk = {nkey(n): n for n in teams}  # 表記ゆれ(FNATIC / Fnatic)でも同じチームとして扱う
+        ma, mb = byk.get(nkey(m["a"]), m["a"]), byk.get(nkey(m["b"]), m["b"])
+        m = dict(m, a=ma, b=mb)
+        ta, tb = teams.get(ma), teams.get(mb)
         kl = (nkey(m["a"]), nkey(m["b"]), m["start"])
         if not ta or not tb or kl in seen_l:
             continue
