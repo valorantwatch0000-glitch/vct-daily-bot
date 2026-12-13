@@ -718,6 +718,8 @@ CSS = """.ce.sh{display:flex;align-items:center;gap:4px;padding:1px 4px}.ce.sh b
 .ce.n2 .lg,.ce.n2 .ph{width:26px;height:26px}.ce.n2 .lg img{max-width:21px;max-height:21px}
 .ce.n3 .lg,.ce.n3 .ph{width:20px;height:20px}.ce.n3 .lg img{max-width:16px;max-height:16px}
 .ce.n4 .lg,.ce.n4 .ph{width:16px;height:16px}.ce.n4 .lg img{max-width:13px;max-height:13px}.ce.sh.n4{display:flex;padding-top:1px}
+.cmode{display:inline-flex;gap:0;margin-left:4px}.calbar .cmode button{border-radius:0;padding:6px 12px}.calbar .cmode button:first-child{border-radius:999px 0 0 999px}.calbar .cmode button:last-child{border-radius:0 999px 999px 0}.calbar .cmode button.on{background:#4c8dff;color:#fff}
+.dv .ce{justify-content:flex-start;gap:8px}.dv .ce b{display:inline!important;font-size:11px}.dv .cnm{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:640px){.cs{display:none}.ca{display:block}}
 
 #dm{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}#dm[hidden]{display:none}
@@ -816,37 +818,40 @@ function md(ms){var d=jd(ms);return(d.getUTCMonth()+1)+'/'+d.getUTCDate()}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var LM={};document.querySelectorAll('#t tbody tr').forEach(function(r){var t=r.querySelector('.tm');if(t&&t.firstElementChild)LM[r.dataset.n]=t.firstElementChild.outerHTML});
 function tl(n){return LM[String(n).toLowerCase()]||'<span class="lgx">'+esc(String(n).slice(0,10))+'</span>'}
-function fit(){Array.prototype.forEach.call(document.querySelectorAll('#cs .ce'),function(e){var cl=e.querySelector('.cl');if(!cl)return;var W=e.clientWidth-8,Hh=e.clientHeight-4,mid=cl.querySelector('em,i');if(W<8||Hh<8)return;var r1=Math.min(Hh,(W-24)/2),r2=Math.min(Hh,W/2),c=Math.min(W,(Hh-1)/2),sz,mode;if(r1>=r2*.85&&r1>=c*.85){sz=r1;mode=1}else if(r2>=c){sz=r2;mode=2}else{sz=c;mode=3}sz=Math.max(10,Math.floor(Math.min(sz,56)));cl.style.flexDirection=mode==3?'column':'row';cl.style.gap=mode==3?'1px':'3px';if(mid)mid.style.display=mode==1?'inline':'none';Array.prototype.forEach.call(cl.querySelectorAll('.lg,.ph'),function(x){x.style.width=x.style.height=sz+'px';var im=x.querySelector('img');if(im){im.style.maxWidth=im.style.maxHeight=Math.floor(sz*.84)+'px'}})})}
+function fit(){Array.prototype.forEach.call(document.querySelectorAll('#cs .ce'),function(e){var cl=e.querySelector('.cl');if(!cl)return;var W=e.clientWidth-8,Hh=e.clientHeight-4;if(e.parentNode.parentNode.parentNode.classList.contains('dv'))W=Math.min(W,150);var mid=cl.querySelector('em,i');if(W<8||Hh<8)return;var r1=Math.min(Hh,(W-24)/2),r2=Math.min(Hh,W/2),c=Math.min(W,(Hh-1)/2),sz,mode;if(r1>=r2*.85&&r1>=c*.85){sz=r1;mode=1}else if(r2>=c){sz=r2;mode=2}else{sz=c;mode=3}sz=Math.max(10,Math.floor(Math.min(sz,56)));cl.style.flexDirection=mode==3?'column':'row';cl.style.gap=mode==3?'1px':'3px';if(mid)mid.style.display=mode==1?'inline':'none';Array.prototype.forEach.call(cl.querySelectorAll('.lg,.ph'),function(x){x.style.width=x.style.height=sz+'px';var im=x.querySelector('img');if(im){im.style.maxWidth=im.style.maxHeight=Math.floor(sz*.84)+'px'}})})}
 window.addEventListener('resize',function(){try{fit()}catch(x){}});
 function lgs(g){if(g.m.length!=1)return esc(ttl(g));var m=g.m[0];return '<div class="cl">'+tl(m.a)+(m.r?'<em>'+esc(m.r.split(' ')[0])+'</em>':'<i>vs</i>')+tl(m.b)+'</div>'}
 function ttl(g){return g.m.length==1?g.m[0].a+' vs '+g.m[0].b:g.m[0].e+' '+g.m.length+'試合'}
 function cls(g){return 'z'+g.z.charAt(0)+(g.m.some(function(m){return m.live})?' l':g.p?' p':'')}
-var ws=mon(Date.now()),el=document.getElementById('cal');
+var ws=mon(Date.now()),dd=ds(Date.now()),mode='w',el=document.getElementById('cal');
 function lay(L){L.sort(function(x,y){return x.s-y.s});var cols=[],cl=[],end=0;function fl(){cl.forEach(function(g){g.n=cols.length});cols=[];cl=[];end=0}
 L.forEach(function(g){var e=g.s+g.d*60000;if(cl.length&&g.s>=end)fl();var i=0;while(i<cols.length&&cols[i]>g.s)i++;cols[i]=e;g.c=i;cl.push(g);end=Math.max(end,e)});fl()}
-function render(){var we=ws+7*864e5,now=Date.now(),wk=C.filter(function(g){return g.s>=ws&&g.s<we});
-document.getElementById('crange').textContent=md(ws)+' – '+md(we-864e5);
+function render(){var N=mode=='d'?1:7,S=mode=='d'?dd:ws,we=S+N*864e5,now=Date.now(),wk=C.filter(function(g){return g.s>=S&&g.s<we});H=mode=='d'?60:44;
+document.getElementById('crange').textContent=mode=='d'?md(S)+'('+DN[(jd(S).getUTCDay()+6)%7]+')':md(S)+' – '+md(we-864e5);
 var DL=[],i,d;
-for(i=0;i<7;i++){d=ws+i*864e5;var L0=wk.filter(function(g){return g.s>=d&&g.s<d+864e5});lay(L0);DL.push(L0)}
-var gt='';
-var h='<div class="cs" id="cs"><div class="ch"><div></div>';
-for(i=0;i<7;i++){d=ws+i*864e5;var t=ds(now)===d;h+='<div class="'+(t?'tdy':'')+'">'+DN[i]+' '+(t?'<span>'+md(d)+'</span>':md(d))+'</div>'}
-h+='</div><div class="cb"><div class="ct">';for(i=0;i<24;i++)h+='<div>'+(i?i+':00':'')+'</div>';h+='</div>';
-for(i=0;i<7;i++){d=ws+i*864e5;var L=DL[i];
-h+='<div class="cc" style="height:'+H*24+'px">';
+for(i=0;i<N;i++){d=S+i*864e5;var L0=wk.filter(function(g){return g.s>=d&&g.s<d+864e5});lay(L0);DL.push(L0)}
+var gt=mode=='d'?'grid-template-columns:44px 1fr':'';
+var h='<div class="cs'+(mode=='d'?' dv':'')+'" id="cs"><div class="ch" style="'+gt+'"><div></div>';
+for(i=0;i<N;i++){d=S+i*864e5;var t=ds(now)===d;h+='<div class="'+(t?'tdy':'')+'">'+DN[(jd(d).getUTCDay()+6)%7]+' '+(t?'<span>'+md(d)+'</span>':md(d))+'</div>'}
+h+='</div><div class="cb" style="'+gt+'"><div class="ct">';for(i=0;i<24;i++)h+='<div style="height:'+H+'px">'+(i?i+':00':'')+'</div>';h+='</div>';
+for(i=0;i<N;i++){d=S+i*864e5;var L=DL[i];
+h+='<div class="cc" style="height:'+H*24+'px;background-size:100% '+H+'px">';
 L.forEach(function(g){var top=(g.s-d)/6e4*H/60,ht=Math.max(g.d*H/60-2,g.n>=4?36:28),w=100/g.n;
-h+='<div class="ce '+cls(g)+(ht<44?' sh':'')+(g.n>=4?' n4':g.n==3?' n3':g.n==2?' n2':'')+'" data-i="'+g.i+'" style="top:'+top+'px;height:'+ht+'px;left:'+g.c*w+'%;width:calc('+w+'% - 2px)" title="'+esc(ttl(g)).replace(/"/g,'&quot;')+'"><b>'+fm(g.s)+(g.m.some(function(m){return m.live})?' LIVE':'')+'</b>'+lgs(g)+'</div>'});
+h+='<div class="ce '+cls(g)+(ht<44?' sh':'')+(g.n>=4?' n4':g.n==3?' n3':g.n==2?' n2':'')+'" data-i="'+g.i+'" style="top:'+top+'px;height:'+ht+'px;left:'+g.c*w+'%;width:calc('+w+'% - 2px)" title="'+esc(ttl(g)).replace(/"/g,'&quot;')+'"><b>'+fm(g.s)+(g.m.some(function(m){return m.live})?' LIVE':'')+'</b>'+lgs(g)+(mode=='d'&&g.m.length==1?'<span class="cnm">'+esc(ttl(g))+(g.m[0].r?' '+esc(g.m[0].r):'')+'</span>':'')+'</div>'});
 if(now>=d&&now<d+864e5)h+='<div class="nowl" style="top:'+(now-d)/6e4*H/60+'px"></div>';
 h+='</div>'}
 h+='</div></div><div class="ca">';
-for(i=0;i<7;i++){d=ws+i*864e5;var A=wk.filter(function(g){return g.s>=d&&g.s<d+864e5}).sort(function(x,y){return x.s-y.s});if(!A.length)continue;
-h+='<h3 class="'+(ds(now)===d?'tdy':'')+'">'+md(d)+'('+DN[i]+')</h3>';
+for(i=0;i<N;i++){d=S+i*864e5;var A=wk.filter(function(g){return g.s>=d&&g.s<d+864e5}).sort(function(x,y){return x.s-y.s});if(!A.length)continue;
+h+='<h3 class="'+(ds(now)===d?'tdy':'')+'">'+md(d)+'('+DN[(jd(d).getUTCDay()+6)%7]+')</h3>';
 A.forEach(function(g){h+='<div class="ai '+cls(g)+'" data-i="'+g.i+'"><time>'+fm(g.s)+'–'+fm(g.s+g.d*6e4)+'</time><span class="al">'+lgs(g)+'</span><span>'+esc(ttl(g))+'</span></div>'})}
 if(!wk.length)h+='<p>この週の試合はありません</p>';
 h+='</div>';el.innerHTML=h;
-var cs=document.getElementById('cs');if(cs){var first=wk.length?Math.min.apply(null,wk.map(function(g){return(g.s-ds(g.s))/6e4})):480;if(ws<=now&&now<we)first=Math.min(first,(now-ds(now))/6e4);cs.scrollTop=Math.max(0,first*H/60-H)}fit()}
+var cs=document.getElementById('cs');if(cs){var first=wk.length?Math.min.apply(null,wk.map(function(g){return(g.s-ds(g.s))/6e4})):480;if(S<=now&&now<we)first=Math.min(first,(now-ds(now))/6e4);cs.scrollTop=Math.max(0,first*H/60-H)}fit()}
 window.calRender=render;
-document.getElementById('cprev').onclick=function(){ws-=7*864e5;render()};document.getElementById('cnext').onclick=function(){ws+=7*864e5;render()};document.getElementById('ctoday').onclick=function(){ws=mon(Date.now());render()};
+function stp(k){if(mode=='d')dd+=k*864e5;else ws+=k*7*864e5;render()}
+document.getElementById('cprev').onclick=function(){stp(-1)};document.getElementById('cnext').onclick=function(){stp(1)};document.getElementById('ctoday').onclick=function(){ws=mon(Date.now());dd=ds(Date.now());render()};
+function sm(m){if(m==mode)return;if(m=='d'){var t=ds(Date.now());dd=(t>=ws&&t<ws+7*864e5)?t:ws}else ws=mon(dd);mode=m;document.getElementById('cmw').classList.toggle('on',m=='w');document.getElementById('cmd').classList.toggle('on',m=='d');render()}
+document.getElementById('cmw').onclick=function(){sm('w')};document.getElementById('cmd').onclick=function(){sm('d')};
 el.addEventListener('click',function(e){var n=e.target.closest('[data-i]');if(!n)return;var g=C[+n.dataset.i],dm=document.getElementById('dm'),db=dm.querySelector('.db');
 var h='<button class="dx0">×</button><h3 style="margin:0 0 4px">'+esc(ttl(g))+'</h3><p style="margin:0 0 8px;color:#a3adb8">'+md(g.s)+' '+fm(g.s)+(g.p?'':'–'+fm(g.s+g.d*6e4)+'(想定)')+'</p>';
 g.m.forEach(function(m){h+='<div class="cm"><b>'+esc(m.a)+(m.r?' '+esc(m.r)+' ':' vs ')+esc(m.b)+'</b><small>'+esc(m.e)+(m.g?' ・ '+esc(m.g):'')+(m.bo?' ・ Bo'+m.bo:'')+(m.live?' ・ LIVE':'')+'</small></div>'});
@@ -1159,7 +1164,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(今週)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(今週)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 </div>
 <div class="tp" id="tp-pred" hidden>{up_html}</div>
-<div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><b id="crange"></b><span class="cleg"><i class="zA"></i>Americas <i class="zE"></i>EMEA <i class="zP"></i>Pacific <i class="zC"></i>China <i class="zM"></i>Masters <i class="zG"></i>Champions <i class="zO"></i>その他 <i class="zX"></i>複数 <i class="l"></i>LIVE(赤枠) ・ 薄い=終了</span></div><div id="cal"></div></div>
+<div class="tp" id="tp-cal" hidden><div class="calbar"><button id="cprev">‹</button><button id="ctoday">今日</button><button id="cnext">›</button><span class="cmode"><button id="cmw" class="on">週</button><button id="cmd">日</button></span><b id="crange"></b><span class="cleg"><i class="zA"></i>Americas <i class="zE"></i>EMEA <i class="zP"></i>Pacific <i class="zC"></i>China <i class="zM"></i>Masters <i class="zG"></i>Champions <i class="zO"></i>その他 <i class="zX"></i>複数 <i class="l"></i>LIVE(赤枠) ・ 薄い=終了</span></div><div id="cal"></div></div>
 <div class="tp" id="tp-rec" hidden><h2>試合結果(レートに反映した全試合)</h2><div class="mg">{rl}</div></div>
 <ul class="note"><li>Elo方式。期待勝率 = 1 ÷ (1 + 10^(−レート差 ÷ {PRM['div']}))、増減 = K({PRM['k']}) × 大会の重み × (結果値 − 期待勝率)。結果値はマップ勝敗とラウンド比を半々で混ぜた値。</li>
 <li>大会のグレードと重み: {GUIDE}</li>
