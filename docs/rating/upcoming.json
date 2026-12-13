@@ -1,15 +1,5 @@
 [
  {
-  "start": "2026-12-13T08:00:00Z",
-  "ev": "SEA QP",
-  "stage": "Grand Final Main Event",
-  "a": "Xipto Esports",
-  "b": "Sharper Esports",
-  "live": true,
-  "bo": 5,
-  "reg": "Pacific"
- },
- {
   "start": "2026-12-14T01:00:00Z",
   "ev": "オフ: Red Bull Home Ground",
   "stage": "Grand Final Main Event",
