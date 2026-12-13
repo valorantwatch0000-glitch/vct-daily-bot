@@ -45,6 +45,7 @@ def clean_stem(fn: str) -> str:
     s = re.sub(r"[\s_\-]*\(\d+\)$", "", s)
     s = re.sub(r"[\s_\-]*(logo|ロゴ|icon|emblem|1x|2x|512|1024)$", "", s, flags=re.I)
     s = re.sub(r"^(logo|ロゴ)[\s_\-]*", "", s, flags=re.I)
+    s = re.sub(r"[\s_\-]+dark$", "", s, flags=re.I)  # ロゴボードの書き出し(白ロゴは「-dark」付き)
     return s.replace("_", " ").strip()
 
 
