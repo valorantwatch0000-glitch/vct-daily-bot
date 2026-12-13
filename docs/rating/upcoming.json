@@ -1,20 +1,20 @@
 [
  {
-  "start": "2026-12-12T23:25:00Z",
-  "ev": "オフ: Red Bull Home Ground",
-  "stage": "Quarterfinals Main Event",
-  "a": "G2 Esports",
-  "b": "ZETA DIVISION",
-  "live": true,
-  "bo": 1,
-  "reg": "Americas"
- },
- {
   "start": "2026-12-13T01:00:00Z",
   "ev": "オフ: Red Bull Home Ground",
   "stage": "Semifinals Main Event",
   "a": "Fnatic",
   "b": "LOUD",
+  "live": false,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-13T03:00:00Z",
+  "ev": "オフ: Red Bull Home Ground",
+  "stage": "Semifinals Main Event",
+  "a": "Sentinels",
+  "b": "G2 Esports",
   "live": false,
   "bo": 3,
   "reg": "Americas"
