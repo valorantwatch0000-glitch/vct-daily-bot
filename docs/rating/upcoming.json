@@ -48,5 +48,45 @@
   "live": false,
   "bo": 3,
   "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-19T05:00:00Z",
+  "ev": "オフ: Gwangju Esports Series Asia",
+  "stage": "Day 1 Main Event",
+  "a": "Nongshim RedForce",
+  "b": "Rex Regum Qeon",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-19T08:00:00Z",
+  "ev": "オフ: Gwangju Esports Series Asia",
+  "stage": "Day 1 Main Event",
+  "a": "Gen.G",
+  "b": "QT DIG∞",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-20T05:00:00Z",
+  "ev": "オフ: Gwangju Esports Series Asia",
+  "stage": "Day 2 Main Event",
+  "a": "Gen.G",
+  "b": "Rex Regum Qeon",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-20T08:00:00Z",
+  "ev": "オフ: Gwangju Esports Series Asia",
+  "stage": "Day 2 Main Event",
+  "a": "Nongshim RedForce",
+  "b": "QT DIG∞",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
  }
 ]
