@@ -386,6 +386,11 @@
       "id": "3188",
       "label": "Americas Kickoff LATAM Final",
       "region": "Americas"
+    },
+    {
+      "id": "3236",
+      "label": "Pacific Kickoff Last Chance",
+      "region": "Pacific"
     }
   ]
 }
