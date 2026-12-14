@@ -394,6 +394,9 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
             print("  予定取得:", ev["label"], "試合数", len(ms), [(m.a, m.b, m.start and m.start.isoformat(), m.done, m.live) for m in ms[:4]])
         sf = re.compile(ev["stage"], re.I) if ev.get("stage") else None
         for idx, m in enumerate(ms):
+            if ev.get("offseason") and not m.done and not m.live and m.start and (vb.is_tbd(m.a) or vb.is_tbd(m.b)) \
+                    and all(vb.is_tbd(x) or on_board(x) for x in (m.a, m.b)):
+                SCHED_TBD.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=hrefs[idx] if idx < len(hrefs) else None))  # オフシーズン大会の未定の試合(準決勝・決勝など)も日程に出す
             if ev.get("offseason") and not (on_board(m.a) and on_board(m.b)):
                 continue  # オフシーズン大会は、ロゴボードのチーム同士の試合だけ反映する
             if sf and not sf.search(m.stage or ""):
