@@ -10,6 +10,26 @@
   "reg": "Americas"
  },
  {
+  "start": "2026-12-17T08:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Upper Semifinals Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2026-12-17T08:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Upper Semifinals Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
   "start": "2026-12-17T18:00:00Z",
   "ev": "Americas Kickoff Last Chance Qualifier",
   "stage": "Round Robin Main Event",
@@ -20,6 +40,36 @@
   "reg": "Americas"
  },
  {
+  "start": "2026-12-17T21:00:00Z",
+  "ev": "Americas Kickoff Last Chance Qualifier",
+  "stage": "Round Robin Main Event",
+  "a": "未定",
+  "b": "YFP",
+  "live": false,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-18T00:00:00Z",
+  "ev": "Americas Kickoff Last Chance Qualifier",
+  "stage": "Round Robin Main Event",
+  "a": "未定",
+  "b": "ELEVATE",
+  "live": false,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-18T08:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Upper Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
   "start": "2026-12-18T10:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
@@ -28,6 +78,16 @@
   "live": false,
   "bo": 3,
   "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-18T10:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Lower Round 1 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
  },
  {
   "start": "2026-12-18T13:00:00Z",
@@ -48,6 +108,16 @@
   "live": false,
   "bo": 3,
   "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-18T18:00:00Z",
+  "ev": "Americas Kickoff Last Chance Qualifier",
+  "stage": "Grand Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 5,
+  "reg": "Other"
  },
  {
   "start": "2026-12-18T19:00:00Z",
@@ -80,6 +150,16 @@
   "reg": "Pacific"
  },
  {
+  "start": "2026-12-19T08:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Lower Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 5,
+  "reg": "Other"
+ },
+ {
   "start": "2026-12-20T05:00:00Z",
   "ev": "オフ: Gwangju Esports Series Asia",
   "stage": "Day 2 Main Event",
@@ -98,6 +178,16 @@
   "live": false,
   "bo": 3,
   "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-20T08:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Grand Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 5,
+  "reg": "Other"
  },
  {
   "start": "2027-01-11T10:00:00Z",
@@ -128,5 +218,285 @@
   "live": false,
   "bo": 3,
   "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-12T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 1 Main Event",
+  "a": "未定",
+  "b": "Xipto Esports",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-13T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 2 Main Event",
+  "a": "T1",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-13T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 2 Main Event",
+  "a": "VARREL",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-14T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 2 Main Event",
+  "a": "Paper Rex",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-14T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 2 Main Event",
+  "a": "FULL SENSE",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-15T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 1 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-15T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 1 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-16T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 1 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-16T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 1 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-17T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 3 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-17T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 3 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-19T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 2 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-19T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 2 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-20T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 1 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-20T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 1 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-21T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 3 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-21T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 3 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-23T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 2 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-23T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 2 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-24T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 3 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-24T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 3 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-27T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 4 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-28T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-28T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Round 4 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-29T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Middle Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-29T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Round 5 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-30T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Lower Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 5,
+  "reg": "Other"
+ },
+ {
+  "start": "2027-01-31T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Grand Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 5,
+  "reg": "Other"
  }
 ]
