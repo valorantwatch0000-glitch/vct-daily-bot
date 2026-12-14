@@ -180,6 +180,26 @@
   "reg": "Pacific"
  },
  {
+  "start": "2026-12-19T13:00:00Z",
+  "ev": "オフ: Project Blender",
+  "stage": "Semifinals Phase 3",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-19T16:00:00Z",
+  "ev": "オフ: Project Blender",
+  "stage": "Semifinals Phase 3",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "EMEA"
+ },
+ {
   "start": "2026-12-20T05:00:00Z",
   "ev": "オフ: Gwangju Esports Series Asia",
   "stage": "Day 2 Main Event",
@@ -208,6 +228,16 @@
   "live": false,
   "bo": 5,
   "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-20T16:00:00Z",
+  "ev": "オフ: Project Blender",
+  "stage": "Grand Final Phase 3",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 5,
+  "reg": "EMEA"
  },
  {
   "start": "2027-01-11T10:00:00Z",
