@@ -1066,6 +1066,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if n.startswith("候補"):
             return "未定(" + n.partition(": ")[2] + ")"
         return n
+    PRED_REG = {d["label"]: d["region"] for d in CFG.get("predict_events", []) if d.get("region")}
     OFF_VENUE = {d["label"]: d["venue"] for d in CFG.get("event_discover", []) if d.get("venue")}  # オフシーズン大会は開催地の地域
 
     def _reg(ev_, a_, b_):
@@ -1076,6 +1077,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             return "Champions"  # 地域に関係なく金
         if base in OFF_VENUE:
             return OFF_VENUE[base]
+        if base in PRED_REG:
+            return PRED_REG[base]  # 予定だけの大会(Kickoff等)は設定の地域。TBD同士でも分類できる
         r = LEAGUE_OF_GROUP.get(base)
         if not r and not base.startswith("オフ") and re.search(r"\bChina\b", base):
             r = "China"  # 中国の大会(下位チームはボードに無くても中国)
