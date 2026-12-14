@@ -33,6 +33,11 @@ def main():
         team = d["team"]
         e = vr._INDEX.get(vr._key(team))
         fp = os.path.join(vr.LOGO_DIR, e["file"]) if e else None
+        if not fp and not vr._key(team):  # 英数字の無い名前(例: 雨のち晴れ)は、ファイル名の完全一致で探す
+            for root, _d, fs in os.walk(vr.LOGO_DIR):
+                for ext in (".png", "-dark.png"):
+                    if team + ext in fs:
+                        fp = os.path.join(root, team + ext)
         if not fp:
             ap = os.path.join(HERE, "logos_auto", auto_name(team) + ".png")
             fp = ap if os.path.exists(ap) else None
