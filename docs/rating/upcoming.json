@@ -10,6 +10,16 @@
   "reg": "Americas"
  },
  {
+  "start": "2026-12-17T18:00:00Z",
+  "ev": "Americas Kickoff Last Chance Qualifier",
+  "stage": "Round Robin Main Event",
+  "a": "YFP",
+  "b": "ELEVATE",
+  "live": false,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
   "start": "2026-12-18T10:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
@@ -85,6 +95,36 @@
   "stage": "Day 2 Main Event",
   "a": "Nongshim RedForce",
   "b": "QT DIG∞",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-11T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 1 Main Event",
+  "a": "QT DIG∞",
+  "b": "Gen.G",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-11T13:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 1 Main Event",
+  "a": "ZETA DIVISION",
+  "b": "Crazy Raccoon",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2027-01-12T10:00:00Z",
+  "ev": "VCT 2027 Pacific Kickoff",
+  "stage": "Upper Round 1 Main Event",
+  "a": "Rex Regum Qeon",
+  "b": "GAM Esports",
   "live": false,
   "bo": 3,
   "reg": "Pacific"
