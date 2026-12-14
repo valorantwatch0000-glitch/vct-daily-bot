@@ -30,6 +30,8 @@ def main():
     want = {}
     for m in ms:
         k = (m["start"], m["a"], m["b"])
+        if "未定" in (m["a"], m["b"]):
+            k = k + (m["ev"], m.get("stage", ""))  # 未定同士の試合が同時刻に複数あっても潰さない
         if k in seen:
             continue
         seen.add(k)
