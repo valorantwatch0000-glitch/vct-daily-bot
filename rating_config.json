@@ -391,6 +391,26 @@
       "id": "3236",
       "label": "Pacific Kickoff Last Chance",
       "region": "Pacific"
+    },
+    {
+      "id": "3180",
+      "label": "Americas Kickoff Last Chance Qualifier",
+      "region": "Americas"
+    },
+    {
+      "id": "3178",
+      "label": "VCT 2027 Americas Kickoff",
+      "region": "Americas"
+    },
+    {
+      "id": "3176",
+      "label": "VCT 2027 EMEA Kickoff",
+      "region": "EMEA"
+    },
+    {
+      "id": "3181",
+      "label": "VCT 2027 Pacific Kickoff",
+      "region": "Pacific"
     }
   ]
 }
