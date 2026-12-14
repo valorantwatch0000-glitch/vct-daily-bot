@@ -1,373 +1,391 @@
 {
- "params": {
-  "init": 10000,
-  "k": 213,
-  "div": 2667,
-  "boost1": 2.0,
-  "games1": 5,
-  "boost2": 1.5,
-  "games2": 10,
-  "round_weight": 0.5,
-  "map_diff_power": 1.5,
-  "round_gain": 2.0,
-  "elim_loss_factor": 0.5,
-  "elim_gain_factor": 0.5,
-  "normalize_mean": true,
-  "region_share": 0.3
- },
- "events": [
-  {
-   "id": "3179",
-   "label": "NA QP",
-   "region": "Americas",
-   "tier": "A",
-   "swiss_out": 2
+  "params": {
+    "init": 10000,
+    "k": 213,
+    "div": 2667,
+    "boost1": 2.0,
+    "games1": 5,
+    "boost2": 1.5,
+    "games2": 10,
+    "round_weight": 0.5,
+    "map_diff_power": 1.5,
+    "round_gain": 2.0,
+    "elim_loss_factor": 0.5,
+    "elim_gain_factor": 0.5,
+    "normalize_mean": true,
+    "region_share": 0.3
   },
-  {
-   "id": "3183",
-   "label": "Brazil QP",
-   "region": "Americas",
-   "tier": "A",
-   "swiss_out": 2
-  },
-  {
-   "id": "3184",
-   "label": "LATAM North QP",
-   "region": "Americas",
-   "tier": "A",
-   "swiss_out": 2
-  },
-  {
-   "id": "3185",
-   "label": "LATAM South QP",
-   "region": "Americas",
-   "tier": "A",
-   "swiss_out": 2
-  },
-  {
-   "id": "3233",
-   "label": "EU QP",
-   "region": "EMEA",
-   "stats": true,
-   "tier": "A",
-   "swiss_out": 3
-  },
-  {
-   "id": "3177",
-   "label": "Türkiye QP",
-   "region": "EMEA",
-   "stage": "Playoff",
-   "stats": true,
-   "tier": "A"
-  },
-  {
-   "id": "3167",
-   "label": "MENA QP",
-   "region": "EMEA",
-   "stage": "Playoff",
-   "stats": true,
-   "tier": "A"
-  },
-  {
-   "id": "3206",
-   "label": "South Asia QP",
-   "region": "Pacific",
-   "stage": "Swiss|Playoff",
-   "stats": true,
-   "tier": "A"
-  },
-  {
-   "id": "3205",
-   "label": "Oceania QP",
-   "region": "Pacific",
-   "stage": "Playoff",
-   "stats": true,
-   "tier": "A"
-  },
-  {
-   "id": "3210",
-   "label": "Japan QP",
-   "region": "Pacific",
-   "stage": "Playoff",
-   "stats": true,
-   "tier": "A"
-  },
-  {
-   "id": "3211",
-   "label": "Korea QP",
-   "region": "Pacific",
-   "stage": "Playoff",
-   "stats": true,
-   "tier": "A"
-  },
-  {
-   "id": "3207",
-   "label": "SEA QP",
-   "region": "Pacific",
-   "tier": "A"
-  },
-  {
-   "id": "3219",
-   "label": "China Season 7 Finals",
-   "region": "China",
-   "group": "China",
-   "stats": true,
-   "tier": "C"
-  },
-  {
-   "id": "3166",
-   "label": "VCT 2026 China Threshold",
-   "region": "China",
-   "group": "China",
-   "stats": true,
-   "tier": "B"
-  }
- ],
- "title": "VCT レート(Closed Qualifier 以降)",
- "kickoff": {
-  "wins": 5,
-  "teams": [
-   "100 Thieves",
-   "G2 Esports",
-   "NRG",
-   "Sentinels",
-   "LOUD",
-   "MIBR",
-   "KRÜ Esports",
-   "LEVIATÁN",
-   "All Gamers",
-   "Bilibili Gaming",
-   "EDward Gaming",
-   "JD Gaming",
-   "Trace Esports",
-   "TYLOO",
-   "Weibo Gaming",
-   "Xi Lai Gaming",
-   "Dragon Ranger Gaming",
-   "Nova Esports",
-   "Fnatic",
-   "Gentle Mates",
-   "Karmine Corp",
-   "Team Heretics",
-   "Team Liquid",
-   "Team Vitality",
-   "BBL Esports",
-   "FUT Esports",
-   "Paper Rex",
-   "Rex Regum Qeon",
-   "Crazy Raccoon",
-   "ZETA DIVISION",
-   "Gen.G",
-   "T1",
-   "FULL SENSE",
-   "GAM Esports"
-  ],
   "events": [
-   2682,
-   2684,
-   2683,
-   2860,
-   2863,
-   2775,
-   2760,
-   2977,
-   2776,
-   2976,
-   2765,
-   2766
+    {
+      "id": "3179",
+      "label": "NA QP",
+      "region": "Americas",
+      "tier": "A",
+      "swiss_out": 2
+    },
+    {
+      "id": "3183",
+      "label": "Brazil QP",
+      "region": "Americas",
+      "tier": "A",
+      "swiss_out": 2
+    },
+    {
+      "id": "3184",
+      "label": "LATAM North QP",
+      "region": "Americas",
+      "tier": "A",
+      "swiss_out": 2
+    },
+    {
+      "id": "3185",
+      "label": "LATAM South QP",
+      "region": "Americas",
+      "tier": "A",
+      "swiss_out": 2
+    },
+    {
+      "id": "3233",
+      "label": "EU QP",
+      "region": "EMEA",
+      "stats": true,
+      "tier": "A",
+      "swiss_out": 3
+    },
+    {
+      "id": "3177",
+      "label": "Türkiye QP",
+      "region": "EMEA",
+      "stage": "Playoff",
+      "stats": true,
+      "tier": "A"
+    },
+    {
+      "id": "3167",
+      "label": "MENA QP",
+      "region": "EMEA",
+      "stage": "Playoff",
+      "stats": true,
+      "tier": "A"
+    },
+    {
+      "id": "3206",
+      "label": "South Asia QP",
+      "region": "Pacific",
+      "stage": "Swiss|Playoff",
+      "stats": true,
+      "tier": "A"
+    },
+    {
+      "id": "3205",
+      "label": "Oceania QP",
+      "region": "Pacific",
+      "stage": "Playoff",
+      "stats": true,
+      "tier": "A"
+    },
+    {
+      "id": "3210",
+      "label": "Japan QP",
+      "region": "Pacific",
+      "stage": "Playoff",
+      "stats": true,
+      "tier": "A"
+    },
+    {
+      "id": "3211",
+      "label": "Korea QP",
+      "region": "Pacific",
+      "stage": "Playoff",
+      "stats": true,
+      "tier": "A"
+    },
+    {
+      "id": "3207",
+      "label": "SEA QP",
+      "region": "Pacific",
+      "tier": "A"
+    },
+    {
+      "id": "3219",
+      "label": "China Season 7 Finals",
+      "region": "China",
+      "group": "China",
+      "stats": true,
+      "tier": "C"
+    },
+    {
+      "id": "3166",
+      "label": "VCT 2026 China Threshold",
+      "region": "China",
+      "group": "China",
+      "stats": true,
+      "tier": "B"
+    },
+    {
+      "id": "3258",
+      "label": "オフ: Gwangju Esports Series Asia",
+      "region": "オフシーズン",
+      "group": "オフシーズン",
+      "stats": false,
+      "offseason": true
+    }
   ],
-  "link_events": [
-   2685,
-   2864,
-   2978,
-   2894,
-   2988,
-   3105,
-   3166,
-   3181,
-   3176,
-   3178,
-   3182
+  "title": "VCT レート(Closed Qualifier 以降)",
+  "kickoff": {
+    "wins": 5,
+    "teams": [
+      "100 Thieves",
+      "G2 Esports",
+      "NRG",
+      "Sentinels",
+      "LOUD",
+      "MIBR",
+      "KRÜ Esports",
+      "LEVIATÁN",
+      "All Gamers",
+      "Bilibili Gaming",
+      "EDward Gaming",
+      "JD Gaming",
+      "Trace Esports",
+      "TYLOO",
+      "Weibo Gaming",
+      "Xi Lai Gaming",
+      "Dragon Ranger Gaming",
+      "Nova Esports",
+      "Fnatic",
+      "Gentle Mates",
+      "Karmine Corp",
+      "Team Heretics",
+      "Team Liquid",
+      "Team Vitality",
+      "BBL Esports",
+      "FUT Esports",
+      "Paper Rex",
+      "Rex Regum Qeon",
+      "Crazy Raccoon",
+      "ZETA DIVISION",
+      "Gen.G",
+      "T1",
+      "FULL SENSE",
+      "GAM Esports"
+    ],
+    "events": [
+      2682,
+      2684,
+      2683,
+      2860,
+      2863,
+      2775,
+      2760,
+      2977,
+      2776,
+      2976,
+      2765,
+      2766
+    ],
+    "link_events": [
+      2685,
+      2864,
+      2978,
+      2894,
+      2988,
+      3105,
+      3166,
+      3181,
+      3176,
+      3178,
+      3182
+    ]
+  },
+  "logo_alias": {
+    "Maryville University": "Maryville Esports",
+    "9z Globant": "9z Team",
+    "Old School Kr3w": "Old School Krew",
+    "Shopify Rebellion Black": "Shopify Rebellion"
+  },
+  "stats_prior": {
+    "scale": 2000,
+    "shrink": 150
+  },
+  "tiers": {
+    "S+": {
+      "weight": 2.0,
+      "name": "Masters・Champions"
+    },
+    "S": {
+      "weight": 1.5,
+      "name": "Cups・Kickoff本戦"
+    },
+    "A": {
+      "weight": 1.0,
+      "name": "QP"
+    },
+    "B": {
+      "weight": 0.75,
+      "name": "CQ"
+    },
+    "C": {
+      "weight": 0.5,
+      "name": "OQ"
+    }
+  },
+  "kickoff_regions": {
+    "Americas": [
+      "100 Thieves",
+      "G2 Esports",
+      "NRG",
+      "Sentinels",
+      "LOUD",
+      "MIBR",
+      "KRÜ Esports",
+      "LEVIATÁN"
+    ],
+    "China": [
+      "All Gamers",
+      "Bilibili Gaming",
+      "EDward Gaming",
+      "JD Gaming",
+      "Trace Esports",
+      "TYLOO",
+      "Weibo Gaming",
+      "Xi Lai Gaming",
+      "Dragon Ranger Gaming",
+      "Nova Esports"
+    ],
+    "EMEA": [
+      "Fnatic",
+      "Gentle Mates",
+      "Karmine Corp",
+      "Team Heretics",
+      "Team Liquid",
+      "Team Vitality",
+      "BBL Esports",
+      "FUT Esports"
+    ],
+    "Pacific": [
+      "Paper Rex",
+      "Rex Regum Qeon",
+      "Crazy Raccoon",
+      "ZETA DIVISION",
+      "Gen.G",
+      "T1",
+      "FULL SENSE",
+      "GAM Esports"
+    ]
+  },
+  "region_strength": {
+    "events": [
+      2760,
+      2765,
+      2766
+    ],
+    "k": 40
+  },
+  "tier2": {
+    "scan_from": 2780,
+    "scan_to": 3300,
+    "pattern": "Challengers 2026|Ascension 2026",
+    "extra_events": [
+      2894,
+      2934,
+      2988,
+      3105,
+      3219,
+      3166
+    ],
+    "budget_sec": 1500
+  },
+  "recompute_players": false,
+  "event_discover": [
+    {
+      "pattern": "Split Omega.{0,5}Pro Division|Season 7.{0,5}Pro",
+      "label": "China Split Omega Pro",
+      "region": "China",
+      "group": "China",
+      "stats": true,
+      "tier": "C"
+    },
+    {
+      "pattern": "Radiant International Invitational",
+      "label": "オフ: Radiant International Invitational",
+      "region": "オフシーズン",
+      "group": "オフシーズン",
+      "stats": false,
+      "offseason": true,
+      "list": "https://www.vlr.gg/events/?tier=all",
+      "venue": "China"
+    },
+    {
+      "pattern": "Red Bull Home Ground",
+      "label": "オフ: Red Bull Home Ground",
+      "region": "オフシーズン",
+      "group": "オフシーズン",
+      "stats": false,
+      "offseason": true,
+      "list": "https://www.vlr.gg/events/?tier=all",
+      "venue": "Americas"
+    },
+    {
+      "pattern": "Shanghai Esports Masters",
+      "label": "オフ: Shanghai Esports Masters",
+      "region": "オフシーズン",
+      "group": "オフシーズン",
+      "stats": false,
+      "offseason": true,
+      "list": "https://www.vlr.gg/events/?tier=all",
+      "venue": "China"
+    },
+    {
+      "pattern": "Project Blender",
+      "label": "オフ: Project Blender",
+      "region": "オフシーズン",
+      "group": "オフシーズン",
+      "stats": false,
+      "offseason": true,
+      "list": "https://www.vlr.gg/events/?tier=all",
+      "venue": "EMEA"
+    },
+    {
+      "pattern": "Gwangju Esports Series",
+      "label": "オフ: Gwangju Esports Series Asia",
+      "region": "オフシーズン",
+      "group": "オフシーズン",
+      "stats": false,
+      "offseason": true,
+      "list": "https://www.vlr.gg/events/?tier=all",
+      "venue": "Pacific"
+    }
+  ],
+  "predict_div": 1000,
+  "hide_other": true,
+  "board_alias": {
+    "Team Secret x BOOM": "Team Secret X BOOM Esports",
+    "La Masia": "la Masia (France)",
+    "amenochihare": "雨のち晴れ",
+    "Xunjing Esports": "XunJing Esports",
+    "World Sports Invictus Gaming": "Invictus Gaming"
+  },
+  "board_extra": [
+    "FunPlus Phoenix",
+    "A Team",
+    "Any Questions Gaming",
+    "Unsettled Resentment",
+    "Victory No Limits Gaming",
+    "Young Gaming",
+    "KeepBest Gaming",
+    "Second E-sport Club",
+    "Titan Esports Club",
+    "Havoc & Yonder Gaming",
+    "Ambitious Legend Gaming",
+    "LNG Esports"
+  ],
+  "offseason_factor": 0.5,
+  "predict_events": [
+    {
+      "id": "3188",
+      "label": "Americas Kickoff LATAM Final",
+      "region": "Americas"
+    }
   ]
- },
- "logo_alias": {
-  "Maryville University": "Maryville Esports",
-  "9z Globant": "9z Team",
-  "Old School Kr3w": "Old School Krew",
-  "Shopify Rebellion Black": "Shopify Rebellion"
- },
- "stats_prior": {
-  "scale": 2000,
-  "shrink": 150
- },
- "tiers": {
-  "S+": {
-   "weight": 2.0,
-   "name": "Masters・Champions"
-  },
-  "S": {
-   "weight": 1.5,
-   "name": "Cups・Kickoff本戦"
-  },
-  "A": {
-   "weight": 1.0,
-   "name": "QP"
-  },
-  "B": {
-   "weight": 0.75,
-   "name": "CQ"
-  },
-  "C": {
-   "weight": 0.5,
-   "name": "OQ"
-  }
- },
- "kickoff_regions": {
-  "Americas": [
-   "100 Thieves",
-   "G2 Esports",
-   "NRG",
-   "Sentinels",
-   "LOUD",
-   "MIBR",
-   "KRÜ Esports",
-   "LEVIATÁN"
-  ],
-  "China": [
-   "All Gamers",
-   "Bilibili Gaming",
-   "EDward Gaming",
-   "JD Gaming",
-   "Trace Esports",
-   "TYLOO",
-   "Weibo Gaming",
-   "Xi Lai Gaming",
-   "Dragon Ranger Gaming",
-   "Nova Esports"
-  ],
-  "EMEA": [
-   "Fnatic",
-   "Gentle Mates",
-   "Karmine Corp",
-   "Team Heretics",
-   "Team Liquid",
-   "Team Vitality",
-   "BBL Esports",
-   "FUT Esports"
-  ],
-  "Pacific": [
-   "Paper Rex",
-   "Rex Regum Qeon",
-   "Crazy Raccoon",
-   "ZETA DIVISION",
-   "Gen.G",
-   "T1",
-   "FULL SENSE",
-   "GAM Esports"
-  ]
- },
- "region_strength": {
-  "events": [
-   2760,
-   2765,
-   2766
-  ],
-  "k": 40
- },
- "tier2": {
-  "scan_from": 2780,
-  "scan_to": 3300,
-  "pattern": "Challengers 2026|Ascension 2026",
-  "extra_events": [
-   2894,
-   2934,
-   2988,
-   3105,
-   3219,
-   3166
-  ],
-  "budget_sec": 1500
- },
- "recompute_players": false,
- "event_discover": [
-  {
-   "pattern": "Split Omega.{0,5}Pro Division|Season 7.{0,5}Pro",
-   "label": "China Split Omega Pro",
-   "region": "China",
-   "group": "China",
-   "stats": true,
-   "tier": "C"
-  },
-  {
-   "pattern": "Radiant International Invitational",
-   "label": "オフ: Radiant International Invitational",
-   "region": "オフシーズン",
-   "group": "オフシーズン",
-   "stats": false,
-   "offseason": true,
-   "list": "https://www.vlr.gg/events/?tier=all",
-   "venue": "China"
-  },
-  {
-   "pattern": "Red Bull Home Ground",
-   "label": "オフ: Red Bull Home Ground",
-   "region": "オフシーズン",
-   "group": "オフシーズン",
-   "stats": false,
-   "offseason": true,
-   "list": "https://www.vlr.gg/events/?tier=all",
-   "venue": "Americas"
-  },
-  {
-   "pattern": "Shanghai Esports Masters",
-   "label": "オフ: Shanghai Esports Masters",
-   "region": "オフシーズン",
-   "group": "オフシーズン",
-   "stats": false,
-   "offseason": true,
-   "list": "https://www.vlr.gg/events/?tier=all",
-   "venue": "China"
-  },
-  {
-   "pattern": "Project Blender",
-   "label": "オフ: Project Blender",
-   "region": "オフシーズン",
-   "group": "オフシーズン",
-   "stats": false,
-   "offseason": true,
-   "list": "https://www.vlr.gg/events/?tier=all",
-   "venue": "EMEA"
-  }
- ],
- "predict_div": 1000,
- "hide_other": true,
- "board_alias": {
-  "Team Secret x BOOM": "Team Secret X BOOM Esports",
-  "La Masia": "la Masia (France)",
-  "amenochihare": "雨のち晴れ",
-  "Xunjing Esports": "XunJing Esports",
-  "World Sports Invictus Gaming": "Invictus Gaming"
- },
- "board_extra": [
-  "FunPlus Phoenix",
-  "A Team",
-  "Any Questions Gaming",
-  "Unsettled Resentment",
-  "Victory No Limits Gaming",
-  "Young Gaming",
-  "KeepBest Gaming",
-  "Second E-sport Club",
-  "Titan Esports Club",
-  "Havoc & Yonder Gaming",
-  "Ambitious Legend Gaming",
-  "LNG Esports"
- ],
- "offseason_factor": 0.5,
- "predict_events": [
-  {
-   "id": "3188",
-   "label": "Americas Kickoff LATAM Final",
-   "region": "Americas"
-  }
- ]
 }
