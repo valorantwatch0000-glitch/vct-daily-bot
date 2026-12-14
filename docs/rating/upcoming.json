@@ -1,15 +1,5 @@
 [
  {
-  "start": "2026-12-14T01:00:00Z",
-  "ev": "オフ: Red Bull Home Ground",
-  "stage": "Grand Final Main Event",
-  "a": "Fnatic",
-  "b": "G2 Esports",
-  "live": true,
-  "bo": 5,
-  "reg": "Americas"
- },
- {
   "start": "2026-12-16T18:00:00Z",
   "ev": "Americas Kickoff LATAM Final",
   "stage": "Grand Final Final",
