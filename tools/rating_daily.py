@@ -329,6 +329,7 @@ def is_elim(stage: str, ev: dict) -> bool:
 UPCOMING: list = []
 UPC_OUT: list = []  # カレンダー同期用(docs/rating/upcoming.json)
 ALLM: list = []  # 全試合(TBD含む)。ブラケット後半の予想用
+SCHED_TBD: list = []  # 片方または両方が未定(TBD)の予定(日程タブ・Googleカレンダーにだけ出す)
 
 
 def discover_events(cfg: dict) -> list:
@@ -401,6 +402,8 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
             ALLM.append(dict(ev=ev["label"], stage=m.stage or "", a=m.a, b=m.b, start=m.start, done=bool(m.done), live=bool(m.live), sa=m.sa, sb=m.sb, href=href_))
             if not m.done and not m.live and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):  # これからの試合(勝率予想用)
                 UPCOMING.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=href_))
+            if only_upcoming and not m.done and not m.live and m.start and (vb.is_tbd(m.a) or vb.is_tbd(m.b)):
+                SCHED_TBD.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=href_))
             if only_upcoming:
                 continue
             if m.done and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):
@@ -1085,6 +1088,19 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         return r if r in ("Americas", "EMEA", "Pacific", "China") else "Other"
     UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))), reg=_reg(x["ev"], x["a"], x["b"]))
                   for x in sorted(lives + [u for u in upc if not u.get("live")], key=lambda x: x["start"])]
+    _have = {(x["start"], x["a"], x["b"]) for x in UPC_OUT}
+    _byk2 = {nkey(n): n for n in teams}
+    for u in sorted(SCHED_TBD, key=lambda x: x["start"]):  # 対戦チームが未定の予定も日程に入れる
+        if u["start"] < now_utc - dt.timedelta(hours=1):
+            continue
+        na = "未定" if vb.is_tbd(u["a"]) else _byk2.get(nkey(u["a"]), u["a"])
+        nb = "未定" if vb.is_tbd(u["b"]) else _byk2.get(nkey(u["b"]), u["b"])
+        row = dict(start=u["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=u["ev"], stage=u.get("stage", ""), a=na, b=nb, live=False,
+                   bo=(fetch_bo(u.get("href")) or bo_guess(u.get("stage", ""))), reg=_reg(u["ev"], na, nb))
+        if (row["start"], na, nb) in _have and na != "未定":
+            continue
+        UPC_OUT.append(row)
+    UPC_OUT.sort(key=lambda x: x["start"])
     def side(name, fav, right, extra=""):
         if name.startswith("候補"):
             head, _, lst = name.partition(": ")
