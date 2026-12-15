@@ -419,7 +419,7 @@ let logos={}, col=null, assets=null, canUp=false, pending=null;
 function say(t){const m=$("msg");m.textContent=t;m.hidden=!t}
 const oqStage=n=>{const p=(NOTE[n]||"").split(" / ").filter(x=>!/^(ex-|現)|解散/.test(x)&&/Qualifier|Open|Playoffs|\bCQ\d*\b|Kickoff|LCQ/.test(x));return p.length>0&&p.every(x=>/Qualifier|Open/.test(x)&&!/Playoffs|Closed|\bCQ\d*\b|Kickoff|LCQ/.test(x))};
 /* 「その他」のうち、2026年の結果がない(未出場)か OQ だけで、ロゴがないチームは表示しない。ロゴの読み込み前は隔さない */
-const shown=()=>{const any=Object.keys(logos).length>0;return T.filter(t=>!(any&&t.g==="X"&&!logos[t.id]&&(!RES[t.n]||oqStage(t.n))))};
+const shown=()=>T.slice();
 function render(){
  const q=norm($("q").value),fr=$("fr").value,fg=$("fg").value,fh=$("fh").value,fs=$("fs").value;
  const fsOk=t=>{if(!fs)return true;const r=RES[t.n],n=NOTE[t.n]||"";if(fs==="qpi")return /Qualifier Playoffs 進出/.test(n);if(fs==="qp")return /Qualifier Playoffs/.test(n);if(fs==="res")return !!r;if(fs==="nores")return !r;if(fs==="t1")return !!r&&(r[0]==="t1"||r[0]==="lq");return !!r&&r[0]===fs};
