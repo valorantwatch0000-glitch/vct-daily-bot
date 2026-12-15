@@ -456,7 +456,8 @@ function render(){
  part("2027年の撤退 — その他のチーム",list.filter(t=>t.g==="W"&&!W26.has(t.n)),true,false,null,list.some(t=>t.g==="W"));
  part("解散・買収されたチーム(ex-)",list.filter(t=>t.g==="B"),true,false,byStage);
  {const n0=main.children.length;
-  part("その他(予選のみ・予選不出場など)",list.filter(t=>t.g==="X"),false,false,byS2);
+  part("その他 — 2026年の最高成績だけ(2027年の予選に出ていない)",list.filter(t=>t.g==="X"&&!oqStage(t.n)),false,false,byS2);
+  part("その他 — Kickoff OQ 参加",list.filter(t=>t.g==="X"&&oqStage(t.n)),false,false,byS2);
   if(main.children.length>n0){const d=document.createElement("details");d.open=!!(q||fr||fg);const sm=document.createElement("summary");sm.textContent="その他(予選のみ)を表示 / 隠す";sm.style.cssText="cursor:pointer;margin:20px 0 8px;font-weight:600";d.append(sm);[...main.children].slice(n0).forEach(c=>d.append(c));main.append(d)}}
 
   {let j=$("jump");if(!j){j=document.createElement("nav");j.id="jump";j.className="jump";j.setAttribute("aria-label","セクションへ移動");$("msg").before(j)}
