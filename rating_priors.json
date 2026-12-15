@@ -1,6 +1,6 @@
 {
  "100 Thieves": {
-  "prior": 10948.7,
+  "prior": 10948.6,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -20,7 +20,7 @@
   "source": "kickoff"
  },
  "LOUD": {
-  "prior": 10874.6,
+  "prior": 10874.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -40,7 +40,7 @@
   "source": "kickoff"
  },
  "All Gamers": {
-  "prior": 10959.0,
+  "prior": 10958.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -55,7 +55,7 @@
   "source": "kickoff"
  },
  "JD Gaming": {
-  "prior": 10896.5,
+  "prior": 10896.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -70,7 +70,7 @@
   "source": "kickoff"
  },
  "Weibo Gaming": {
-  "prior": 10745.4,
+  "prior": 10745.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -100,7 +100,7 @@
   "source": "kickoff"
  },
  "Karmine Corp": {
-  "prior": 10874.8,
+  "prior": 10874.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -115,12 +115,12 @@
   "source": "kickoff"
  },
  "Team Vitality": {
-  "prior": 10874.2,
+  "prior": 10874.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "BBL Esports": {
-  "prior": 10807.7,
+  "prior": 10808.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -150,7 +150,7 @@
   "source": "kickoff"
  },
  "Gen.G": {
-  "prior": 10938.3,
+  "prior": 10938.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -160,7 +160,7 @@
   "source": "kickoff"
  },
  "FULL SENSE": {
-  "prior": 10808.4,
+  "prior": 10808.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
