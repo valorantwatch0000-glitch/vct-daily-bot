@@ -485,7 +485,7 @@ function tile(t){
  {const lk=LINKS[t.n];if(lk){const r=document.createElement("div");r.className="lks";[["X",lk[0]],["YT",lk[1]]].forEach(([l,u])=>{if(!u)return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.textContent=l;a.title=t.n+" の "+(l==="X"?"X":"YouTube");r.append(a)});if(r.children.length)d.append(r)}}
  {const SR=x=>/LCQ 進出|LATAM Final/.test(x)?"lcq":/Qualifier Playoffs|^QP/.test(x)?"qp":/Closed Qualifier|\bCQ\d*\b/.test(x)?"cq":/Kickoff|Cups/.test(x)?"ko":/Qualifier|Q1|専門部門|Open|オープン/.test(x)?"open":"";
   let parts=(NOTE[t.n]||"").split(" / ").filter(Boolean),stage=null,cl="";
-  for(const p of parts){const c=SR(p);if(c&&(!stage||(c==="lcq"&&cl!=="lcq"))){stage=p;cl=c}}
+  for(const p of parts){const c=SR(p);if(c&&(!stage||(c==="lcq"&&cl!=="lcq")||(cl==="open"&&c!=="open"))){stage=p;cl=c}}
   if(!stage&&!NOTE[t.n]&&(t.g==="P"||t.g==="S")){stage="Kickoff 参加";cl="ko"}
   const extra=parts.filter(p=>p!==stage&&!(/LATAM Final/.test(stage||"")&&/Qualifier Playoffs/.test(p)));
   const sk=document.createElement("div");sk.className="stack";
