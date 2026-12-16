@@ -396,7 +396,7 @@ const isAca=t=>ACA.has(t.n)&&!/Qualifier Playoffs/.test(NOTE[t.n]||"");
 const stg=t=>{if(t.g==="B"||t.g==="X"||t.g==="W")return "Z";if(t.g==="P"||t.g==="S")return "K";const n=NOTE[t.n]||"";if(/Qualifier Playoffs|(^| \/ )QP/.test(n))return "Q";if(/Closed Qualifier|\bCQ\d*\b/.test(n))return "C";if(/Kickoff|Cups/.test(n))return "K";if(/Qualifier|専門部門|Open|オープン/.test(n))return "O";return "Z"};
 const SORD={K:0,Q:1,C:2,O:3,Z:4};
 const SLB={K:"Kickoff 参加",Q:"Qualifier Playoffs 進出",C:"Closed Qualifier 進出",O:"Open Qualifier 参加",Z:"その他・ステージ記載なし"};
-const byStage=(a,b)=>(r27(a.n)-r27(b.n))||(SORD[stg(a)]-SORD[stg(b)])||(q27(a.n)-q27(b.n))||byS2(a,b);
+const byStage=(a,b)=>(r27(a.n)-r27(b.n))||(SORD[stg(a)]-SORD[stg(b)])||(stg(a)==="O"&&stg(b)==="O"?oqPl(a.n)-oqPl(b.n):0)||(q27(a.n)-q27(b.n))||byS2(a,b);
 const GN={P:"2027パートナー",T:"Threshold出場",N:"2026参加・2027選外",C:"tier2(参加表明)",D:"tier2(意向なし)",Q:"Challengers",O:"新設(報告)",W:"2027撤退(Kickoff 不参加)",S:"準パートナー",X:"その他(予選のみ)",B:"解散・買収(ex-)"};
 const SUBO=["SEA","Thailand","Vietnam","Indonesia","Japan","Korea","Oceania","South Asia"];
 const RN={AMERICAS:"Americas",EMEA:"EMEA",PACIFIC:"Pacific",CN:"China"};
