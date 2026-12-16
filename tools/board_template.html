@@ -389,6 +389,9 @@ const byS2=(a,b)=>{const q=r27(a.n)-r27(b.n)||rr(a.n)-rr(b.n);if(q)return q;cons
  const ra=S2[a.n],rb=S2[b.n];if(ra!==undefined||rb!==undefined){if(ra===undefined)return 1;if(rb===undefined)return -1;return ra-rb||a.n.localeCompare(b.n)}
  const pa=PT2[a.n],pb=PT2[b.n];if(pa!==undefined||pb!==undefined){if(pa===undefined)return 1;if(pb===undefined)return -1;return pb-pa||a.n.localeCompare(b.n)}
  return (rr(a.n)-rr(b.n))||((SG[a.s]??9)-(SG[b.s]??9))||((RK[a.n]??999)-(RK[b.n]??999))||(GO.indexOf(a.g)-GO.indexOf(b.g))||a.n.localeCompare(b.n)};
+/* OQ のみのチーム: OQ の順位(範囲の上限=良い方)順 */
+const oqPl=n=>{const p=(NOTE[n]||"").split(" / ").find(x=>!/^(ex-|現)|解散/.test(x)&&/Qualifier|Open/.test(x));const m=p&&p.match(/(\d+)(?:[\u2011-](\d+))?位/);return m?+m[1]+(m[2]?+m[2]/1000:0):(p&&/優勝/.test(p)?1:9999)};
+const byOQ=(a,b)=>(oqPl(a.n)-oqPl(b.n))||byS2(a,b);
 const isAca=t=>ACA.has(t.n)&&!/Qualifier Playoffs/.test(NOTE[t.n]||"");
 const stg=t=>{if(t.g==="B"||t.g==="X"||t.g==="W")return "Z";if(t.g==="P"||t.g==="S")return "K";const n=NOTE[t.n]||"";if(/Qualifier Playoffs|(^| \/ )QP/.test(n))return "Q";if(/Closed Qualifier|\bCQ\d*\b/.test(n))return "C";if(/Kickoff|Cups/.test(n))return "K";if(/Qualifier|専門部門|Open|オープン/.test(n))return "O";return "Z"};
 const SORD={K:0,Q:1,C:2,O:3,Z:4};
@@ -459,7 +462,7 @@ function render(){
  part("解散・買収されたチーム(ex-)",list.filter(t=>t.g==="B"),true,false,byStage);
  {const n0=main.children.length;
   part("その他 — 2026年の最高成績だけ(2027年の予選に出ていない)",list.filter(t=>t.g==="X"&&!oqStage(t.n)),false,false,byS2);
-  part("その他 — Kickoff OQ 参加",list.filter(t=>t.g==="X"&&oqStage(t.n)),false,false,byS2);
+  part("その他 — Kickoff OQ 参加",list.filter(t=>t.g==="X"&&oqStage(t.n)),false,false,byOQ);
   if(main.children.length>n0){const d=document.createElement("details");d.open=!!(q||fr||fg);const sm=document.createElement("summary");sm.textContent="その他(予選のみ)を表示 / 隠す";sm.style.cssText="cursor:pointer;margin:20px 0 8px;font-weight:600";d.append(sm);[...main.children].slice(n0).forEach(c=>d.append(c));main.append(d)}}
 
   {let j=$("jump");if(!j){j=document.createElement("nav");j.id="jump";j.className="jump";j.setAttribute("aria-label","セクションへ移動");$("msg").before(j)}
