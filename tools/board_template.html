@@ -406,7 +406,7 @@ const ab=x=>ABR.reduce((a,[f,t])=>a.split(f).join(t),x);
 /* ティア(提案A): S+ Champions・Masters / S VCTリーグ戦・Kickoff・Cups / A+ Challengers青緑・Kickoff LCQ / A QP・国別・地域別の灰色 / B+ CQ / C OQ */
 const TIF=v=>/LCQ/.test(v[1])&&!/Play-In/.test(v[1])?"A+":({c:"S+",m:"S+",v:"S",t1:"A",lq:"A+",t2:"B",t3:"C"}[v[0]]||"");const TCL={"A+":"tp","A":"ta","B":"tc","C":"td"};
 const TIS={ko:"S",lcq:"A+",qp:"A",cq:"B+",open:"B"};
-const sn=x=>x.replace(/Qualifier Playoffs/g,"QP").replace(/Open Qualifier/g,"OQ").replace(/(EU|NA|ME|NAF|TR|OCE|Brazil) Qualifier ?(\d?)/g,(m,r,n)=>ab(r)+" Q"+n+" ").replace(/Qualifier/g,"Q").replace(/ +/g," ").replace(/出場$/,"参加");
+const sn=x=>x.replace(/Qualifier Playoffs/g,"QP").replace(/Open Qualifier/g,"OQ").replace(/(EU|NA|ME|NAF|TR|OCE|Brazil) Qualifier ?(?:(\d)(?=\s))?/g,(m,r,n)=>ab(r)+" Q"+(n||"")+" ").replace(/Qualifier/g,"Q").replace(/ +/g," ").replace(/出場$/,"参加");
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g,"");
 const hid=n=>{let h=5381;for(const c of n)h=((h<<5)+h+c.codePointAt(0))>>>0;return "t"+h.toString(36)};
