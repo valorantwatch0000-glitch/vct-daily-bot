@@ -1,15 +1,5 @@
 [
  {
-  "start": "2026-12-17T10:10:00Z",
-  "ev": "Pacific Kickoff Last Chance",
-  "stage": "Upper Semifinals Main Event",
-  "a": "Kryon Esports",
-  "b": "MeatZn",
-  "live": true,
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
   "start": "2026-12-17T18:00:00Z",
   "ev": "Americas Kickoff Last Chance Qualifier",
   "stage": "Round Robin Main Event",
@@ -44,7 +34,17 @@
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Upper Final Main Event",
   "a": "Sharper Esports",
-  "b": "未定",
+  "b": "MeatZn",
+  "live": false,
+  "bo": 3,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-18T10:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Lower Round 1 Main Event",
+  "a": "Revenant XSpark",
+  "b": "Kryon Esports",
   "live": false,
   "bo": 3,
   "reg": "Pacific"
@@ -58,16 +58,6 @@
   "live": false,
   "bo": 3,
   "reg": "EMEA"
- },
- {
-  "start": "2026-12-18T10:00:00Z",
-  "ev": "Pacific Kickoff Last Chance",
-  "stage": "Lower Round 1 Main Event",
-  "a": "Revenant XSpark",
-  "b": "未定",
-  "live": false,
-  "bo": 3,
-  "reg": "Pacific"
  },
  {
   "start": "2026-12-18T13:00:00Z",
