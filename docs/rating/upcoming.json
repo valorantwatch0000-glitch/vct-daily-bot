@@ -5,7 +5,7 @@
   "stage": "Round Robin Main Event",
   "a": "YFP",
   "b": "ELEVATE",
-  "live": false,
+  "live": true,
   "bo": 3,
   "reg": "Americas"
  },
