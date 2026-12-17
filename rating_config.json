@@ -129,6 +129,48 @@
       "group": "オフシーズン",
       "stats": false,
       "offseason": true
+    },
+    {
+      "id": "3188",
+      "label": "Americas Kickoff LATAM Final",
+      "region": "Americas",
+      "tier": "A",
+      "sched_tbd": true
+    },
+    {
+      "id": "3236",
+      "label": "Pacific Kickoff Last Chance",
+      "region": "Pacific",
+      "tier": "A",
+      "sched_tbd": true
+    },
+    {
+      "id": "3180",
+      "label": "Americas Kickoff Last Chance Qualifier",
+      "region": "Americas",
+      "tier": "A",
+      "sched_tbd": true
+    },
+    {
+      "id": "3178",
+      "label": "VCT 2027 Americas Kickoff",
+      "region": "Americas",
+      "tier": "S",
+      "sched_tbd": true
+    },
+    {
+      "id": "3176",
+      "label": "VCT 2027 EMEA Kickoff",
+      "region": "EMEA",
+      "tier": "S",
+      "sched_tbd": true
+    },
+    {
+      "id": "3181",
+      "label": "VCT 2027 Pacific Kickoff",
+      "region": "Pacific",
+      "tier": "S",
+      "sched_tbd": true
     }
   ],
   "title": "VCT レート(Closed Qualifier 以降)",
@@ -381,36 +423,5 @@
     "LNG Esports"
   ],
   "offseason_factor": 0.5,
-  "predict_events": [
-    {
-      "id": "3188",
-      "label": "Americas Kickoff LATAM Final",
-      "region": "Americas"
-    },
-    {
-      "id": "3236",
-      "label": "Pacific Kickoff Last Chance",
-      "region": "Pacific"
-    },
-    {
-      "id": "3180",
-      "label": "Americas Kickoff Last Chance Qualifier",
-      "region": "Americas"
-    },
-    {
-      "id": "3178",
-      "label": "VCT 2027 Americas Kickoff",
-      "region": "Americas"
-    },
-    {
-      "id": "3176",
-      "label": "VCT 2027 EMEA Kickoff",
-      "region": "EMEA"
-    },
-    {
-      "id": "3181",
-      "label": "VCT 2027 Pacific Kickoff",
-      "region": "Pacific"
-    }
-  ]
+  "predict_events": []
 }
