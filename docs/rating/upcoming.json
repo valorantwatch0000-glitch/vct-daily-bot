@@ -1,16 +1,6 @@
 [
  {
-  "start": "2026-12-17T08:00:00Z",
-  "ev": "Pacific Kickoff Last Chance",
-  "stage": "Upper Semifinals Main Event",
-  "a": "Revenant XSpark",
-  "b": "Sharper Esports",
-  "live": true,
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
-  "start": "2026-12-17T10:00:00Z",
+  "start": "2026-12-17T10:10:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Upper Semifinals Main Event",
   "a": "Kryon Esports",
@@ -53,7 +43,7 @@
   "start": "2026-12-18T08:00:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Upper Final Main Event",
-  "a": "未定",
+  "a": "Sharper Esports",
   "b": "未定",
   "live": false,
   "bo": 3,
@@ -73,7 +63,7 @@
   "start": "2026-12-18T10:00:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Lower Round 1 Main Event",
-  "a": "未定",
+  "a": "Revenant XSpark",
   "b": "未定",
   "live": false,
   "bo": 3,
