@@ -329,6 +329,7 @@ def is_elim(stage: str, ev: dict) -> bool:
 UPCOMING: list = []
 UPC_OUT: list = []  # カレンダー同期用(docs/rating/upcoming.json)
 ALLM: list = []  # 全試合(TBD含む)。ブラケット後半の予想用
+PRED_DONE: list = []  # 予定だけの大会(Kickoff等)で終わった試合。レートには数えず、日程タブに結果として出す
 SCHED_TBD: list = []  # 片方または両方が未定(TBD)の予定(日程タブ・Googleカレンダーにだけ出す)
 
 
@@ -405,6 +406,8 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
             ALLM.append(dict(ev=ev["label"], stage=m.stage or "", a=m.a, b=m.b, start=m.start, done=bool(m.done), live=bool(m.live), sa=m.sa, sb=m.sb, href=href_))
             if not m.done and not m.live and not vb.is_tbd(m.a) and not vb.is_tbd(m.b):  # これからの試合(勝率予想用)
                 UPCOMING.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=href_))
+            if only_upcoming and m.done and m.start and not vb.is_tbd(m.a) and not vb.is_tbd(m.b) and m.sa is not None and m.sb is not None and m.sa != m.sb:
+                PRED_DONE.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, stage=m.stage or "", href=href_))
             if only_upcoming and not m.done and not m.live and m.start and (vb.is_tbd(m.a) or vb.is_tbd(m.b)):
                 SCHED_TBD.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=href_))
             if only_upcoming:
@@ -988,10 +991,10 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         m = dict(m, a=ma, b=mb)
         ta, tb = teams.get(ma), teams.get(mb)
         kl = (nkey(m["a"]), nkey(m["b"]), m["start"])
-        if not ta or not tb or kl in seen_l:
+        if kl in seen_l:
             continue
         seen_l.add(kl)
-        pa_ = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / CFG.get("predict_div", PRM["div"])))
+        pa_ = 1 / (1 + 10 ** (-(ta["rating"] - tb["rating"]) / CFG.get("predict_div", PRM["div"]))) if ta and tb else 0.5  # 表に無いチームでも試合中は出す
         lives.append(dict(ev=m["ev"], start=m["start"], a=m["a"], b=m["b"], stage=m.get("stage", ""), pa=pa_, sa=m.get("sa"), sb=m.get("sb"), href=m.get("href")))
     # ダブルエリミネーション(8チーム)のブラケットを最後(Grand Final)まで予想する。
     # まだ決まっていない枠は、入る可能性のあるチームの平均レートで予想する。
@@ -1158,6 +1161,14 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     _stg = {(int(m_["start"].timestamp()), frozenset((nkey(m_["a"]), nkey(m_["b"])))): m_["stage"] for m_ in ALLM}
     for x in recent:
         cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g=_stg.get((int(x["start"].timestamp()), frozenset((nkey(x["w"]), nkey(x["l"])))), ""), a=x["w"], b=x["l"], bo=_bo_past(x), past=1, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
+    _have_p = {(int(x["t"]), frozenset((nkey(x["a"]), nkey(x["b"])))) for x in cal_ms if x.get("past")}
+    for x in PRED_DONE:  # 予定だけの大会の終わった試合も、結果として日程に残す(消えないように)
+        t_ = int(x["start"].timestamp())
+        w_, l_ = (x["a"], x["b"]) if x["sa"] > x["sb"] else (x["b"], x["a"])
+        w_, l_ = _byk2.get(nkey(w_), w_), _byk2.get(nkey(l_), l_)
+        if (t_, frozenset((nkey(w_), nkey(l_)))) in _have_p:
+            continue
+        cal_ms.append(dict(t=t_, e=_short_ev(x["ev"]), g=x.get("stage", ""), a=w_, b=l_, bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))), past=1, live=0, r=f'{max(x["sa"], x["sb"])}-{min(x["sa"], x["sb"])}', z=_reg(x["ev"], w_, l_)))
     zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
     CAL = []  # 同じ時刻の試合も、1試合ずつ別の予定にする
     for m in sorted(cal_ms, key=lambda m: (m["t"], m["a"])):
