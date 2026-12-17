@@ -408,7 +408,7 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
                 UPCOMING.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=href_))
             if only_upcoming and m.done and m.start and not vb.is_tbd(m.a) and not vb.is_tbd(m.b) and m.sa is not None and m.sb is not None and m.sa != m.sb:
                 PRED_DONE.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=m.sa, sb=m.sb, stage=m.stage or "", href=href_))
-            if only_upcoming and not m.done and not m.live and m.start and (vb.is_tbd(m.a) or vb.is_tbd(m.b)):
+            if (only_upcoming or ev.get("sched_tbd")) and not m.done and not m.live and m.start and (vb.is_tbd(m.a) or vb.is_tbd(m.b)):
                 SCHED_TBD.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, stage=m.stage or "", href=href_))
             if only_upcoming:
                 continue
@@ -1072,7 +1072,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if n.startswith("候補"):
             return "未定(" + n.partition(": ")[2] + ")"
         return n
-    PRED_REG = {d["label"]: d["region"] for d in CFG.get("predict_events", []) if d.get("region")}
+    PRED_REG = {d["label"]: d["region"] for d in CFG.get("predict_events", []) + [e for e in CFG.get("events", []) if e.get("sched_tbd")] if d.get("region")}
     OFF_VENUE = {d["label"]: d["venue"] for d in CFG.get("event_discover", []) if d.get("venue")}  # オフシーズン大会は開催地の地域
 
     def _reg(ev_, a_, b_):
