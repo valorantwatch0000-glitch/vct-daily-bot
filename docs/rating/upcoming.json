@@ -77,6 +77,28 @@
   "reg": "Americas"
  },
  {
+  "start": "2026-12-19T01:00:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Round Robin",
+  "a": "Sentinels",
+  "b": "LOUD",
+  "live": false,
+  "ls": null,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-19T03:30:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Round Robin",
+  "a": "Fnatic",
+  "b": "100 Thieves",
+  "live": false,
+  "ls": null,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
   "start": "2026-12-19T04:00:00Z",
   "ev": "China Season 7 Finals",
   "stage": "Semifinals Playoffs",
@@ -149,6 +171,50 @@
   "live": false,
   "bo": 3,
   "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-19T20:00:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Round Robin",
+  "a": "Fnatic",
+  "b": "LOUD",
+  "live": false,
+  "ls": null,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-19T22:30:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Round Robin",
+  "a": "Sentinels",
+  "b": "Fnatic",
+  "live": false,
+  "ls": null,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-20T01:00:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Round Robin",
+  "a": "LOUD",
+  "b": "100 Thieves",
+  "live": false,
+  "ls": null,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-20T03:30:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Round Robin",
+  "a": "Sentinels",
+  "b": "100 Thieves",
+  "live": false,
+  "ls": null,
+  "bo": 3,
+  "reg": "Americas"
  },
  {
   "start": "2026-12-20T05:00:00Z",
