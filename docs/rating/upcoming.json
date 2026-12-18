@@ -8,19 +8,8 @@
   "live": true,
   "ls": [
    0,
-   0
+   1
   ],
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
-  "start": "2026-12-18T10:00:00Z",
-  "ev": "Pacific Kickoff Last Chance",
-  "stage": "Lower Round 1 Main Event",
-  "a": "Revenant XSpark",
-  "b": "Kryon Esports",
-  "live": false,
-  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -34,6 +23,17 @@
   "ls": null,
   "bo": 3,
   "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-18T11:00:00Z",
+  "ev": "Pacific Kickoff Last Chance",
+  "stage": "Lower Round 1 Main Event",
+  "a": "Revenant XSpark",
+  "b": "Kryon Esports",
+  "live": false,
+  "ls": null,
+  "bo": 3,
+  "reg": "Pacific"
  },
  {
   "start": "2026-12-18T13:00:00Z",
