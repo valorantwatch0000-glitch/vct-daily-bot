@@ -394,7 +394,7 @@ const byS2=(a,b)=>{const q=r27(a.n)-r27(b.n)||rr(a.n)-rr(b.n);if(q)return q;cons
 const oqPl=n=>{const p=(NOTE[n]||"").split(" / ").find(x=>!/^(ex-|現)|解散/.test(x)&&/Qualifier|Open/.test(x));const m=p&&p.match(/(\d+)(?:[\u2011-](\d+))?位/);return m?+m[1]+(m[2]?+m[2]/1000:0):(p&&/優勝/.test(p)?1:9999)};
 const byOQ=(a,b)=>(oqPl(a.n)-oqPl(b.n))||byS2(a,b);
 const isAca=t=>ACA.has(t.n)&&!/Qualifier Playoffs/.test(NOTE[t.n]||"");
-const stg=t=>{if(t.g==="B"||t.g==="X"||t.g==="W")return "Z";if(t.g==="P"||t.g==="S")return "K";const n=NOTE[t.n]||"";if(/Qualifier Playoffs|(^| \/ )QP/.test(n))return "Q";if(/Closed Qualifier|\bCQ\d*\b/.test(n))return "C";if(/Kickoff|Cups/.test(n))return "K";if(/Qualifier|専門部門|Open|オープン/.test(n))return "O";return "Z"};
+const stg=t=>{if(t.g==="B"||t.g==="X"||t.g==="W")return "Z";if(t.g==="P"||t.g==="S")return "K";const n=NOTE[t.n]||"";if(/Kickoff (LCQ )?進出/.test(n))return "K";if(/Qualifier Playoffs|(^| \/ )QP/.test(n))return "Q";if(/Closed Qualifier|\bCQ\d*\b/.test(n))return "C";if(/Kickoff|Cups/.test(n))return "K";if(/Qualifier|専門部門|Open|オープン/.test(n))return "O";return "Z"};
 const SORD={K:0,Q:1,C:2,O:3,Z:4};
 const SLB={K:"Kickoff 参加",Q:"Qualifier Playoffs 進出",C:"Closed Qualifier 進出",O:"Open Qualifier 参加",Z:"その他・ステージ記載なし"};
 const byStage=(a,b)=>(r27(a.n)-r27(b.n))||(SORD[stg(a)]-SORD[stg(b)])||(stg(a)==="O"&&stg(b)==="O"?oqPl(a.n)-oqPl(b.n):0)||(q27(a.n)-q27(b.n))||byS2(a,b);
@@ -490,7 +490,7 @@ function tile(t){
  {const lk=LINKS[t.n];if(lk){const r=document.createElement("div");r.className="lks";[["X",lk[0]],["YT",lk[1]]].forEach(([l,u])=>{if(!u)return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.textContent=l;a.title=t.n+" の "+(l==="X"?"X":"YouTube");r.append(a)});if(r.children.length)d.append(r)}}
  {const SR=x=>/LCQ 進出|LATAM Final/.test(x)?"lcq":/Qualifier Playoffs|^QP/.test(x)?"qp":/Closed Qualifier|\bCQ\d*\b/.test(x)?"cq":/Kickoff|Cups/.test(x)?"ko":/Qualifier|Q1|専門部門|Open|オープン/.test(x)?"open":"";
   let parts=(NOTE[t.n]||"").split(" / ").filter(Boolean),stage=null,cl="";
-  for(const p of parts){const c=SR(p);if(c&&(!stage||(c==="lcq"&&cl!=="lcq")||(cl==="open"&&c!=="open"))){stage=p;cl=c}}
+  const RK={lcq:5,ko:4,qp:3,cq:2,open:1};for(const p of parts){const c=SR(p);if(c&&(!stage||RK[c]>RK[cl])){stage=p;cl=c}}
   if(!stage&&!NOTE[t.n]&&(t.g==="P"||t.g==="S")){stage="Kickoff 参加";cl="ko"}
   const extra=parts.filter(p=>p!==stage&&!(/LATAM Final/.test(stage||"")&&/Qualifier Playoffs/.test(p)));
   const sk=document.createElement("div");sk.className="stack";
