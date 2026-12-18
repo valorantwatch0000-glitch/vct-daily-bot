@@ -5,8 +5,11 @@
   "stage": "Quarterfinals Phase 3",
   "a": "CGN Esports",
   "b": "Team Liquid",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "EMEA"
  },
