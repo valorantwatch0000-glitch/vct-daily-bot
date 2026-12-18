@@ -1,19 +1,5 @@
 [
  {
-  "start": "2026-12-18T08:00:00Z",
-  "ev": "Pacific Kickoff Last Chance",
-  "stage": "Upper Final Main Event",
-  "a": "Sharper Esports",
-  "b": "MeatZn",
-  "live": true,
-  "ls": [
-   0,
-   1
-  ],
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
   "start": "2026-12-18T10:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
@@ -21,14 +7,14 @@
   "b": "Aurora Gaming",
   "live": true,
   "ls": [
-   0,
+   1,
    0
   ],
   "bo": 3,
   "reg": "EMEA"
  },
  {
-  "start": "2026-12-18T11:00:00Z",
+  "start": "2026-12-18T11:10:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Lower Round 1 Main Event",
   "a": "Revenant XSpark",
@@ -152,7 +138,7 @@
   "start": "2026-12-19T08:00:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Lower Final Main Event",
-  "a": "未定",
+  "a": "Sharper Esports",
   "b": "未定",
   "live": false,
   "bo": 5,
@@ -248,7 +234,7 @@
   "start": "2026-12-20T08:00:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Grand Final Main Event",
-  "a": "未定",
+  "a": "MeatZn",
   "b": "未定",
   "live": false,
   "bo": 5,
