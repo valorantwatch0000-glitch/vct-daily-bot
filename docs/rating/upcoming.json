@@ -1,20 +1,6 @@
 [
  {
-  "start": "2026-12-18T15:00:00Z",
-  "ev": "オフ: Project Blender",
-  "stage": "Quarterfinals Phase 3",
-  "a": "CGN Esports",
-  "b": "Team Liquid",
-  "live": true,
-  "ls": [
-   0,
-   1
-  ],
-  "bo": 3,
-  "reg": "EMEA"
- },
- {
-  "start": "2026-12-18T18:00:00Z",
+  "start": "2026-12-18T17:20:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
   "a": "BBL Esports",
@@ -127,7 +113,7 @@
   "start": "2026-12-19T16:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Semifinals Phase 3",
-  "a": "未定",
+  "a": "Team Liquid",
   "b": "未定",
   "live": false,
   "bo": 3,
