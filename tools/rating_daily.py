@@ -1095,7 +1095,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                     if r:
                         break
         return r if r in ("Americas", "EMEA", "Pacific", "China") else "Other"
-    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))), reg=_reg(x["ev"], x["a"], x["b"]))
+    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), ls=(None if x.get("sa") is None else [x.get("sa"), x.get("sb") or 0]), bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))), reg=_reg(x["ev"], x["a"], x["b"]))
                   for x in sorted(lives + [u for u in upc if not u.get("live")], key=lambda x: x["start"])]
     _have = {(x["start"], x["a"], x["b"]) for x in UPC_OUT}
     _byk2 = {nkey(n): n for n in teams}
@@ -1157,7 +1157,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     cal_ms = []
     for x in UPC_OUT:
         t0 = dt.datetime.strptime(x["start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-        cal_ms.append(dict(t=int(t0.timestamp()), e=_short_ev(x["ev"]), g=x["stage"], a=x["a"], b=x["b"], bo=x.get("bo", 3), live=1 if x.get("live") else 0, r="", z=x.get("reg", "Other")))
+        cal_ms.append(dict(t=int(t0.timestamp()), e=_short_ev(x["ev"]), g=x["stage"], a=x["a"], b=x["b"], bo=x.get("bo", 3), live=1 if x.get("live") else 0, r="", z=x.get("reg", "Other"),
+                           mp=(min(sum(x["ls"]) + 1, {1: 1, 3: 3, 5: 5}.get(x.get("bo", 3), 5)) if x.get("live") and x.get("ls") else (1 if x.get("live") else None))))
     _stg = {(int(m_["start"].timestamp()), frozenset((nkey(m_["a"]), nkey(m_["b"])))): m_["stage"] for m_ in ALLM}
     for x in recent:
         cal_ms.append(dict(t=int(x["start"].timestamp()), e=_short_ev(x["ev"]), g=_stg.get((int(x["start"].timestamp()), frozenset((nkey(x["w"]), nkey(x["l"])))), ""), a=x["w"], b=x["l"], bo=_bo_past(x), past=1, live=0, r=re.sub(r"<[^>]+>", "", x["score"]), z=_reg(x["ev"], x["w"], x["l"])))
@@ -1172,7 +1173,16 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
     zc = {"Americas": "A", "EMEA": "E", "Pacific": "P", "China": "C", "Other": "O", "Masters": "M", "Champions": "G"}
     CAL = []  # 同じ時刻の試合も、1試合ずつ別の予定にする
     for m in sorted(cal_ms, key=lambda m: (m["t"], m["a"])):
-        dur = {1: 40, 3: 120, 5: 240}.get(m["bo"], 120)
+        dur = {1: 40, 3: 120, 5: 240}.get(m["bo"], 120)  # 予定の段階はBoで決める
+        if m.get("live") or m.get("past"):  # 試合中・試合後は、実際に行ったマップ数×45分(試合中は進行中のマップを含む)
+            mp_ = m.get("mp")
+            if mp_ is None:
+                mm = re.match(r"\s*(\d+)-(\d+)", m.get("r") or "")
+                mp_ = (int(mm.group(1)) + int(mm.group(2))) if mm else None
+                if mp_ and mp_ >= 10:
+                    mp_ = 1  # ラウンド数がスコアになっている1マップの試合
+            if mp_:
+                dur = 45 * mp_
         CAL.append(dict(s=m["t"] * 1000, d=dur, p=1 if m.get("past") else 0, z=zc[m["z"]], m=[{k_: m[k_] for k_ in ("e", "g", "a", "b", "bo", "live", "r")}]))
 
     def reg_of(x):
