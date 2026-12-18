@@ -5,8 +5,11 @@
   "stage": "Grand Final Main Event",
   "a": "YFP",
   "b": "Leones",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 5,
   "reg": "Americas"
  },
