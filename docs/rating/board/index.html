@@ -137,7 +137,7 @@ h3::after{content:"";flex:1;height:1px;background:var(--line);opacity:.6}
 #mapview .vb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #mapview .vb button{padding:5px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font:500 13px var(--f-body);cursor:pointer}
 #mapview .vb button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-.cpy{display:block;margin:2px auto 0;padding:1px 8px;font:600 10px var(--f-body);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:6px;cursor:pointer}.cpy:hover{color:var(--ink);border-color:var(--ink)}#mapsvg{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.t.sel{outline:2px solid var(--accent);outline-offset:1px}#mapsvg{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 #mapsvg .sp{fill:var(--bg)}#mapsvg .ld{fill:var(--line);stroke:var(--surface);stroke-width:.6px;vector-effect:non-scaling-stroke}
 #mapsvg .pin{cursor:pointer}#mapsvg .pin .r{fill:var(--tile);stroke:var(--accent);stroke-width:2px;vector-effect:non-scaling-stroke}
 #mapsvg .pin.ap .r{stroke-dasharray:4 3;stroke:var(--muted)}#mapsvg .pin.on .r{stroke:var(--ink);stroke-width:3.5px}
@@ -421,7 +421,7 @@ TEAMS.forEach(e=>{if(e[2]===RN0)e[2]=RN1});
 if(M26.has(RN0)){M26.delete(RN0);M26.add(RN1)}
 const T=TEAMS.map(([r,s,n,g])=>{if(g==="Q"&&(!(NOTE[n]||INV[n]||M26.has(n)||RES[n])||oqOnly(n)))g="X";if((g==="Q"||g==="D"||g==="C"||g==="N")&&!RES[n]&&!INV[n]&&!/ex-|現|Playoffs|Closed|\bCQ\d*\b|Kickoff|Cups|解散/.test(NOTE[n]||""))g="X";if(g!=="P"&&g!=="S"&&(g==="B"||g==="W"||!played(n)))g="X";return {r,s,n,g,id:hid(n===RN1?RN0:n),k:norm(n)}});
 const byKey=new Map();T.forEach(t=>{if(!byKey.has(t.k))byKey.set(t.k,t)});
-let logos={}, col=null, assets=null, canUp=false, pending=null;
+let logos={}, col=null, assets=null, canUp=false, pending=null, selT=null, hovT=null;
 function say(t){const m=$("msg");m.textContent=t;m.hidden=!t}
 const oqStage=n=>{const p=(NOTE[n]||"").split(" / ").filter(x=>!/^(ex-|現)|解散/.test(x)&&/Qualifier|Open|Playoffs|\bCQ\d*\b|Kickoff|LCQ/.test(x));return p.length>0&&p.every(x=>/Qualifier|Open/.test(x)&&!/Playoffs|Closed|\bCQ\d*\b|Kickoff|LCQ/.test(x))};
 /* 「その他」のうち、2026年の結果がない(未出場)か OQ だけで、ロゴがないチームは表示しない。ロゴの読み込み前は隔さない */
@@ -480,11 +480,11 @@ function tile(t){
  const L=logos[t.id];
  const d=document.createElement("div");d.className="t"+(L?" has have":"");
  const b=document.createElement("button");b.className="pic";b.type="button";b.setAttribute("aria-label",t.n+"のロゴを選ぶ");
- if(L){const i=document.createElement("img");i.alt=t.n;i.draggable=true;i.loading="lazy";i.decoding="async";i.src=L.url;let tried=false;i.onerror=async()=>{if(tried){say("ロゴの画像を表示できませんでした: "+t.n+" ("+L.url+")");return}tried=true;try{const r=await fetch(L.url);if(!r.ok)throw 0;i.src=URL.createObjectURL(await r.blob())}catch(e){say("ロゴの画像を表示できませんでした: "+t.n+" ("+L.url+")")}};b.append(i)}
+ if(L){const i=document.createElement("img");i.alt=t.n;i.loading="lazy";i.decoding="async";i.src=L.url;let tried=false;i.onerror=async()=>{if(tried){say("ロゴの画像を表示できませんでした: "+t.n+" ("+L.url+")");return}tried=true;try{const r=await fetch(L.url);if(!r.ok)throw 0;i.src=URL.createObjectURL(await r.blob())}catch(e){say("ロゴの画像を表示できませんでした: "+t.n+" ("+L.url+")")}};b.append(i)}
  else{const s=document.createElement("span");s.textContent=t.n.replace(/[^A-Za-z0-9\u00c0-\uffff ]/g,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";{const ws=t.n.split(" ").map(w=>w.replace(/[^A-Za-z0-9]/g,"")).filter(Boolean);s.textContent=!ws.length?"?":ws.length===1?ws[0].slice(0,4):ws.slice(0,4).map(w=>w[0]).join("").toUpperCase();if(AB[t.n])s.textContent=AB[t.n];if(AB[t.n])s.textContent=AB[t.n];s.style.fontSize=s.textContent.length>=4?"15px":s.textContent.length===3?"18px":"20px"}b.append(s);const p=document.createElement("div");p.className="plus";p.textContent="+ ロゴ";const w=document.createElement("div");w.append(s,p);b.textContent="";b.append(w)}
- b.onclick=()=>{if(!canUp){say("ロゴを追加できるのは、編集権限のある人だけです。");return}pending=t;$("one").value="";$("one").click()};
+ b.onclick=()=>{if(!canUp){say("ロゴを追加できるのは、編集権限のある人だけです。");return}if(selT!==t){selT=t;document.querySelectorAll(".t.sel").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");say(t.n+" を選択中。ネットで画像をコピーして、Ctrl+V(Macは⌘V)で貼り付けるとロゴになります。ファイルから選ぶ場合は、もう一度このタイルをクリックしてください。");return}pending=t;$("one").value="";$("one").click()};
+ d.addEventListener("mouseenter",()=>{hovT=t});d.addEventListener("mouseleave",()=>{if(hovT===t)hovT=null});if(selT&&selT.id===t.id)d.classList.add("sel");
  d.append(b);
- if(L){const cb=document.createElement("button");cb.type="button";cb.className="cpy";cb.textContent="コピー";cb.title=t.n+" のロゴをコピー(貼り付けで保存できます)";cb.onclick=async e=>{e.stopPropagation();const old=cb.textContent;try{const r=await fetch(L.url);if(!r.ok)throw 0;const bl=await r.blob();const png=bl.type==="image/png"?bl:await new Promise((ok,ng)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);c.toBlob(x=>x?ok(x):ng(),"image/png")};im.onerror=ng;im.src=URL.createObjectURL(bl)});await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);cb.textContent="コピーした";}catch(err){try{const r=await fetch(L.url);const bl=await r.blob();const u=URL.createObjectURL(bl);const a=document.createElement("a");a.href=u;a.download=t.n.replace(/[^\w\u00c0-\uffff .-]/g,"")+".png";document.body.append(a);a.click();a.remove();cb.textContent="保存した"}catch(e2){cb.textContent="失敗"}}setTimeout(()=>cb.textContent=old,1500)};d.append(cb)}
  const n=document.createElement("div");n.className="nm";n.textContent=t.n;d.append(n);
  const tg=document.createElement("div");tg.className="tag";tg.textContent=GN[t.g]+(L&&L.dark?" · ダーク版":"");tg.title=GN[t.g]+" · "+t.s;d.append(tg);
  {const lk=LINKS[t.n];if(lk){const r=document.createElement("div");r.className="lks";[["X",lk[0]],["YT",lk[1]]].forEach(([l,u])=>{if(!u)return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.textContent=l;a.title=t.n+" の "+(l==="X"?"X":"YouTube");r.append(a)});if(r.children.length)d.append(r)}}
@@ -514,6 +514,7 @@ async function put(t,f,dark){
  }catch(e){say(t.n+": 保存できませんでした("+(e&&e.code||e&&e.message||"error")+")");return false}
 }
 async function unset(t){try{await col.doc(t.id).delete()}catch(e){say("外せませんでした")}}
+document.addEventListener("paste",async e=>{const tg=e.target;if(tg&&/^(INPUT|TEXTAREA)$/.test(tg.tagName)||tg&&tg.isContentEditable)return;const t=hovT||selT;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.kind==="file"&&x.type.startsWith("image/"));if(!it)return;e.preventDefault();if(!canUp){say("ロゴを追加できるのは、編集権限のある人だけです。");return}if(!t){say("貼り付けるチームのタイルを、先にクリックして選んでください。");return}const bl=it.getAsFile();if(!bl){say("画像を読み取れませんでした。");return}let dark=false;try{const im=await createImageBitmap(bl);const c=document.createElement("canvas");c.width=64;c.height=64;const x=c.getContext("2d");x.drawImage(im,0,0,64,64);const d=x.getImageData(0,0,64,64).data;let sum=0,n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>40){sum+=d[i]*.299+d[i+1]*.587+d[i+2]*.114;n++}}dark=n>0&&sum/n>215}catch(e2){}const f=new File([bl],"paste.png",{type:bl.type||"image/png"});if(await put(t,f,dark))say(t.n+" のロゴを貼り付けで保存しました。")});
 $("one").onchange=async e=>{const f=e.target.files[0];if(f&&pending){if(await put(pending,f))say(pending.n+" のロゴを保存しました。")}pending=null};
 $("bulkbtn").onclick=()=>{if(!canUp){say("ロゴを追加できるのは、編集権限のある人だけです。");return}$("bulk").value="";$("bulk").click()};
 $("bulk").onchange=async e=>{
