@@ -6,6 +6,7 @@
   "a": "Sharper Esports",
   "b": "MeatZn",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -16,6 +17,7 @@
   "a": "Revenant XSpark",
   "b": "Kryon Esports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -26,6 +28,7 @@
   "a": "FUT Esports",
   "b": "Aurora Gaming",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -36,6 +39,7 @@
   "a": "Eintracht Frankfurt",
   "b": "Mandatory",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -46,6 +50,7 @@
   "a": "CGN Esports",
   "b": "Team Liquid",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -56,6 +61,7 @@
   "a": "BBL Esports",
   "b": "Gentle Mates",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -66,6 +72,7 @@
   "a": "YFP",
   "b": "Leones",
   "live": false,
+  "ls": null,
   "bo": 5,
   "reg": "Americas"
  },
@@ -76,6 +83,7 @@
   "a": "Any Questions Gaming",
   "b": "Unsettled Resentment",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "China"
  },
@@ -86,6 +94,7 @@
   "a": "Nongshim RedForce",
   "b": "Rex Regum Qeon",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -96,6 +105,7 @@
   "a": "A Team",
   "b": "Victory No Limits Gaming",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "China"
  },
@@ -106,6 +116,7 @@
   "a": "Gen.G",
   "b": "QT DIG∞",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -146,6 +157,7 @@
   "a": "Gen.G",
   "b": "Rex Regum Qeon",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -156,6 +168,7 @@
   "a": "Nongshim RedForce",
   "b": "QT DIG∞",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -196,6 +209,7 @@
   "a": "QT DIG∞",
   "b": "Gen.G",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -206,6 +220,7 @@
   "a": "ZETA DIVISION",
   "b": "Crazy Raccoon",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -216,6 +231,7 @@
   "a": "Rex Regum Qeon",
   "b": "GAM Esports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
@@ -276,6 +292,7 @@
   "a": "Mix My Miks",
   "b": "Gentle Mates",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -286,6 +303,7 @@
   "a": "Mandatory",
   "b": "Galatasaray Esports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -296,6 +314,7 @@
   "a": "LEVIATÁN",
   "b": "MIBR",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Americas"
  },
@@ -306,6 +325,7 @@
   "a": "9z Globant",
   "b": "2Game Esports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Americas"
  },
@@ -336,6 +356,7 @@
   "a": "Team Heretics",
   "b": "Barça eSports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -346,6 +367,7 @@
   "a": "Fnatic",
   "b": "BBL Esports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
@@ -366,6 +388,7 @@
   "a": "Shopify Rebellion Black",
   "b": "Sentinels",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Americas"
  },
