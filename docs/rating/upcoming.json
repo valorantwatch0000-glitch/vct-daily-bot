@@ -1,15 +1,5 @@
 [
  {
-  "start": "2026-12-18T00:20:00Z",
-  "ev": "Americas Kickoff Last Chance Qualifier",
-  "stage": "Round Robin Main Event",
-  "a": "Leones",
-  "b": "ELEVATE",
-  "live": true,
-  "bo": 3,
-  "reg": "Americas"
- },
- {
   "start": "2026-12-18T08:00:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Upper Final Main Event",
@@ -64,7 +54,7 @@
   "ev": "Americas Kickoff Last Chance Qualifier",
   "stage": "Grand Final Main Event",
   "a": "YFP",
-  "b": "未定",
+  "b": "Leones",
   "live": false,
   "bo": 5,
   "reg": "Americas"
