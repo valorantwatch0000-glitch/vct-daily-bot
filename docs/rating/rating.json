@@ -882,20 +882,6 @@
   "region_adj": 32.2
  },
  {
-  "team": "Revenant XSpark",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 9835.8,
-  "rating": 10032.9,
-  "w": 4,
-  "l": 1,
-  "mw": 9,
-  "ml": 4,
-  "games": 5,
-  "region": "South Asia QP",
-  "region_adj": -70.1
- },
- {
   "team": "MeatZn",
   "event": "Oceania QP",
   "source": "players",
@@ -978,6 +964,20 @@
   "games": 7,
   "region": "NA QP",
   "region_adj": 139.0
+ },
+ {
+  "team": "Revenant XSpark",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 9835.8,
+  "rating": 9971.8,
+  "w": 4,
+  "l": 2,
+  "mw": 9,
+  "ml": 6,
+  "games": 6,
+  "region": "South Asia QP",
+  "region_adj": -70.1
  },
  {
   "team": "Natus Vincere Junior",
@@ -1118,6 +1118,20 @@
   "games": 3,
   "region": "SEA QP",
   "region_adj": 9.6
+ },
+ {
+  "team": "Kryon Esports",
+  "event": "South Asia QP",
+  "source": "players",
+  "init": 9832.2,
+  "rating": 9909.8,
+  "w": 5,
+  "l": 3,
+  "mw": 13,
+  "ml": 9,
+  "games": 8,
+  "region": "South Asia QP",
+  "region_adj": -70.1
  },
  {
   "team": "Joblife",
@@ -1370,20 +1384,6 @@
   "games": 4,
   "region": "Japan QP",
   "region_adj": 7.6
- },
- {
-  "team": "Kryon Esports",
-  "event": "South Asia QP",
-  "source": "players",
-  "init": 9832.2,
-  "rating": 9848.7,
-  "w": 4,
-  "l": 3,
-  "mw": 11,
-  "ml": 9,
-  "games": 7,
-  "region": "South Asia QP",
-  "region_adj": -70.1
  },
  {
   "team": "Masterclass",

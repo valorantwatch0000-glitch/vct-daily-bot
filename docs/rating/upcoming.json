@@ -1,19 +1,5 @@
 [
  {
-  "start": "2026-12-18T11:05:00Z",
-  "ev": "Pacific Kickoff Last Chance",
-  "stage": "Lower Round 1 Main Event",
-  "a": "Revenant XSpark",
-  "b": "Kryon Esports",
-  "live": true,
-  "ls": [
-   0,
-   2
-  ],
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
   "start": "2026-12-18T12:25:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
@@ -21,7 +7,7 @@
   "b": "Mandatory",
   "live": true,
   "ls": [
-   0,
+   1,
    0
   ],
   "bo": 3,
@@ -131,8 +117,9 @@
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Lower Final Main Event",
   "a": "Sharper Esports",
-  "b": "未定",
+  "b": "Kryon Esports",
   "live": false,
+  "ls": null,
   "bo": 5,
   "reg": "Pacific"
  },
