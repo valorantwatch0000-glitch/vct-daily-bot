@@ -891,7 +891,7 @@ tb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)
 var dm=document.getElementById('dm'),db=dm.querySelector('.db');function cl(){dm.hidden=true;document.body.style.overflow=''}
 dm.addEventListener('click',function(e){if(e.target===dm||e.target.classList.contains('dx0'))cl()});document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 document.querySelectorAll('#t tbody tr').forEach(function(r){r.style.cursor='pointer';r.addEventListener('click',function(){var h=window.TD[r.dataset.n];if(!h)return;db.innerHTML='<button class="dx0">×</button>'+h.replace('@@LOGO@@',r.querySelector('.tm').firstElementChild.outerHTML);dm.hidden=false;document.body.style.overflow='hidden';db.scrollTop=0})});
-var h=(location.hash||'').slice(1);if(['rank','pred','cal','rec','board'].indexOf(h)>=0)show(h)})();
+var h=(location.hash||'').slice(1);show(['rank','pred','cal','rec','board'].indexOf(h)>=0?h:'cal')})();
 """
 
 
@@ -1198,7 +1198,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
 <div class="kicker">VALORANT DAILY RATING</div><h1>{H.escape(CFG['title'])}</h1>
 <p class="clk"><span id="clk">--:--:--</span> JST</p>
 <p class="sub">データ更新: {now.astimezone(JST).replace(minute=now.astimezone(JST).minute // (15 if FAST else 30) * (15 if FAST else 30), second=0, microsecond=0):%Y-%m-%d %H:%M} JST({"予選(QP/OQ)の日は15分ごと" if FAST else "30分ごと・毎時00分と30分"}) ・ {len(order)} チーム ・ 終了 {len(log)} 試合</p>
-<div class="tabs" id="tabs"><button class="on" data-tab="rank">ランキング</button><button data-tab="pred">勝率予想</button><button data-tab="cal">日程</button><button data-tab="rec">試合結果</button><button data-tab="board">ロゴボード</button></div>
+<div class="tabs" id="tabs"><button class="on" data-tab="cal">日程</button><button data-tab="pred">勝率予想</button><button data-tab="rec">試合結果</button><button data-tab="rank">ランキング</button><button data-tab="board">ロゴボード</button></div>
 <div class="tp" id="tp-rank">
 <div class="bar" id="rg"><input id="q" type="search" placeholder="チーム名で検索">{btn}</div><div class="bar" id="subs"></div>
 <div class="sc"><table id="t"><thead><tr><th>順位</th><th>変動(今週)</th><th class="l">チーム</th><th class="opt l">2026最高結果</th><th class="opt l">2027 Kickoff</th><th>ポイント</th><th>増減(今週)</th><th>勝敗</th><th class="opt">マップ</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
