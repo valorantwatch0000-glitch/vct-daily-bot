@@ -672,6 +672,20 @@
   "region_adj": 7.6
  },
  {
+  "team": "Eintracht Frankfurt",
+  "event": "EU QP",
+  "source": "players",
+  "init": 9813.9,
+  "rating": 10179.1,
+  "w": 6,
+  "l": 3,
+  "mw": 13,
+  "ml": 9,
+  "games": 9,
+  "region": "EU QP",
+  "region_adj": 32.2
+ },
+ {
   "team": "ELEVATE",
   "event": "Brazil QP",
   "source": "players",
@@ -684,20 +698,6 @@
   "games": 10,
   "region": "Brazil QP",
   "region_adj": 93.5
- },
- {
-  "team": "Eintracht Frankfurt",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9813.9,
-  "rating": 10156.1,
-  "w": 5,
-  "l": 3,
-  "mw": 11,
-  "ml": 9,
-  "games": 8,
-  "region": "EU QP",
-  "region_adj": 32.2
  },
  {
   "team": "Trace Esports",
@@ -1428,20 +1428,6 @@
   "region_adj": 4.5
  },
  {
-  "team": "Mandatory",
-  "event": "EU QP",
-  "source": "players",
-  "init": 9911.4,
-  "rating": 9832.3,
-  "w": 5,
-  "l": 2,
-  "mw": 11,
-  "ml": 8,
-  "games": 7,
-  "region": "EU QP",
-  "region_adj": 32.2
- },
- {
   "team": "BRASIL2002",
   "event": "Brazil QP",
   "source": "players",
@@ -1510,6 +1496,20 @@
   "games": 3,
   "region": "Brazil QP",
   "region_adj": 93.5
+ },
+ {
+  "team": "Mandatory",
+  "event": "EU QP",
+  "source": "players",
+  "init": 9911.4,
+  "rating": 9809.3,
+  "w": 5,
+  "l": 3,
+  "mw": 11,
+  "ml": 10,
+  "games": 8,
+  "region": "EU QP",
+  "region_adj": 32.2
  },
  {
   "team": "UCAM Esports Club",

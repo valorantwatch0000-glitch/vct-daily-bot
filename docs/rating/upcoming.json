@@ -1,20 +1,6 @@
 [
  {
-  "start": "2026-12-18T12:25:00Z",
-  "ev": "オフ: Project Blender",
-  "stage": "Quarterfinals Phase 3",
-  "a": "Eintracht Frankfurt",
-  "b": "Mandatory",
-  "live": true,
-  "ls": [
-   1,
-   0
-  ],
-  "bo": 3,
-  "reg": "EMEA"
- },
- {
-  "start": "2026-12-18T16:00:00Z",
+  "start": "2026-12-18T15:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
   "a": "CGN Esports",
@@ -25,7 +11,7 @@
   "reg": "EMEA"
  },
  {
-  "start": "2026-12-18T19:00:00Z",
+  "start": "2026-12-18T18:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
   "a": "BBL Esports",
@@ -127,9 +113,10 @@
   "start": "2026-12-19T13:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Semifinals Phase 3",
-  "a": "未定",
+  "a": "Eintracht Frankfurt",
   "b": "FUT Esports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "EMEA"
  },
