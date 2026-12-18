@@ -5,8 +5,11 @@
   "stage": "Quarterfinals Phase 3",
   "a": "BBL Esports",
   "b": "Gentle Mates",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "EMEA"
  },
