@@ -1091,7 +1091,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         return n
     PRED_REG = {d["label"]: d["region"] for d in CFG.get("predict_events", []) + [e for e in CFG.get("events", []) if e.get("sched_tbd")] if d.get("region")}
     PRED_REG.update({e["label"]: e["venue"] for e in CFG.get("manual_events", []) if e.get("venue")})
-    OFF_VENUE = {d["label"]: d["venue"] for d in CFG.get("event_discover", []) if d.get("venue")}  # オフシーズン大会は開催地の地域
+    OFF_VENUE = {d["label"]: d["venue"] for d in CFG.get("event_discover", []) + CFG.get("events", []) if d.get("venue")}  # オフシーズン大会は開催地の地域
 
     def _reg(ev_, a_, b_):
         base = re.sub(r"\s*[\[×敗].*$", "", ev_)
