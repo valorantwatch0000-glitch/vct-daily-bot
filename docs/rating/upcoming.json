@@ -14,13 +14,16 @@
   "reg": "EMEA"
  },
  {
-  "start": "2026-12-18T11:10:00Z",
+  "start": "2026-12-18T11:05:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Lower Round 1 Main Event",
   "a": "Revenant XSpark",
   "b": "Kryon Esports",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Pacific"
  },
