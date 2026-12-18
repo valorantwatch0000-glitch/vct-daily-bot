@@ -50,16 +50,6 @@
   "reg": "EMEA"
  },
  {
-  "start": "2026-12-18T18:00:00Z",
-  "ev": "Americas Kickoff Last Chance Qualifier",
-  "stage": "Grand Final Main Event",
-  "a": "YFP",
-  "b": "Leones",
-  "live": false,
-  "bo": 5,
-  "reg": "Americas"
- },
- {
   "start": "2026-12-18T19:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Quarterfinals Phase 3",
@@ -68,6 +58,16 @@
   "live": false,
   "bo": 3,
   "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-18T20:00:00Z",
+  "ev": "Americas Kickoff Last Chance Qualifier",
+  "stage": "Grand Final Main Event",
+  "a": "YFP",
+  "b": "Leones",
+  "live": false,
+  "bo": 5,
+  "reg": "Americas"
  },
  {
   "start": "2026-12-19T04:00:00Z",
