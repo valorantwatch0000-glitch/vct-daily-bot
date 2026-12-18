@@ -16,7 +16,7 @@
  {
   "start": "2026-12-19T01:00:00Z",
   "ev": "オフ: Sen City Classic",
-  "stage": "Round Robin",
+  "stage": "Day 1 Main Event",
   "a": "Sentinels",
   "b": "LOUD",
   "live": false,
@@ -27,7 +27,7 @@
  {
   "start": "2026-12-19T03:30:00Z",
   "ev": "オフ: Sen City Classic",
-  "stage": "Round Robin",
+  "stage": "Day 1 Main Event",
   "a": "Fnatic",
   "b": "100 Thieves",
   "live": false,
@@ -115,7 +115,7 @@
  {
   "start": "2026-12-19T20:00:00Z",
   "ev": "オフ: Sen City Classic",
-  "stage": "Round Robin",
+  "stage": "Day 2 Main Event",
   "a": "Fnatic",
   "b": "LOUD",
   "live": false,
@@ -126,7 +126,7 @@
  {
   "start": "2026-12-19T22:30:00Z",
   "ev": "オフ: Sen City Classic",
-  "stage": "Round Robin",
+  "stage": "Day 2 Main Event",
   "a": "Sentinels",
   "b": "Fnatic",
   "live": false,
@@ -137,7 +137,7 @@
  {
   "start": "2026-12-20T01:00:00Z",
   "ev": "オフ: Sen City Classic",
-  "stage": "Round Robin",
+  "stage": "Day 2 Main Event",
   "a": "LOUD",
   "b": "100 Thieves",
   "live": false,
@@ -148,7 +148,7 @@
  {
   "start": "2026-12-20T03:30:00Z",
   "ev": "オフ: Sen City Classic",
-  "stage": "Round Robin",
+  "stage": "Day 2 Main Event",
   "a": "Sentinels",
   "b": "100 Thieves",
   "live": false,
@@ -197,6 +197,26 @@
   "live": false,
   "bo": 5,
   "reg": "EMEA"
+ },
+ {
+  "start": "2026-12-21T00:00:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Semifinals Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Americas"
+ },
+ {
+  "start": "2026-12-21T02:30:00Z",
+  "ev": "オフ: Sen City Classic",
+  "stage": "Grand Final Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Americas"
  },
  {
   "start": "2027-01-03T20:00:00Z",
