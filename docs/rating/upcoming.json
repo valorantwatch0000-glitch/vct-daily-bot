@@ -19,8 +19,11 @@
   "stage": "Quarterfinals Phase 3",
   "a": "FUT Esports",
   "b": "Aurora Gaming",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "EMEA"
  },
