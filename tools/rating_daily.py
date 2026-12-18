@@ -424,6 +424,22 @@ def fetch_matches(cfg: dict, only_upcoming: bool = False) -> tuple[list, list]:
                 out.append(dict(ev=ev["label"], start=m.start, a=m.a, b=m.b, sa=sa, sb=sb, rounds=rd, wt=tier_weight(ev), tier=ev.get("tier", ""), elim=is_elim(m.stage, ev)))
                 n += 1
         notes.append(f"{ev['label']}: 終了 {n} 試合")
+    if cfg is CFG and not only_upcoming:
+        # VLRに載らない大会(設定 manual_events)。日程は手入力、結果(sa/sb)を足せばレートにも反映(オフシーズン扱い=0.5倍、ボードのチーム同士のみ)
+        for me in cfg.get("manual_events", []):
+            n = 0
+            evx = dict(me, offseason=True)
+            for m in me.get("matches", []):
+                st = dt.datetime.fromisoformat(m["start"].replace("Z", "+00:00"))
+                if "sa" in m and "sb" in m:
+                    if on_board(m["a"]) and on_board(m["b"]):
+                        out.append(dict(ev=me["label"], start=st, a=m["a"], b=m["b"], sa=m["sa"], sb=m["sb"], rounds=m.get("rounds"), wt=tier_weight(evx), tier="", elim=False))
+                        n += 1
+                    ALLM.append(dict(ev=me["label"], stage=m.get("stage", ""), a=m["a"], b=m["b"], start=st, done=True, live=False, sa=m["sa"], sb=m["sb"], href=None))
+                else:
+                    UPCOMING.append(dict(ev=me["label"], start=st, a=m["a"], b=m["b"], stage=m.get("stage", ""), href=None, bo=m.get("bo")))
+                    ALLM.append(dict(ev=me["label"], stage=m.get("stage", ""), a=m["a"], b=m["b"], start=st, done=False, live=False, sa=None, sb=None, href=None))
+            notes.append(f"{me['label']}(手入力): 終了 {n} 試合")
     return out, notes
 
 
@@ -1074,6 +1090,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             return "未定(" + n.partition(": ")[2] + ")"
         return n
     PRED_REG = {d["label"]: d["region"] for d in CFG.get("predict_events", []) + [e for e in CFG.get("events", []) if e.get("sched_tbd")] if d.get("region")}
+    PRED_REG.update({e["label"]: e["venue"] for e in CFG.get("manual_events", []) if e.get("venue")})
     OFF_VENUE = {d["label"]: d["venue"] for d in CFG.get("event_discover", []) if d.get("venue")}  # オフシーズン大会は開催地の地域
 
     def _reg(ev_, a_, b_):
@@ -1096,7 +1113,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                     if r:
                         break
         return r if r in ("Americas", "EMEA", "Pacific", "China") else "Other"
-    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), ls=(None if x.get("sa") is None else [x.get("sa"), x.get("sb") or 0]), bo=(fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))), reg=_reg(x["ev"], x["a"], x["b"]))
+    UPC_OUT[:] = [dict(start=x["start"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), ev=x["ev"], stage=x.get("stage", ""), a=_cal_name(x["a"]), b=_cal_name(x["b"]), live=bool(x.get("live")) or any(x is l for l in lives), ls=(None if x.get("sa") is None else [x.get("sa"), x.get("sb") or 0]), bo=(x.get("bo") or fetch_bo(x.get("href")) or bo_guess(x.get("stage", ""))), reg=_reg(x["ev"], x["a"], x["b"]))
                   for x in sorted(lives + [u for u in upc if not u.get("live")], key=lambda x: x["start"])]
     _have = {(x["start"], x["a"], x["b"]) for x in UPC_OUT}
     _byk2 = {nkey(n): n for n in teams}

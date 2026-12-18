@@ -423,5 +423,58 @@
     "LNG Esports"
   ],
   "offseason_factor": 0.5,
-  "predict_events": []
+  "predict_events": [],
+  "manual_events": [
+    {
+      "label": "オフ: Sen City Classic",
+      "region": "オフシーズン",
+      "group": "オフシーズン",
+      "venue": "Americas",
+      "tier": "",
+      "matches": [
+        {
+          "start": "2026-12-19T01:00:00Z",
+          "a": "Sentinels",
+          "b": "LOUD",
+          "stage": "Round Robin",
+          "bo": 3
+        },
+        {
+          "start": "2026-12-19T03:30:00Z",
+          "a": "Fnatic",
+          "b": "100 Thieves",
+          "stage": "Round Robin",
+          "bo": 3
+        },
+        {
+          "start": "2026-12-19T20:00:00Z",
+          "a": "Fnatic",
+          "b": "LOUD",
+          "stage": "Round Robin",
+          "bo": 3
+        },
+        {
+          "start": "2026-12-19T22:30:00Z",
+          "a": "Sentinels",
+          "b": "Fnatic",
+          "stage": "Round Robin",
+          "bo": 3
+        },
+        {
+          "start": "2026-12-20T01:00:00Z",
+          "a": "LOUD",
+          "b": "100 Thieves",
+          "stage": "Round Robin",
+          "bo": 3
+        },
+        {
+          "start": "2026-12-20T03:30:00Z",
+          "a": "Sentinels",
+          "b": "100 Thieves",
+          "stage": "Round Robin",
+          "bo": 3
+        }
+      ]
+    }
+  ]
 }
