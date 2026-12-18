@@ -5,8 +5,11 @@
   "stage": "Upper Final Main Event",
   "a": "Sharper Esports",
   "b": "MeatZn",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Pacific"
  },
