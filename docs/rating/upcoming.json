@@ -8,7 +8,7 @@
   "live": true,
   "ls": [
    0,
-   0
+   1
   ],
   "bo": 3,
   "reg": "Pacific"
@@ -19,8 +19,11 @@
   "stage": "Quarterfinals Phase 3",
   "a": "Eintracht Frankfurt",
   "b": "Mandatory",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "EMEA"
  },
