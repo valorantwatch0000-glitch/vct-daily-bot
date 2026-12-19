@@ -1,19 +1,5 @@
 [
  {
-  "start": "2026-12-19T07:35:00Z",
-  "ev": "China Season 7 Finals",
-  "stage": "Semifinals Playoffs",
-  "a": "A Team",
-  "b": "Victory No Limits Gaming",
-  "live": true,
-  "ls": [
-   1,
-   1
-  ],
-  "bo": 3,
-  "reg": "China"
- },
- {
   "start": "2026-12-19T08:00:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Lower Final Main Event",
@@ -106,6 +92,17 @@
   "ls": null,
   "bo": 3,
   "reg": "Americas"
+ },
+ {
+  "start": "2026-12-20T05:00:00Z",
+  "ev": "China Season 7 Finals",
+  "stage": "Grand Final Playoffs",
+  "a": "Any Questions Gaming",
+  "b": "A Team",
+  "live": false,
+  "ls": null,
+  "bo": 5,
+  "reg": "China"
  },
  {
   "start": "2026-12-20T05:00:00Z",
