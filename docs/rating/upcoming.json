@@ -7,7 +7,7 @@
   "b": "Victory No Limits Gaming",
   "live": true,
   "ls": [
-   0,
+   1,
    0
   ],
   "bo": 3,
@@ -22,7 +22,7 @@
   "live": true,
   "ls": [
    0,
-   0
+   1
   ],
   "bo": 5,
   "reg": "Pacific"
@@ -33,8 +33,11 @@
   "stage": "Day 1 Main Event",
   "a": "Gen.G",
   "b": "QT DIG∞",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Pacific"
  },
