@@ -1,26 +1,15 @@
 [
  {
-  "start": "2026-12-19T01:00:00Z",
-  "ev": "オフ: Sen City Classic",
-  "stage": "Day 1 Main Event",
-  "a": "Sentinels",
-  "b": "LOUD",
-  "live": true,
-  "ls": [
-   1,
-   1
-  ],
-  "bo": 3,
-  "reg": "Americas"
- },
- {
   "start": "2026-12-19T05:00:00Z",
   "ev": "China Season 7 Finals",
   "stage": "Semifinals Playoffs",
   "a": "Any Questions Gaming",
   "b": "Unsettled Resentment",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "China"
  },
@@ -30,19 +19,25 @@
   "stage": "Day 1 Main Event",
   "a": "Nongshim RedForce",
   "b": "Rex Regum Qeon",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Pacific"
  },
  {
-  "start": "2026-12-19T05:00:00Z",
+  "start": "2026-12-19T05:20:00Z",
   "ev": "オフ: Sen City Classic",
   "stage": "Day 1 Main Event",
   "a": "Fnatic",
   "b": "100 Thieves",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Americas"
  },

@@ -1,6 +1,6 @@
 {
  "100 Thieves": {
-  "prior": 10949.0,
+  "prior": 10948.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -15,7 +15,7 @@
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11035.1,
+  "prior": 11035.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -40,7 +40,7 @@
   "source": "kickoff"
  },
  "All Gamers": {
-  "prior": 10959.3,
+  "prior": 10959.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -100,7 +100,7 @@
   "source": "kickoff"
  },
  "Karmine Corp": {
-  "prior": 10875.1,
+  "prior": 10875.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -145,12 +145,12 @@
   "source": "kickoff"
  },
  "ZETA DIVISION": {
-  "prior": 10765.3,
+  "prior": 10765.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gen.G": {
-  "prior": 10938.6,
+  "prior": 10938.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -160,7 +160,7 @@
   "source": "kickoff"
  },
  "FULL SENSE": {
-  "prior": 10808.7,
+  "prior": 10808.6,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
