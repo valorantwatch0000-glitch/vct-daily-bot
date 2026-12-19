@@ -617,7 +617,7 @@ def board_kickoff(team: str) -> str:
     parts = [p for p in note.split(" / ") if p]
     stage, cl = None, ""
     for p in parts:
-        c = "lcq" if re.search(r"LCQ 進出|LATAM Final", p) else "qp" if re.match(r"QP", p) else "oq" if re.match(r"OQ", p) else "cq" if re.match(r"CQ", p) else "ko" if re.search(r"Kickoff|Cups", p) else ""
+        c = "lcq" if re.search(r"LCQ (進出|\d+位)|LATAM Final", p) else "qp" if re.match(r"QP", p) else "oq" if re.match(r"OQ", p) else "cq" if re.match(r"CQ", p) else "ko" if re.search(r"Kickoff|Cups", p) else ""
         PRI = {"": 0, "oq": 1, "cq": 2, "qp": 3, "lcq": 4, "ko": 5}  # 複数あれば一番上の段階(Kickoff進出 > LCQ進出 > QP > CQ > OQ)を使う
         if c and (not stage or PRI[c] > PRI[cl]):
             stage, cl = p, c
