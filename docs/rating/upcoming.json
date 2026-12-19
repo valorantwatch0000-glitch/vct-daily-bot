@@ -5,8 +5,11 @@
   "stage": "Day 2 Main Event",
   "a": "Fnatic",
   "b": "LOUD",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Americas"
  },
