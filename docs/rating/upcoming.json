@@ -1,12 +1,15 @@
 [
  {
-  "start": "2026-12-19T16:00:00Z",
+  "start": "2026-12-19T15:30:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Semifinals Phase 3",
   "a": "Team Liquid",
   "b": "Gentle Mates",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "EMEA"
  },
