@@ -1,19 +1,5 @@
 [
  {
-  "start": "2026-12-19T13:00:00Z",
-  "ev": "オフ: Project Blender",
-  "stage": "Semifinals Phase 3",
-  "a": "Eintracht Frankfurt",
-  "b": "FUT Esports",
-  "live": true,
-  "ls": [
-   1,
-   0
-  ],
-  "bo": 3,
-  "reg": "EMEA"
- },
- {
   "start": "2026-12-19T16:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Semifinals Phase 3",
@@ -117,7 +103,7 @@
   "ev": "オフ: Project Blender",
   "stage": "Grand Final Phase 3",
   "a": "未定",
-  "b": "未定",
+  "b": "Eintracht Frankfurt",
   "live": false,
   "bo": 5,
   "reg": "EMEA"
