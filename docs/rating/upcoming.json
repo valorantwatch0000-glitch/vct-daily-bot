@@ -1,26 +1,15 @@
 [
  {
-  "start": "2026-12-19T20:00:00Z",
-  "ev": "オフ: Sen City Classic",
-  "stage": "Day 2 Main Event",
-  "a": "Fnatic",
-  "b": "LOUD",
-  "live": true,
-  "ls": [
-   1,
-   1
-  ],
-  "bo": 3,
-  "reg": "Americas"
- },
- {
   "start": "2026-12-19T23:30:00Z",
   "ev": "オフ: Sen City Classic",
   "stage": "Day 2 Main Event",
   "a": "Sentinels",
   "b": "Fnatic",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Americas"
  },
