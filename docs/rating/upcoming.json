@@ -5,8 +5,11 @@
   "stage": "Day 1 Main Event",
   "a": "Sentinels",
   "b": "LOUD",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Americas"
  },
