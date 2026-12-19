@@ -7,7 +7,7 @@
   "b": "Unsettled Resentment",
   "live": true,
   "ls": [
-   0,
+   1,
    0
   ],
   "bo": 3,
@@ -22,7 +22,7 @@
   "live": true,
   "ls": [
    1,
-   0
+   1
   ],
   "bo": 3,
   "reg": "Pacific"
@@ -36,7 +36,7 @@
   "live": true,
   "ls": [
    0,
-   0
+   1
   ],
   "bo": 3,
   "reg": "Americas"
