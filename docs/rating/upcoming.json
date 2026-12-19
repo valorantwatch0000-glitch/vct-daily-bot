@@ -1,20 +1,6 @@
 [
  {
   "start": "2026-12-19T05:00:00Z",
-  "ev": "China Season 7 Finals",
-  "stage": "Semifinals Playoffs",
-  "a": "Any Questions Gaming",
-  "b": "Unsettled Resentment",
-  "live": true,
-  "ls": [
-   1,
-   0
-  ],
-  "bo": 3,
-  "reg": "China"
- },
- {
-  "start": "2026-12-19T05:00:00Z",
   "ev": "オフ: Gwangju Esports Series Asia",
   "stage": "Day 1 Main Event",
   "a": "Nongshim RedForce",
@@ -42,7 +28,7 @@
   "reg": "Americas"
  },
  {
-  "start": "2026-12-19T08:00:00Z",
+  "start": "2026-12-19T07:35:00Z",
   "ev": "China Season 7 Finals",
   "stage": "Semifinals Playoffs",
   "a": "A Team",
@@ -54,17 +40,6 @@
  },
  {
   "start": "2026-12-19T08:00:00Z",
-  "ev": "オフ: Gwangju Esports Series Asia",
-  "stage": "Day 1 Main Event",
-  "a": "Gen.G",
-  "b": "QT DIG∞",
-  "live": false,
-  "ls": null,
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
-  "start": "2026-12-19T08:00:00Z",
   "ev": "Pacific Kickoff Last Chance",
   "stage": "Lower Final Main Event",
   "a": "Sharper Esports",
@@ -72,6 +47,17 @@
   "live": false,
   "ls": null,
   "bo": 5,
+  "reg": "Pacific"
+ },
+ {
+  "start": "2026-12-19T08:10:00Z",
+  "ev": "オフ: Gwangju Esports Series Asia",
+  "stage": "Day 1 Main Event",
+  "a": "Gen.G",
+  "b": "QT DIG∞",
+  "live": false,
+  "ls": null,
+  "bo": 3,
   "reg": "Pacific"
  },
  {

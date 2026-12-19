@@ -686,6 +686,20 @@
   "region_adj": 7.6
  },
  {
+  "team": "Any Questions Gaming",
+  "event": "China Season 7 Finals",
+  "source": "players",
+  "init": 9849.9,
+  "rating": 10161.5,
+  "w": 19,
+  "l": 3,
+  "mw": 40,
+  "ml": 13,
+  "games": 22,
+  "region": "China",
+  "region_adj": -251.3
+ },
+ {
   "team": "ELEVATE",
   "event": "Brazil QP",
   "source": "players",
@@ -710,20 +724,6 @@
   "mw": 0,
   "ml": 8,
   "games": 6,
-  "region": "China",
-  "region_adj": -251.3
- },
- {
-  "team": "Any Questions Gaming",
-  "event": "China Season 7 Finals",
-  "source": "players",
-  "init": 9849.9,
-  "rating": 10146.9,
-  "w": 18,
-  "l": 3,
-  "mw": 38,
-  "ml": 13,
-  "games": 21,
   "region": "China",
   "region_adj": -251.3
  },
@@ -1008,20 +1008,6 @@
   "region_adj": 9.6
  },
  {
-  "team": "Unsettled Resentment",
-  "event": "China Season 7 Finals",
-  "source": "players",
-  "init": 9987.6,
-  "rating": 9958.4,
-  "w": 16,
-  "l": 6,
-  "mw": 32,
-  "ml": 24,
-  "games": 22,
-  "region": "China",
-  "region_adj": -251.3
- },
- {
   "team": "Young Gaming",
   "event": "China Split Omega Pro",
   "source": "players",
@@ -1074,6 +1060,20 @@
   "mw": 17,
   "ml": 12,
   "games": 12,
+  "region": "China",
+  "region_adj": -251.3
+ },
+ {
+  "team": "Unsettled Resentment",
+  "event": "China Season 7 Finals",
+  "source": "players",
+  "init": 9987.6,
+  "rating": 9943.7,
+  "w": 16,
+  "l": 7,
+  "mw": 32,
+  "ml": 26,
+  "games": 23,
   "region": "China",
   "region_adj": -251.3
  },
