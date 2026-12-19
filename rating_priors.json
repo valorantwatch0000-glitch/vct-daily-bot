@@ -1,6 +1,6 @@
 {
  "100 Thieves": {
-  "prior": 10948.9,
+  "prior": 10949.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -10,12 +10,12 @@
   "source": "kickoff"
  },
  "NRG": {
-  "prior": 10860.6,
+  "prior": 10860.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11036.2,
+  "prior": 11035.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -40,7 +40,7 @@
   "source": "kickoff"
  },
  "All Gamers": {
-  "prior": 10959.2,
+  "prior": 10959.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -100,17 +100,17 @@
   "source": "kickoff"
  },
  "Karmine Corp": {
-  "prior": 10875.0,
+  "prior": 10875.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Team Heretics": {
-  "prior": 10932.3,
+  "prior": 10932.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Team Liquid": {
-  "prior": 10955.1,
+  "prior": 10955.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -120,7 +120,7 @@
   "source": "kickoff"
  },
  "BBL Esports": {
-  "prior": 10809.8,
+  "prior": 10809.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -135,7 +135,7 @@
   "source": "kickoff"
  },
  "Rex Regum Qeon": {
-  "prior": 10914.1,
+  "prior": 10914.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -145,12 +145,12 @@
   "source": "kickoff"
  },
  "ZETA DIVISION": {
-  "prior": 10765.2,
+  "prior": 10765.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gen.G": {
-  "prior": 10938.5,
+  "prior": 10938.6,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -160,7 +160,7 @@
   "source": "kickoff"
  },
  "FULL SENSE": {
-  "prior": 10808.6,
+  "prior": 10808.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },

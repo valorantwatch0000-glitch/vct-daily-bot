@@ -1,14 +1,14 @@
 ﻿rank,team,event,rating,initial,wins,losses,map_wins,map_losses
 1,LEVIATÁN,Kickoff直接(2026選手成績),11400,10945,7,0,11,2
-2,Sentinels,Kickoff直接(2026選手成績),11130,10950,3,2,7,4
+2,Sentinels,Kickoff直接(2026選手成績),11129,10949,3,2,7,4
 3,G2 Esports,Kickoff直接(2026選手成績),11095,10898,5,2,9,7
 4,Fnatic,Kickoff直接(2026選手成績),11089,10869,7,1,17,5
 5,MIBR,Kickoff直接,10940,10804,0,0,0,0
 6,KRÜ Esports,Kickoff直接,10940,10804,0,0,0,0
-7,LOUD,Kickoff直接(2026選手成績),10930,10789,4,2,7,5
-8,Team Liquid,Kickoff直接(2026選手成績),10930,10869,1,0,2,0
+7,Team Liquid,Kickoff直接(2026選手成績),10930,10869,1,0,2,0
+8,LOUD,Kickoff直接(2026選手成績),10930,10789,4,2,7,5
 9,Paper Rex,Kickoff直接(2026選手成績),10923,10913,0,0,0,0
-10,NRG,Kickoff直接(2026選手成績),10920,10774,0,0,0,0
+10,NRG,Kickoff直接(2026選手成績),10920,10775,0,0,0,0
 11,Team Vitality,Kickoff直接(2026選手成績),10914,10788,3,3,5,5
 12,Team Heretics,Kickoff直接(2026選手成績),10890,10846,0,0,0,0
 13,Gentle Mates,Kickoff直接(2026選手成績),10888,10816,1,0,2,0
@@ -20,7 +20,7 @@
 19,Rex Regum Qeon,Kickoff直接(2026選手成績),10799,10828,0,0,0,0
 20,GAM Esports,Kickoff直接,10775,10804,0,0,0,0
 21,Gen.G,Kickoff直接(2026選手成績),10772,10852,2,3,2,3
-22,FULL SENSE,Kickoff直接(2026選手成績),10732,10722,0,0,0,0
+22,FULL SENSE,Kickoff直接(2026選手成績),10732,10723,0,0,0,0
 23,BBL Esports,Kickoff直接(2026選手成績),10688,10724,0,1,0,2
 24,T1,Kickoff直接(2026選手成績),10645,10836,1,3,3,7
 25,ZETA DIVISION,Kickoff直接(2026選手成績),10611,10679,2,3,4,6
@@ -85,7 +85,7 @@
 84,SIGN Esports,South Asia QP,9898,9812,2,2,5,4
 85,Chivas Esports,LATAM North QP,9893,9928,2,3,5,6
 86,Maryville University,NA QP,9890,9869,1,2,2,4
-87,Murash Gaming,Japan QP,9888,9806,3,2,6,6
+87,Murash Gaming,Japan QP,9889,9806,3,2,6,6
 88,Mix My Miks,MENA QP,9886,9798,3,0,6,3
 89,Arashi,Brazil QP,9885,9899,1,2,3,4
 90,F9 EICAR,EU QP,9884,9829,4,3,9,9
