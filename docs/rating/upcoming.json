@@ -5,8 +5,11 @@
   "stage": "Semifinals Phase 3",
   "a": "Eintracht Frankfurt",
   "b": "FUT Esports",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "EMEA"
  },
