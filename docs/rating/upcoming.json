@@ -1,19 +1,5 @@
 [
  {
-  "start": "2026-12-19T15:30:00Z",
-  "ev": "オフ: Project Blender",
-  "stage": "Semifinals Phase 3",
-  "a": "Team Liquid",
-  "b": "Gentle Mates",
-  "live": true,
-  "ls": [
-   1,
-   1
-  ],
-  "bo": 3,
-  "reg": "EMEA"
- },
- {
   "start": "2026-12-19T20:00:00Z",
   "ev": "オフ: Sen City Classic",
   "stage": "Day 2 Main Event",
@@ -105,9 +91,10 @@
   "start": "2026-12-20T16:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Grand Final Phase 3",
-  "a": "未定",
+  "a": "Gentle Mates",
   "b": "Eintracht Frankfurt",
   "live": false,
+  "ls": null,
   "bo": 5,
   "reg": "EMEA"
  },
