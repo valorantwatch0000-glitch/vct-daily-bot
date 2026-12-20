@@ -8,7 +8,7 @@
   "live": true,
   "ls": [
    0,
-   0
+   1
   ],
   "bo": 3,
   "reg": "Americas"
@@ -19,8 +19,11 @@
   "stage": "Grand Final Playoffs",
   "a": "Any Questions Gaming",
   "b": "A Team",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 5,
   "reg": "China"
  },
@@ -30,8 +33,11 @@
   "stage": "Day 2 Main Event",
   "a": "Gen.G",
   "b": "Rex Regum Qeon",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Pacific"
  },
