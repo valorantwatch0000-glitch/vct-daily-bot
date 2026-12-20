@@ -21,20 +21,23 @@
   "b": "Rex Regum Qeon",
   "live": true,
   "ls": [
-   0,
+   1,
    0
   ],
   "bo": 3,
   "reg": "Pacific"
  },
  {
-  "start": "2026-12-20T06:30:00Z",
+  "start": "2026-12-20T06:05:00Z",
   "ev": "オフ: Sen City Classic",
   "stage": "Day 2 Main Event",
   "a": "Sentinels",
   "b": "100 Thieves",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 3,
   "reg": "Americas"
  },
