@@ -45,6 +45,16 @@ jobs:
           GCAL_SA_JSON: ${{ secrets.GCAL_SA_JSON }}
           GCAL_CALENDAR_ID: ${{ secrets.GCAL_CALENDAR_ID }}
         run: python tools/gcal_sync.py
+      - name: Notify match starts to Discord
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python tools/discord_notify.py
+          git config user.name "vct-daily-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add discord_notified.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Discord notified" && git pull --rebase -q && git push)
       - uses: actions/upload-artifact@v4
         with:
           name: rating-page
