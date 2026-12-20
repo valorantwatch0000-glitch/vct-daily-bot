@@ -1,33 +1,5 @@
 [
  {
-  "start": "2026-12-20T08:00:00Z",
-  "ev": "Pacific Kickoff Last Chance",
-  "stage": "Grand Final Main Event",
-  "a": "MeatZn",
-  "b": "Sharper Esports",
-  "live": true,
-  "ls": [
-   0,
-   2
-  ],
-  "bo": 5,
-  "reg": "Pacific"
- },
- {
-  "start": "2026-12-20T08:35:00Z",
-  "ev": "オフ: Gwangju Esports Series Asia",
-  "stage": "Day 2 Main Event",
-  "a": "Nongshim RedForce",
-  "b": "QT DIG∞",
-  "live": true,
-  "ls": [
-   1,
-   0
-  ],
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
   "start": "2026-12-20T16:00:00Z",
   "ev": "オフ: Project Blender",
   "stage": "Grand Final Phase 3",
@@ -96,9 +68,10 @@
   "start": "2027-01-12T13:00:00Z",
   "ev": "VCT 2027 Pacific Kickoff",
   "stage": "Upper Round 1 Main Event",
-  "a": "未定",
+  "a": "Sharper Esports",
   "b": "Xipto Esports",
   "live": false,
+  "ls": null,
   "bo": 3,
   "reg": "Pacific"
  },
