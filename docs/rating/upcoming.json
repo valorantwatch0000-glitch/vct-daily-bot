@@ -5,8 +5,11 @@
   "stage": "Grand Final Phase 3",
   "a": "Gentle Mates",
   "b": "Eintracht Frankfurt",
-  "live": false,
-  "ls": null,
+  "live": true,
+  "ls": [
+   0,
+   0
+  ],
   "bo": 5,
   "reg": "EMEA"
  },
