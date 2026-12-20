@@ -7,7 +7,7 @@
   "b": "A Team",
   "live": true,
   "ls": [
-   0,
+   1,
    0
   ],
   "bo": 5,
@@ -36,7 +36,7 @@
   "live": true,
   "ls": [
    0,
-   0
+   1
   ],
   "bo": 3,
   "reg": "Americas"
