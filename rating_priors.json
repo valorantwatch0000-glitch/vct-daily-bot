@@ -1,6 +1,6 @@
 {
  "100 Thieves": {
-  "prior": 10955.1,
+  "prior": 10955.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -15,12 +15,12 @@
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11043.5,
+  "prior": 11044.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "LOUD": {
-  "prior": 10881.0,
+  "prior": 10880.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -55,7 +55,7 @@
   "source": "kickoff"
  },
  "JD Gaming": {
-  "prior": 10902.9,
+  "prior": 10902.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -70,7 +70,7 @@
   "source": "kickoff"
  },
  "Weibo Gaming": {
-  "prior": 10751.8,
+  "prior": 10751.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -90,17 +90,17 @@
   "source": "kickoff"
  },
  "Fnatic": {
-  "prior": 10961.2,
+  "prior": 10961.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gentle Mates": {
-  "prior": 10908.2,
+  "prior": 10908.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Karmine Corp": {
-  "prior": 10881.2,
+  "prior": 10881.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -115,7 +115,7 @@
   "source": "kickoff"
  },
  "Team Vitality": {
-  "prior": 10880.6,
+  "prior": 10880.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -130,7 +130,7 @@
   "source": "kickoff"
  },
  "Paper Rex": {
-  "prior": 11005.5,
+  "prior": 11005.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -155,7 +155,7 @@
   "source": "kickoff"
  },
  "T1": {
-  "prior": 10927.9,
+  "prior": 10927.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
