@@ -7,7 +7,7 @@
   "b": "A Team",
   "live": true,
   "ls": [
-   1,
+   2,
    0
   ],
   "bo": 5,
@@ -22,24 +22,10 @@
   "live": true,
   "ls": [
    1,
-   0
-  ],
-  "bo": 3,
-  "reg": "Pacific"
- },
- {
-  "start": "2026-12-20T06:05:00Z",
-  "ev": "オフ: Sen City Classic",
-  "stage": "Day 2 Main Event",
-  "a": "Sentinels",
-  "b": "100 Thieves",
-  "live": true,
-  "ls": [
-   0,
    1
   ],
   "bo": 3,
-  "reg": "Americas"
+  "reg": "Pacific"
  },
  {
   "start": "2026-12-20T08:00:00Z",
@@ -88,16 +74,6 @@
   "start": "2026-12-21T02:30:00Z",
   "ev": "オフ: Sen City Classic",
   "stage": "Grand Final Main Event",
-  "a": "未定",
-  "b": "未定",
-  "live": false,
-  "bo": 3,
-  "reg": "Americas"
- },
- {
-  "start": "2027-01-03T20:00:00Z",
-  "ev": "VCT 2027 Americas Kickoff",
-  "stage": "Lower Round 4 Main Event",
   "a": "未定",
   "b": "未定",
   "live": false,
@@ -924,6 +900,16 @@
   "live": false,
   "bo": 3,
   "reg": "EMEA"
+ },
+ {
+  "start": "2027-02-03T20:00:00Z",
+  "ev": "VCT 2027 Americas Kickoff",
+  "stage": "Lower Round 4 Main Event",
+  "a": "未定",
+  "b": "未定",
+  "live": false,
+  "bo": 3,
+  "reg": "Americas"
  },
  {
   "start": "2027-02-04T16:00:00Z",

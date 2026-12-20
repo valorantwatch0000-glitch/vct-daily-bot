@@ -15,7 +15,7 @@
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11044.2,
+  "prior": 11043.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -90,12 +90,12 @@
   "source": "kickoff"
  },
  "Fnatic": {
-  "prior": 10961.1,
+  "prior": 10961.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gentle Mates": {
-  "prior": 10908.1,
+  "prior": 10908.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -130,7 +130,7 @@
   "source": "kickoff"
  },
  "Paper Rex": {
-  "prior": 11005.4,
+  "prior": 11005.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -155,7 +155,7 @@
   "source": "kickoff"
  },
  "T1": {
-  "prior": 10927.8,
+  "prior": 10927.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
