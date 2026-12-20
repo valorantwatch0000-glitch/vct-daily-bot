@@ -32,7 +32,7 @@
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
   "init": 10862.5,
-  "rating": 11102.3,
+  "rating": 11102.4,
   "w": 4,
   "l": 3,
   "mw": 9,
@@ -45,21 +45,21 @@
   "team": "Sentinels",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10951.1,
-  "rating": 11083.6,
+  "init": 10952.0,
+  "rating": 11084.3,
   "w": 5,
   "l": 3,
   "mw": 11,
   "ml": 8,
   "games": 8,
   "region": "Americas",
-  "region_adj": 122.3
+  "region_adj": 122.2
  },
  {
   "team": "Fnatic",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10868.6,
+  "init": 10868.5,
   "rating": 11034.5,
   "w": 8,
   "l": 3,
@@ -74,7 +74,7 @@
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
   "init": 10774.2,
-  "rating": 10988.2,
+  "rating": 10988.3,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -87,8 +87,8 @@
   "team": "Paper Rex",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10912.9,
-  "rating": 10956.7,
+  "init": 10912.8,
+  "rating": 10956.6,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -129,8 +129,8 @@
   "team": "Gentle Mates",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10815.6,
-  "rating": 10924.7,
+  "init": 10815.5,
+  "rating": 10924.6,
   "w": 3,
   "l": 0,
   "mw": 7,
@@ -144,14 +144,14 @@
   "event": "Kickoff直接",
   "source": "kickoff",
   "init": 10797.3,
-  "rating": 10919.6,
+  "rating": 10919.5,
   "w": 0,
   "l": 0,
   "mw": 0,
   "ml": 0,
   "games": 0,
   "region": "Americas",
-  "region_adj": 122.3
+  "region_adj": 122.2
  },
  {
   "team": "Team Heretics",
@@ -172,14 +172,14 @@
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
   "init": 10757.8,
-  "rating": 10880.1,
+  "rating": 10880.0,
   "w": 0,
   "l": 0,
   "mw": 0,
   "ml": 0,
   "games": 0,
   "region": "Americas",
-  "region_adj": 122.3
+  "region_adj": 122.2
  },
  {
   "team": "All Gamers",
@@ -221,7 +221,7 @@
   "ml": 11,
   "games": 9,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Crazy Raccoon",
@@ -325,8 +325,8 @@
   "team": "T1",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10835.3,
-  "rating": 10665.3,
+  "init": 10835.2,
+  "rating": 10665.2,
   "w": 1,
   "l": 3,
   "mw": 3,
@@ -340,7 +340,7 @@
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
   "init": 10678.8,
-  "rating": 10606.8,
+  "rating": 10606.9,
   "w": 2,
   "l": 3,
   "mw": 4,
@@ -424,14 +424,14 @@
   "event": "Brazil QP",
   "source": "players",
   "init": 9850.1,
-  "rating": 10536.0,
+  "rating": 10536.1,
   "w": 6,
   "l": 0,
   "mw": 13,
   "ml": 3,
   "games": 6,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Leones",
@@ -452,7 +452,7 @@
   "event": "Kickoff直接",
   "source": "kickoff",
   "init": 10797.3,
-  "rating": 10504.2,
+  "rating": 10504.1,
   "w": 0,
   "l": 1,
   "mw": 0,
@@ -522,7 +522,7 @@
   "event": "Türkiye QP",
   "source": "players",
   "init": 9804.8,
-  "rating": 10426.7,
+  "rating": 10426.6,
   "w": 6,
   "l": 0,
   "mw": 12,
@@ -535,8 +535,8 @@
   "team": "Weibo Gaming",
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff",
-  "init": 10659.2,
-  "rating": 10407.9,
+  "init": 10659.1,
+  "rating": 10407.8,
   "w": 0,
   "l": 0,
   "mw": 0,
@@ -662,7 +662,7 @@
   "event": "China Season 7 Finals",
   "source": "players",
   "init": 9843.0,
-  "rating": 10174.2,
+  "rating": 10174.1,
   "w": 20,
   "l": 3,
   "mw": 43,
@@ -725,7 +725,7 @@
   "ml": 14,
   "games": 10,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "QT DIG∞",
@@ -851,7 +851,7 @@
   "ml": 4,
   "games": 3,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Team Solid",
@@ -865,7 +865,7 @@
   "ml": 7,
   "games": 6,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Enterprise Esports",
@@ -900,7 +900,7 @@
   "event": "NA QP",
   "source": "players",
   "init": 9752.3,
-  "rating": 10044.0,
+  "rating": 10044.1,
   "w": 4,
   "l": 3,
   "mw": 9,
@@ -921,7 +921,7 @@
   "ml": 4,
   "games": 4,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "MIR",
@@ -1159,7 +1159,7 @@
   "ml": 8,
   "games": 8,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Masterclass",
@@ -1320,7 +1320,7 @@
   "event": "NA QP",
   "source": "players",
   "init": 9822.7,
-  "rating": 9855.4,
+  "rating": 9855.5,
   "w": 1,
   "l": 2,
   "mw": 2,
@@ -1348,14 +1348,14 @@
   "event": "Brazil QP",
   "source": "players",
   "init": 9892.1,
-  "rating": 9848.8,
+  "rating": 9848.9,
   "w": 1,
   "l": 2,
   "mw": 3,
   "ml": 4,
   "games": 3,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "QoR",
@@ -1439,7 +1439,7 @@
   "ml": 6,
   "games": 5,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "STREAMER ARENA",
@@ -1544,7 +1544,7 @@
   "event": "NA QP",
   "source": "players",
   "init": 9807.9,
-  "rating": 9819.3,
+  "rating": 9819.4,
   "w": 0,
   "l": 2,
   "mw": 1,
@@ -1593,7 +1593,7 @@
   "ml": 7,
   "games": 5,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "WIP Esports",
@@ -1628,7 +1628,7 @@
   "event": "SEA QP",
   "source": "players",
   "init": 9825.2,
-  "rating": 9775.2,
+  "rating": 9775.1,
   "w": 2,
   "l": 2,
   "mw": 5,
@@ -1649,7 +1649,7 @@
   "ml": 5,
   "games": 3,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "GodLike Esports",
@@ -1712,7 +1712,7 @@
   "event": "EU QP",
   "source": "players",
   "init": 9871.0,
-  "rating": 9738.1,
+  "rating": 9738.0,
   "w": 0,
   "l": 4,
   "mw": 3,
@@ -1733,7 +1733,7 @@
   "ml": 4,
   "games": 3,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "GANGUE",
@@ -1747,7 +1747,7 @@
   "ml": 4,
   "games": 2,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Second E-sport Club",
@@ -1859,7 +1859,7 @@
   "ml": 9,
   "games": 6,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "DMY",
@@ -1957,7 +1957,7 @@
   "ml": 4,
   "games": 2,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Wolves Esports",
@@ -2006,14 +2006,14 @@
   "event": "Brazil QP",
   "source": "players",
   "init": 9798.2,
-  "rating": 9653.1,
+  "rating": 9653.2,
   "w": 0,
   "l": 2,
   "mw": 1,
   "ml": 4,
   "games": 2,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Dplus Esports",
@@ -2132,14 +2132,14 @@
   "event": "Brazil QP",
   "source": "players",
   "init": 9778.2,
-  "rating": 9596.7,
+  "rating": 9596.8,
   "w": 0,
   "l": 2,
   "mw": 0,
   "ml": 4,
   "games": 2,
   "region": "Brazil QP",
-  "region_adj": 63.6
+  "region_adj": 63.7
  },
  {
   "team": "Xunjing Esports",
@@ -2384,7 +2384,7 @@
   "event": "China Season 7 Finals",
   "source": "provisional",
   "init": 9907.4,
-  "rating": 9388.6,
+  "rating": 9388.5,
   "w": 0,
   "l": 3,
   "mw": 0,
