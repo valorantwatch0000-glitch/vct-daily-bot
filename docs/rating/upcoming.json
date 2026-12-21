@@ -1,14 +1,14 @@
 [
  {
-  "start": "2026-12-20T20:00:00Z",
+  "start": "2026-12-20T23:30:00Z",
   "ev": "オフ: Sen City Classic",
-  "stage": "Semifinals Main Event",
-  "a": "Sentinels",
+  "stage": "Grand Final Main Event",
+  "a": "100 Thieves",
   "b": "Fnatic",
   "live": true,
   "ls": [
-   1,
-   1
+   0,
+   0
   ],
   "bo": 3,
   "reg": "Americas"
