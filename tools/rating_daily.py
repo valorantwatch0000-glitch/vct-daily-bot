@@ -1199,7 +1199,10 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                 mp_ = (int(mm.group(1)) + int(mm.group(2))) if mm else None
                 if mp_ and mp_ >= 10:
                     mp_ = 1  # ラウンド数がスコアになっている1マップの試合
-            if mp_:
+            if m.get("live"):  # 試合中は、Boの長さ・進行中のマップ数・経過時間(+次の更新までの余裕)のうち一番長いものにする(試合中なのに枠が終わってしまわないように)
+                el_ = (dt.datetime.now(dt.timezone.utc).timestamp() - m["t"]) / 60
+                dur = int(min(max(dur, 45 * (mp_ or 1), el_ + 45), 480))
+            elif mp_:
                 dur = 45 * mp_
         CAL.append(dict(s=m["t"] * 1000, d=dur, p=1 if m.get("past") else 0, z=zc[m["z"]], m=[{k_: m[k_] for k_ in ("e", "g", "a", "b", "bo", "live", "r")}]))
 
