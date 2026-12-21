@@ -1,19 +1,5 @@
 [
  {
-  "start": "2026-12-20T23:30:00Z",
-  "ev": "オフ: Sen City Classic",
-  "stage": "Grand Final Main Event",
-  "a": "100 Thieves",
-  "b": "Fnatic",
-  "live": true,
-  "ls": [
-   1,
-   0
-  ],
-  "bo": 3,
-  "reg": "Americas"
- },
- {
   "start": "2027-01-11T10:00:00Z",
   "ev": "VCT 2027 Pacific Kickoff",
   "stage": "Upper Round 1 Main Event",
