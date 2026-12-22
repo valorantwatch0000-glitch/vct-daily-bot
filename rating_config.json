@@ -347,7 +347,7 @@
     ],
     "budget_sec": 1500
   },
-  "recompute_players": true,
+  "recompute_players": false,
   "event_discover": [
     {
       "pattern": "Split Omega.{0,5}Pro Division|Season 7.{0,5}Pro",
