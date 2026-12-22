@@ -1033,6 +1033,14 @@
   "type": "image/png",
   "url": "/_blob/1e24ece1dd42d7eb6ac22faeb3f99102"
  },
+ "t1kah4l1": {
+  "assetId": "2714c6f05094c2b3b683ec33502732c6",
+  "dark": false,
+  "file": "MengXing_Gaming.png",
+  "team": "MengXing Gaming",
+  "type": "image/png",
+  "url": "/_blob/2714c6f05094c2b3b683ec33502732c6"
+ },
  "t1khjtud": {
   "assetId": "7764cd60c3442f603994403ea5e2fc04",
   "dark": false,
@@ -1731,6 +1739,14 @@
   "type": "image/png",
   "url": "/_blob/d8ab8062a690c69ae649967920bd93d4"
  },
+ "t376dtb": {
+  "assetId": "477916de5ad4f32615c6cab3cced302c",
+  "dark": false,
+  "file": "DMY.png",
+  "team": "DMY",
+  "type": "image/png",
+  "url": "/_blob/477916de5ad4f32615c6cab3cced302c"
+ },
  "t376flb": {
   "assetId": "3c096adccbd9ebc453df14c2b30ac7b3",
   "dark": false,
@@ -1746,6 +1762,14 @@
   "team": "FRG",
   "type": "image/png",
   "url": "/_blob/327ef700c65dc987cd9fc9505b5852ee"
+ },
+ "t376j4e": {
+  "assetId": "7b260d2949f2555cf52e8d5bd48c27d6",
+  "dark": false,
+  "file": "JXG.png",
+  "team": "JXG",
+  "type": "image/png",
+  "url": "/_blob/7b260d2949f2555cf52e8d5bd48c27d6"
  },
  "t376kcr": {
   "assetId": "e466fcca4bbce0bf2bcf7d0d79d3463b",
@@ -3398,6 +3422,14 @@
   "team": "Rival Esports",
   "type": "image/png",
   "url": "/_blob/96b9078be1e7a2b7f5304cf2f6909af0"
+ },
+ "tutx9jd": {
+  "assetId": "9d56b1cf2db9333b80b79d492c784420",
+  "dark": false,
+  "file": "Happy_Vegetable_Gaming.png",
+  "team": "Happy Vegetable Gaming",
+  "type": "image/png",
+  "url": "/_blob/9d56b1cf2db9333b80b79d492c784420"
  },
  "tutyjzn": {
   "assetId": "95f7f5573f3962dd97e1d8191cc90adb",
