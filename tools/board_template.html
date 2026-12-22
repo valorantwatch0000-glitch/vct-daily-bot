@@ -510,7 +510,7 @@ function tile(t){
   if(RES2[t.n]){sk.append(mk(RES2[t.n]));k2=true}
   if(y.ko){sk.append(my(y.ko,"Kickoff"));k2=true}
   if(stage){const nt=document.createElement("div");nt.className="note "+cl;const cab=t.r==="CN"&&(cl==="qp"||cl==="open");if(cab)nt.classList.add("tab");nt.textContent=(cab?"A/B ":TIS[cl]?TIS[cl]+" ":"")+(cab&&cl==="open"?sn(stage).replace(/\bOQ\b/g,"PQ"):sn(stage));sk.append(nt);k2=true}
-  else if(t.g==="X"&&!k2){const nt=document.createElement("div");nt.className="note none";nt.textContent="2027 Kickoff 未出場";nt.title="2027年のKickoff(OQ含む)に出ていない";sk.append(nt);k2=true}
+  else if(t.g==="X"&&!k2){const nt=document.createElement("div");nt.className="note none";nt.textContent="Kickoff 未出場";nt.title="2027年のKickoff(OQ含む)に出ていない";sk.append(nt);k2=true}
   if(!k2)sk.append(ph());
   /* 行3・4: 2027年 Cups 1 / Cups 2 */
   [["c1","Cup 1"],["c2","Cup 2"]].forEach(([k,lb])=>sk.append(y[k]?my(y[k],lb):(()=>{const e=document.createElement("div");e.className="note none";e.textContent=lb+" 未開催";e.title="2027年 "+lb+" はまだ開催されていません";return e})()))}
