@@ -1495,7 +1495,7 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
         return notes + ["Kickoff: 2026選手統計なし(全チーム QP全勝相当)"]
     mean = sum(r * n for r, n in stat.values()) / sum(n for _, n in stat.values())
     links = {}
-    for eid in list(ko.get("events", [])) + list(ko.get("link_events", [])):  # 2026イベントのチーム一覧からチームページを引く
+    for eid in list(ko.get("events", [])) + list(ko.get("link_events", [])) + [e["id"] for e in cfg.get("events", []) if not e.get("offseason")]:  # 2026イベントのチーム一覧からチームページを引く
         try:
             eh = BeautifulSoup(vb.fetch_html(vb.event_url(eid).replace("/matches", "")), "html.parser")
             for a in eh.select("a.event-team-name"):
@@ -1512,7 +1512,12 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
         except Exception:  # noqa: BLE001
             continue
     vals = {}
-    for team in ko["teams"]:
+    kteams = list(ko["teams"])
+    uni = []  # Kickoff 以外(QP・CQ側)で選手成績から作った初期値のチーム: Kickoff直接と同じ式・同じ平均・同じ底上げで作り直す(1回だけ)
+    if cfg.get("unify_players"):
+        kn = {nkey(t) for t in kteams}
+        uni = [t for t, v in priors.items() if v.get("source") == "players" and not v.get("unified") and nkey(t) not in kn]
+    for team in kteams + uni:
         href = links.get(nkey(team))
         if not href:
             notes.append(f"Kickoff: {team} VLRチームページ不明(QP全勝相当)")
@@ -1550,9 +1555,20 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
         vals[team] = (cfg["params"]["init"] + (tr_ - mean) * sp["scale"], len(got), sum(n for _, n in got), len(ids) >= 5 and len(got) == 5)
     if vals:
         # 平均のそろえ方は成績が取れた全チームで計算し、反映するのは5人そろったチームだけ
-        shift = base - statistics.mean(v[0] for v in vals.values())
+        shift = base - statistics.mean(v[0] for t, v in vals.items() if t in ko["teams"])  # 底上げは Kickoff 直接の平均でそろえ、QP・CQ側にも同じ値を足す
         have = {nkey(t): t for t in priors}
+        for team in uni:
+            if team in vals and vals[team][3]:
+                v, k, rn, _ = vals[team]
+                old_v = priors[team]["prior"]
+                priors[team] = {**priors[team], "prior": round(v + shift, 1), "unified": True}
+                notes.append(f"統一: {team} 初期値 {old_v} → {round(v + shift, 1)} (選手{k}/5人, {rn}R)")
+            else:
+                priors[team] = {**priors[team], "unified": True}  # 取れなかったチームも毎回やり直さない
+                notes.append(f"統一: {team} は選手5人分の成績が取れず従来の値のまま")
         for team, (v, k, rn, full) in vals.items():
+            if team in uni:
+                continue
             if not full:
                 notes.append(f"Kickoff: {team} 選手{k}/5人のため反映せず(QP全勝相当)")
                 continue
