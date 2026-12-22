@@ -1330,6 +1330,9 @@ def tier2_event_ids(cfg: dict, notes: list) -> list:
     return list(dict.fromkeys(list(cache["events"]) + [int(x) for x in t2.get("extra_events", [])]))  # extra_events: 中国のTier 2など、タイトルでは探せない大会
 
 
+T2_FIT: list = []  # [a, b]: Tier 1 の値 = a + b × Tier 2 の値(pool_with_tier2 が決める)
+
+
 def pool_with_tier2(cfg: dict, notes: list) -> tuple[dict, float | None]:
     """2026年Tier 1の選手成績に、Tier 2の成績を足す。Tier 2は相手が弱いので、両方で戦った選手の差(Tier 1 - Tier 2)から
     1次式で Tier 1 の基準へ補正してから合算する。返り値: (player id -> (Rating, rounds), Tier 1 の平均Rating)"""
@@ -1352,6 +1355,7 @@ def pool_with_tier2(cfg: dict, notes: list) -> tuple[dict, float | None]:
     b = (sum(w * (x - mx) * (y - my) for x, y, w in both) / sw / vx) if vx else 1.0
     b = max(0.5, min(1.2, b))
     a_ = my - b * mx
+    T2_FIT[:] = [a_, b]
     merged = {}
     for i in set(p1) | set(p2):
         r1, n1 = p1.get(i, (0.0, 0))
@@ -1426,7 +1430,10 @@ def stats_priors(cfg: dict, priors: dict, only: set) -> list:
                             continue
                         x = player_page_stat(i, PCACHE) or player_page_stat(i, PCACHE, "all")
                         if x:
-                            got.append((x[0], min(x[1], 300), mean))
+                            if T2_FIT and m26 is not None:  # 個人ページはTier 2など弱い相手の成績を含む: Tier 2 と同じ補正で Tier 1 の基準へ
+                                got.append((T2_FIT[0] + T2_FIT[1] * x[0], min(x[1], 300), m26))
+                            else:
+                                got.append((x[0], min(x[1], 300), mean))
                             used += 1
                     if used:
                         notes.append(f"{ev['label']}: {team} は選手{used}人を2026VCT成績/個人ページで代用")
@@ -1478,6 +1485,12 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
             acc = pool.setdefault(a["href"].split("/")[2], [0.0, 0])
             acc[0], acc[1] = acc[0] + r * n, acc[1] + n
     stat = {i: (w / n, n) for i, (w, n) in pool.items() if n > 0}
+    try:  # Tier 2 の成績も、Tier 1 の基準へ補正して足す(QP側の初期値と同じ扱い)
+        p_all, _m1 = pool_with_tier2(cfg, notes)
+        if T2_FIT:
+            stat = {i: v for i, v in p_all.items() if v[1] > 0}
+    except Exception as e:  # noqa: BLE001
+        notes.append(f"Kickoff: Tier 2 補正に失敗 ({type(e).__name__})")
     if not stat:
         return notes + ["Kickoff: 2026選手統計なし(全チーム QP全勝相当)"]
     mean = sum(r * n for r, n in stat.values()) / sum(n for _, n in stat.values())
@@ -1520,10 +1533,15 @@ def kickoff_player_priors(cfg: dict, priors: dict, base: float) -> list:
         for i in ids[:5]:
             if i in stat:
                 got.append(stat[i])
+                notes.append(f"Kickoff内訳: {team} 選手{i} 2026成績 R={stat[i][0]:.2f} ({stat[i][1]}R)")
             else:  # 2026年のVCT大会に出ていない選手: 個人ページの直近90日(無ければ通算)で代用(ラウンドは上限300)
                 x = player_page_stat(i, PCACHE) or player_page_stat(i, PCACHE, "all")  # 直近90日が無ければ通算
                 if x:
-                    got.append((x[0], min(x[1], 300)))
+                    r_ = x[0]
+                    if T2_FIT:  # 個人ページはTier 2など弱い相手の成績を含むので、Tier 2 と同じ補正で Tier 1 の基準へ下げる
+                        r_ = T2_FIT[0] + T2_FIT[1] * r_
+                    got.append((r_, min(x[1], 300)))
+                    notes.append(f"Kickoff内訳: {team} 選手{i} 個人ページ R={x[0]:.2f}→{r_:.2f} ({min(x[1], 300)}R)")
         if not got:
             notes.append(f"Kickoff: {team} 2026統計なし(ロスター{len(ids)}人, QP全勝相当)")
             continue
