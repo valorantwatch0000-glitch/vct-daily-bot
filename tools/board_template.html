@@ -521,6 +521,26 @@ function tile(t){
  d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("drag");const f=e.dataTransfer.files[0];if(f)put(t,f)});
  return d;
 }
+async function cutout(bl){
+ const im=await createImageBitmap(bl);let w=im.width,h=im.height;const sc=Math.min(1,1024/Math.max(w,h));w=Math.max(1,Math.round(w*sc));h=Math.max(1,Math.round(h*sc));
+ const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);
+ const id=x.getImageData(0,0,w,h),d=id.data;let tr=false;for(let i=3;i<d.length;i+=28)if(d[i]<250){tr=true;break}
+ if(!tr){
+  const near=(k,t)=>d[k*4]>=t&&d[k*4+1]>=t&&d[k*4+2]>=t;const bg=new Uint8Array(w*h),st=[];
+  const push=(px,py)=>{if(px<0||py<0||px>=w||py>=h)return;const k=py*w+px;if(bg[k]||!near(k,225))return;bg[k]=1;st.push(k)};
+  for(let i=0;i<w;i++){push(i,0);push(i,h-1)}for(let j=0;j<h;j++){push(0,j);push(w-1,j)}
+  while(st.length){const k=st.pop(),px=k%w,py=(k/w)|0;push(px+1,py);push(px-1,py);push(px,py+1);push(px,py-1)}
+  const edge=[];for(let k=0;k<w*h;k++){if(bg[k])continue;const px=k%w,py=(k/w)|0;if((px>0&&bg[k-1])||(px<w-1&&bg[k+1])||(py>0&&bg[k-w])||(py<h-1&&bg[k+w]))if(near(k,185))edge.push(k)}
+  for(const k of edge)bg[k]=1;
+  for(let k=0;k<w*h;k++)if(bg[k])d[k*4+3]=0;
+  x.putImageData(id,0,0);
+ }
+ let x0=w,y0=h,x1=-1,y1=-1,sum=0,n=0;for(let k=0;k<w*h;k++){if(d[k*4+3]>40){const px=k%w,py=(k/w)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;sum+=d[k*4]*.299+d[k*4+1]*.587+d[k*4+2]*.114;n++}}
+ const dark=n>0&&sum/n>215;
+ if(x1<0||n<w*h*0.01)return{blob:bl,dark:false};
+ const o=document.createElement("canvas");o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+ const blob=await new Promise(r=>o.toBlob(r,"image/png"));return{blob:blob||bl,dark};
+}
 async function put(t,f,dark){
  if(!canUp||!col){say("この画面では保存できません。");return false}
  if(!f.type.startsWith("image/")){say(f.name+" は画像ではありません。");return false}
@@ -531,7 +551,7 @@ async function put(t,f,dark){
  }catch(e){say(t.n+": 保存できませんでした("+(e&&e.code||e&&e.message||"error")+")");return false}
 }
 async function unset(t){try{await col.doc(t.id).delete()}catch(e){say("外せませんでした")}}
-document.addEventListener("paste",async e=>{const tg=e.target;if(tg&&/^(INPUT|TEXTAREA)$/.test(tg.tagName)||tg&&tg.isContentEditable)return;const t=hovT||selT;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.kind==="file"&&x.type.startsWith("image/"));if(!it)return;e.preventDefault();if(!canUp){say("ロゴを追加できるのは、編集権限のある人だけです。");return}if(!t){say("貼り付けるチームのタイルを、先にクリックして選んでください。");return}const bl=it.getAsFile();if(!bl){say("画像を読み取れませんでした。");return}let dark=false;try{const im=await createImageBitmap(bl);const c=document.createElement("canvas");c.width=64;c.height=64;const x=c.getContext("2d");x.drawImage(im,0,0,64,64);const d=x.getImageData(0,0,64,64).data;let sum=0,n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>40){sum+=d[i]*.299+d[i+1]*.587+d[i+2]*.114;n++}}dark=n>0&&sum/n>215}catch(e2){}const f=new File([bl],"paste.png",{type:bl.type||"image/png"});if(await put(t,f,dark))say(t.n+" のロゴを貼り付けで保存しました。")});
+document.addEventListener("paste",async e=>{const tg=e.target;if(tg&&/^(INPUT|TEXTAREA)$/.test(tg.tagName)||tg&&tg.isContentEditable)return;const t=hovT||selT;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.kind==="file"&&x.type.startsWith("image/"));if(!it)return;e.preventDefault();if(!canUp){say("ロゴを追加できるのは、編集権限のある人だけです。");return}if(!t){say("貼り付けるチームのタイルを、先にクリックして選んでください。");return}const bl=it.getAsFile();if(!bl){say("画像を読み取れませんでした。");return}let dark=false,out=bl;try{const r=await cutout(bl);out=r.blob;dark=r.dark}catch(e2){}const f=new File([out],"paste.png",{type:out.type||"image/png"});if(await put(t,f,dark))say(t.n+" のロゴを貼り付けで保存しました。")});
 $("one").onchange=async e=>{const f=e.target.files[0];if(f&&pending){if(await put(pending,f))say(pending.n+" のロゴを保存しました。")}pending=null};
 $("bulkbtn").onclick=()=>{if(!canUp){say("ロゴを追加できるのは、編集権限のある人だけです。");return}$("bulk").value="";$("bulk").click()};
 $("bulk").onchange=async e=>{
