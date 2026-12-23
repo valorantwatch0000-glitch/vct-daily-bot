@@ -16,4 +16,4 @@ for eid in ("3181", "3176", "3178"):
     i = h.find("Upper Round 2")
     out.append("== UR2 ctx: " + (h[max(0, i - 200): i + 1800].replace("\n", " ") if i >= 0 else "none"))
 open("debug_bracket.txt", "w", encoding="utf8").write("\n".join(out))
-print("\n".join(out)[:200])
+print("\n".join(out)[:14000])
