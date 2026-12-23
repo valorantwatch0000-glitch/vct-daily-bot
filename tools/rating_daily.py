@@ -1082,12 +1082,40 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             avg = len(a) > 1 or len(b) > 1
             brk_rows.append(dict(ev=evn, start=m["start"], a=lab(a), b=lab(b), stage=m["stage"] + ("・平均レートで予想" if avg else ""), pa=1 / (1 + 10 ** (-(ra - rb) / pdiv)), fake=avg, live=m["live"]))
     upc = [u for u in upc if u["ev"] not in brk_evs] + brk_rows
+    # 片方のチームだけ確定している試合(もう片方はTBD)も勝率予想に出す。相手は、その大会に出ている他のチームの平均レートで予想する
+    _kb = {nkey(n): n for n in teams}
+    _pool_ev: dict = {}
+    for _src in (ALLM, UPCOMING, SCHED_TBD, PRED_DONE):
+        for _m in _src:
+            for _x in (_m["a"], _m["b"]):
+                _n = _kb.get(nkey(_x)) if _x and not vb.is_tbd(_x) else None
+                if _n:
+                    _pool_ev.setdefault(_m["ev"], set()).add(_n)
+    _upc_keys = {(u["start"], n) for u in upc for n in (u["a"], u["b"])}
+    for u in SCHED_TBD:
+        if u["ev"] in brk_evs or u["start"] < now_utc - dt.timedelta(hours=1):
+            continue
+        ka_, kb_ = _kb.get(nkey(u["a"])) if not vb.is_tbd(u["a"]) else None, _kb.get(nkey(u["b"])) if not vb.is_tbd(u["b"]) else None
+        if bool(ka_) == bool(kb_):  # 両方確定(通常の予想で出る)か、両方未定(出さない)
+            continue
+        me = ka_ or kb_
+        if (u["start"], me) in _upc_keys:
+            continue
+        pool = sorted(_pool_ev.get(u["ev"], set()) - {me}, key=lambda x: -teams[x]["rating"])
+        if not pool:
+            continue
+        ro = sum(teams[x]["rating"] for x in pool) / len(pool)
+        lab_ = f'候補{len(pool)}チーム(平均)' + (f': {" / ".join(pool)}' if len(pool) < 5 else "")
+        pa_ = 1 / (1 + 10 ** (-(teams[me]["rating"] - ro) / pdiv))
+        upc.append(dict(ev=u["ev"], start=u["start"], a=me if ka_ else lab_, b=lab_ if ka_ else me, stage=(u.get("stage") or "") + "・相手未定: 出場チームの平均レートで予想",
+                        pa=pa_ if ka_ else 1 - pa_, fake=True, live=False, href=u.get("href"), halftbd=True))
     upc.sort(key=lambda x: x["start"])
     upc = upc[:150]
 
     def _cal_name(n):  # 確定していない側は「未定(候補)」と書く
         if n.startswith("候補"):
-            return "未定(" + n.partition(": ")[2] + ")"
+            lst_ = n.partition(": ")[2]
+            return "未定(" + lst_ + ")" if lst_ else "未定"
         return n
     PRED_REG = {d["label"]: d["region"] for d in CFG.get("predict_events", []) + [e for e in CFG.get("events", []) if e.get("sched_tbd")] if d.get("region")}
     PRED_REG.update({e["label"]: e["venue"] for e in CFG.get("manual_events", []) if e.get("venue")})
@@ -1126,6 +1154,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                    bo=(fetch_bo(u.get("href")) or bo_guess(u.get("stage", ""))), reg=_reg(u["ev"], na, nb))
         if (row["start"], na, nb) in _have and na != "未定":
             continue
+        if any(x["start"] == row["start"] and (x["a"] == (na if na != "未定" else nb) or x["b"] == (na if na != "未定" else nb)) for x in UPC_OUT) and "未定" in (na, nb) and not (na == nb == "未定"):
+            continue  # 片方確定の試合は、勝率予想側の行(未定(候補…))で日程に入っている
         UPC_OUT.append(row)
     UPC_OUT.sort(key=lambda x: x["start"])
     def side(name, fav, right, extra=""):
