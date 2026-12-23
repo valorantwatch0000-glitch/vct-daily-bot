@@ -1102,12 +1102,34 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
         if (u["start"], me) in _upc_keys:
             continue
         pool = sorted(_pool_ev.get(u["ev"], set()) - {me}, key=lambda x: -teams[x]["rating"])
+        narrowed = False
+        _mm = re.match(r"\s*(Upper|Middle|Lower) Round (\d+)", u.get("stage") or "")
+        if _mm and int(_mm.group(2)) > 1:  # 「X Round n」の未定の枠は、「X Round n-1」で同じ順番の試合の勝者(2チーム)に絞る
+            def _round(n_):
+                seen_, out_ = set(), []
+                for _src in (ALLM, UPCOMING, SCHED_TBD, PRED_DONE):
+                    for _m in _src:
+                        if _m["ev"] == u["ev"] and re.match(rf"\s*{_mm.group(1)} Round {n_}\b", _m.get("stage") or "") and (_m["start"], _m["a"], _m["b"]) not in seen_:
+                            seen_.add((_m["start"], _m["a"], _m["b"]))
+                            out_.append(_m)
+                return sorted(out_, key=lambda x: x["start"])
+            cur_, prev_ = _round(int(_mm.group(2))), _round(int(_mm.group(2)) - 1)
+            idx_ = next((i for i, x in enumerate(cur_) if x["start"] == u["start"] and ((_kb.get(nkey(x["a"])) or _kb.get(nkey(x["b"]))) == me)), None)
+            if idx_ is not None and len(cur_) == len(prev_):
+                pm = prev_[idx_]
+                pc = [_kb.get(nkey(x)) for x in (pm["a"], pm["b"]) if not vb.is_tbd(x)]
+                pc = [x for x in pc if x and x != me]
+                if pm.get("done") and pm.get("sa") is not None and pm.get("sb") is not None and pm["sa"] != pm["sb"]:
+                    pc = [_kb.get(nkey(pm["a"] if pm["sa"] > pm["sb"] else pm["b"]))]
+                    pc = [x for x in pc if x]
+                if pc:
+                    pool, narrowed = sorted(pc, key=lambda x: -teams[x]["rating"]), True
         if not pool:
             continue
         ro = sum(teams[x]["rating"] for x in pool) / len(pool)
         lab_ = f'候補{len(pool)}チーム(平均)' + (f': {" / ".join(pool)}' if len(pool) < 5 else "")
         pa_ = 1 / (1 + 10 ** (-(teams[me]["rating"] - ro) / pdiv))
-        upc.append(dict(ev=u["ev"], start=u["start"], a=me if ka_ else lab_, b=lab_ if ka_ else me, stage=(u.get("stage") or "") + "・相手未定: 出場チームの平均レートで予想",
+        upc.append(dict(ev=u["ev"], start=u["start"], a=me if ka_ else lab_, b=lab_ if ka_ else me, stage=(u.get("stage") or "") + ("・相手未定: 勝ち上がる候補の平均レートで予想" if narrowed else "・相手未定: 出場チームの平均レートで予想"),
                         pa=pa_ if ka_ else 1 - pa_, fake=True, live=False, href=u.get("href"), halftbd=True))
     upc.sort(key=lambda x: x["start"])
     upc = upc[:150]
