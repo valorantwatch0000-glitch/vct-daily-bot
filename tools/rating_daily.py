@@ -1082,8 +1082,48 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             avg = len(a) > 1 or len(b) > 1
             brk_rows.append(dict(ev=evn, start=m["start"], a=lab(a), b=lab(b), stage=m["stage"] + ("・平均レートで予想" if avg else ""), pa=1 / (1 + 10 ** (-(ra - rb) / pdiv)), fake=avg, live=m["live"]))
     upc = [u for u in upc if u["ev"] not in brk_evs] + brk_rows
-    # 片方のチームだけ確定している試合(もう片方はTBD)も勝率予想に出す。相手は、その大会に出ている他のチームの平均レートで予想する
+    # VLRのブラケット(「Winner of N」「Loser of N」)を読み、未定の枠に入りうるチームを候補にして、全大会の未定の試合も予想する
+    from tools import vlr_bracket
     _kb = {nkey(n): n for n in teams}
+    _lab2id = {e["label"]: e["id"] for e in CFG.get("events", []) + CFG.get("predict_events", []) if e.get("id") and e.get("label")}
+    _resid: dict = {}
+    for _m in ALLM:
+        _h = re.search(r"/(\d{4,})(?:/|$)", _m.get("href") or "")
+        if _h and _m.get("done") and _m.get("sa") is not None and _m.get("sb") is not None:
+            _resid[_h.group(1)] = (_m["a"], _m["b"], _m["sa"], _m["sb"])
+    covered: set = set()
+    for evn in sorted({u["ev"] for u in SCHED_TBD}):
+        eid_ = _lab2id.get(evn)
+        if not eid_ or evn in brk_evs:
+            continue
+        try:
+            cells_ = vlr_bracket.parse(vb.fetch_html(vb.event_url(eid_).replace("/matches", "")))
+            cand_ = vlr_bracket.candidates(cells_, lambda n: _kb.get(nkey(n)), lambda mid: _resid.get(mid))
+        except Exception as e:  # noqa: BLE001
+            print(f"ブラケット解析に失敗: {evn} ({type(e).__name__}: {e})")
+            continue
+        print(f"ブラケット解析: {evn} 試合{len(cells_)} 候補を出せた試合{len(cand_)}")
+        for i_, (a_, b_) in cand_.items():
+            c_ = cells_[i_]
+            if not c_["start"] or c_["start"] < now_utc - dt.timedelta(hours=1) or (c_["mid"] and c_["mid"] in _resid):
+                continue
+            a_ = {x for x in a_ if x in teams}
+            b_ = {x for x in b_ if x in teams}
+            if not a_ or not b_ or (len(a_) == 1 and len(b_) == 1) or (len(a_) == 1 and a_ == b_):
+                continue
+            src_ = next((u for u in SCHED_TBD if u["ev"] == evn and u["start"] == c_["start"]), None)
+            if not src_:
+                continue
+            ra_ = sum(teams[x]["rating"] for x in a_) / len(a_)
+            rb_ = sum(teams[x]["rating"] for x in b_) / len(b_)
+
+            def lab2(side):
+                side = sorted(side, key=lambda x: -teams[x]["rating"])
+                return side[0] if len(side) == 1 else f'候補{len(side)}チーム(平均)' + (f': {" / ".join(side)}' if len(side) < 5 else "")
+            upc.append(dict(ev=evn, start=c_["start"], a=lab2(a_), b=lab2(b_), stage=(src_.get("stage") or c_["label"]) + "・相手未定: 勝ち上がる候補の平均レートで予想",
+                            pa=1 / (1 + 10 ** (-(ra_ - rb_) / pdiv)), fake=True, live=False, href=src_.get("href"), halftbd=True))
+            covered.add((evn, c_["start"]))
+    # 片方のチームだけ確定している試合(もう片方はTBD)も勝率予想に出す。相手は、その大会に出ている他のチームの平均レートで予想する
     _pool_ev: dict = {}
     for _src in (ALLM, UPCOMING, SCHED_TBD, PRED_DONE):
         for _m in _src:
@@ -1093,7 +1133,7 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                     _pool_ev.setdefault(_m["ev"], set()).add(_n)
     _upc_keys = {(u["start"], n) for u in upc for n in (u["a"], u["b"])}
     for u in SCHED_TBD:
-        if u["ev"] in brk_evs or u["start"] < now_utc - dt.timedelta(hours=1):
+        if u["ev"] in brk_evs or u["start"] < now_utc - dt.timedelta(hours=1) or (u["ev"], u["start"]) in covered:
             continue
         ka_, kb_ = _kb.get(nkey(u["a"])) if not vb.is_tbd(u["a"]) else None, _kb.get(nkey(u["b"])) if not vb.is_tbd(u["b"]) else None
         if bool(ka_) == bool(kb_):  # 両方確定(通常の予想で出る)か、両方未定(出さない)
@@ -1176,6 +1216,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
                    bo=(fetch_bo(u.get("href")) or bo_guess(u.get("stage", ""))), reg=_reg(u["ev"], na, nb))
         if (row["start"], na, nb) in _have and na != "未定":
             continue
+        if (u["ev"], u["start"]) in covered:
+            continue  # 勝率予想の側(候補つき)で日程に入っている
         if any(x["start"] == row["start"] and (x["a"] == (na if na != "未定" else nb) or x["b"] == (na if na != "未定" else nb)) for x in UPC_OUT) and "未定" in (na, nb) and not (na == nb == "未定"):
             continue  # 片方確定の試合は、勝率予想側の行(未定(候補…))で日程に入っている
         UPC_OUT.append(row)
