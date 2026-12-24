@@ -411,6 +411,9 @@
   ],
   "predict_div": 1000,
   "hide_other": true,
+  "team_alias": {
+    "Galatasaray Esports": "Galatasaray"
+  },
   "board_alias": {
     "Team Secret x BOOM": "Team Secret X BOOM Esports",
     "La Masia": "la Masia (France)",

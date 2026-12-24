@@ -186,6 +186,9 @@ def league_strength(cfg: dict) -> tuple[dict, dict, dict, list]:
 def replay(matches: list, priors: dict, prm: dict = PRM, region_of=None, base_off=None):
     """matches: dicts(ev, start, a, b, sa, sb), finished only. Returns (teams, log, unknown)."""
     alias = {nkey(t): t for t in priors}
+    for k_, v_ in (CFG.get("team_alias") or {}).items():  # VLRが同じチームを別の名前で載せている場合(例: Galatasaray / Galatasaray Esports)は1チームにまとめる
+        if v_ in priors:
+            alias[nkey(k_)] = v_
     teams, unknown, log = {}, [], []
     rg = region_of or {}  # nkey(team) -> 地域。地域をまたぐ試合の結果は、その地域の全チームの補正値に反映する
     off, share = dict(base_off or {}), float(prm.get("region_share", 0.0))
