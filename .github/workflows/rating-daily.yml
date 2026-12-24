@@ -10,11 +10,12 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: rating-daily
-  cancel-in-progress: false
 jobs:
   rating:
+    # 同時に動かすのは更新(rating)だけ。次の00分・30分まで待つ chain は順番待ちに含めない(修正をマージしたらすぐ反映できるように)。
+    concurrency:
+      group: rating-daily
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     outputs:
       fast: ${{ steps.fast.outputs.fast }}
