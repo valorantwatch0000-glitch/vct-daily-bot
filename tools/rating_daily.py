@@ -1111,6 +1111,8 @@ def build_page(teams: dict, log: list, prev: dict, now: dt.datetime, notes: list
             b_ = {x for x in b_ if x in teams}
             if not a_ or not b_ or (len(a_) == 1 and len(b_) == 1) or (len(a_) == 1 and a_ == b_):
                 continue
+            if len(a_) != 1 and len(b_) != 1:  # 勝率予想に出すのは、片方のチームが決まっている試合だけ(両方未定は日程にだけ出す)
+                continue
             src_ = next((u for u in SCHED_TBD if u["ev"] == evn and u["start"] == c_["start"]), None)
             if not src_:
                 continue
