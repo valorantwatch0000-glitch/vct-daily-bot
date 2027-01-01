@@ -1,26 +1,26 @@
 {
  "100 Thieves": {
-  "prior": 10984.5,
+  "prior": 10982.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "G2 Esports": {
-  "prior": 11020.7,
+  "prior": 11018.6,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "NRG": {
-  "prior": 10896.0,
+  "prior": 10894.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Sentinels": {
-  "prior": 11067.8,
+  "prior": 11065.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "LOUD": {
-  "prior": 10890.7,
+  "prior": 10888.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -30,37 +30,37 @@
   "source": "kickoff"
  },
  "KRÜ Esports": {
-  "prior": 10818.2,
+  "prior": 10816.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "LEVIATÁN": {
-  "prior": 11065.4,
+  "prior": 11063.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "All Gamers": {
-  "prior": 10967.3,
+  "prior": 10965.3,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Bilibili Gaming": {
-  "prior": 10774.3,
+  "prior": 10772.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "EDward Gaming": {
-  "prior": 10834.8,
+  "prior": 10832.7,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "JD Gaming": {
-  "prior": 10783.5,
+  "prior": 10781.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Trace Esports": {
-  "prior": 10749.5,
+  "prior": 10747.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -70,7 +70,7 @@
   "source": "kickoff"
  },
  "Weibo Gaming": {
-  "prior": 10888.6,
+  "prior": 10886.6,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
@@ -80,92 +80,92 @@
   "source": "kickoff"
  },
  "Dragon Ranger Gaming": {
-  "prior": 10745.8,
+  "prior": 10743.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Nova Esports": {
-  "prior": 10765.0,
+  "prior": 10763.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Fnatic": {
-  "prior": 10988.8,
+  "prior": 10986.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gentle Mates": {
-  "prior": 10911.6,
-  "event": "Kickoff直接(2026選手成績)",
-  "source": "kickoff"
- },
- "Karmine Corp": {
-  "prior": 10906.3,
-  "event": "Kickoff直接(2026選手成績)",
-  "source": "kickoff"
- },
- "Team Heretics": {
   "prior": 10909.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
+ "Karmine Corp": {
+  "prior": 10904.3,
+  "event": "Kickoff直接(2026選手成績)",
+  "source": "kickoff"
+ },
+ "Team Heretics": {
+  "prior": 10907.5,
+  "event": "Kickoff直接(2026選手成績)",
+  "source": "kickoff"
+ },
  "Team Liquid": {
-  "prior": 10946.4,
+  "prior": 10944.4,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Team Vitality": {
-  "prior": 10911.1,
+  "prior": 10909.0,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "BBL Esports": {
-  "prior": 10841.5,
-  "event": "Kickoff直接(2026選手成績)",
+  "prior": 10889.9,
+  "event": "Kickoff直接",
   "source": "kickoff"
  },
  "FUT Esports": {
-  "prior": 10874.3,
+  "prior": 10872.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Paper Rex": {
-  "prior": 11036.3,
+  "prior": 11034.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Rex Regum Qeon": {
-  "prior": 10948.1,
+  "prior": 10946.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Crazy Raccoon": {
-  "prior": 10891.9,
+  "prior": 10889.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "ZETA DIVISION": {
-  "prior": 10797.5,
+  "prior": 10795.5,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "Gen.G": {
-  "prior": 10961.1,
+  "prior": 10959.1,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "T1": {
-  "prior": 10954.3,
+  "prior": 10952.2,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "FULL SENSE": {
-  "prior": 10839.8,
+  "prior": 10837.8,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
  "GAM Esports": {
-  "prior": 10801.9,
+  "prior": 10799.9,
   "event": "Kickoff直接(2026選手成績)",
   "source": "kickoff"
  },
